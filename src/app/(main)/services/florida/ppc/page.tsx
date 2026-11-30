@@ -303,8 +303,9 @@ const data: DelawareData = {
           "Every lead answered and rated",
           "A steady flow of new reviews",
         ],
-        href: "/local-seo-google-business-optimization",
-        link: "Business Profile optimization",
+        // The LSA page (30 Nov 2026) owns Local Services Ads management.
+        href: "/services/local-service-ads-agency",
+        link: "Local Services Ads management",
       },
       {
         tone: "blue",

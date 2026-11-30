@@ -155,7 +155,13 @@ export const CONTENT: IndustryContent = {
           "Call-only mobile ads",
           "Spend passed through untouched",
         ],
-        links: [{ href: "/services/google-ads", label: "Pest control PPC" }],
+        links: [
+          { href: "/services/google-ads", label: "Pest control PPC" },
+          {
+            href: "/services/local-service-ads-agency",
+            label: "Pest control Local Services Ads",
+          },
+        ],
       },
       {
         icon: "monitor",

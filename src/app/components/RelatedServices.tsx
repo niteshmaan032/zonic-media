@@ -28,6 +28,13 @@ const VERTICALS: { match: string[]; links: RelLink[] }[] = [
     { href: "/services/ai-seo-services", label: "AI SEO Services" },
     { href: "/services/local-seo-for-small-business", label: "Local SEO for Small Business" },
   ]},
+  // Paid search (30 Nov 2026): the LSA page and Google Ads link each other.
+  { match: ["local-service-ads", "google-ads"], links: [
+    { href: "/services/local-service-ads-agency", label: "Local Service Ads Agency" },
+    { href: "/services/google-ads", label: "Google Ads Management" },
+    { href: "/services/florida/ppc", label: "PPC Agency Florida" },
+    { href: "/services/philadelphia/ppc", label: "PPC Agency Philadelphia" },
+  ]},
   // Contractor SEO hub (26 Nov 2026).
   { match: ["seo-for-contractors"], links: [
     { href: "/services/industry/local-seo-for-general-contractors", label: "Local SEO for General Contractors" },

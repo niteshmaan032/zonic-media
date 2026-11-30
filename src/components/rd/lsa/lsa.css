@@ -1,0 +1,299 @@
+/* Local Service Ads agency page (30 Nov 2026). Motion for the UI cards
+   only (owner: no section reveals). Every word is in the HTML at full
+   strength; loops only move ticks, bars and rows. AnimationGate pauses
+   off-screen sections; reduced-motion visitors get the finished state. */
+
+/* Readable body copy floor (owner, 26 Nov 2026): darker body grey. */
+.lsa-root {
+  --text: #3b475f;
+}
+
+/* ------------------------------------------------------------ hero bento */
+
+.lsa-bento .lsa-ad {
+  animation: lsa-rise 0.7s ease-out 0.15s both;
+}
+
+.lsa-root .lsa-call {
+  animation: lsa-pulse 2.6s ease-out 1s infinite;
+}
+
+.lsa-bento .lsa-ring {
+  animation: lsa-ring 2.8s ease-out infinite;
+}
+
+.lsa-root .lsa-tick,
+.lsa-root .lsa-step {
+  animation: lsa-tick 6s ease-in-out var(--d, 0s) infinite both;
+}
+
+.lsa-root .lsa-pop {
+  animation: lsa-tick 5s ease-in-out 0.4s infinite both;
+}
+
+.lsa-root .lsa-bar {
+  transform-origin: bottom;
+  animation: lsa-grow 6s ease-in-out var(--d, 0s) infinite both;
+}
+
+/* ------------------------------------------------------------ results page */
+
+.lsa-serp .lsa-q {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid var(--blue);
+  padding-right: 2px;
+  animation:
+    lsa-type 9s steps(15, end) infinite,
+    lsa-caret 0.9s step-end infinite;
+}
+
+.lsa-serp .lsa-prov {
+  animation: lsa-prov 9s ease-out var(--d, 0s) infinite both;
+}
+
+.lsa-serp .lsa-you {
+  animation:
+    lsa-prov 9s ease-out var(--d, 0s) infinite both,
+    lsa-glow 9s ease-in-out infinite;
+}
+
+/* -------------------------------------------------------------- 2026 rail */
+
+.lsa-rail .lsa-rail-fill {
+  transform-origin: left;
+  animation: lsa-rail-x 8s ease-in-out infinite both;
+}
+
+@media (max-width: 991.98px) {
+  .lsa-rail .lsa-rail-fill {
+    transform-origin: top;
+    animation-name: lsa-rail-y;
+  }
+}
+
+.lsa-rail .lsa-node {
+  animation: lsa-node 8s ease-in-out var(--d, 0s) infinite both;
+}
+
+/* ------------------------------------------------------- statuses, bars */
+
+.lsa-root .lsa-badge-on {
+  animation: lsa-badge 6s ease-in-out infinite both;
+}
+
+.lsa-root .lsa-status {
+  animation: lsa-status 7s ease-out var(--d, 0s) infinite both;
+}
+
+.lsa-health .lsa-fill {
+  transform-origin: left;
+  animation: lsa-fill 7s ease-out var(--d, 0s) infinite both;
+}
+
+/* -------------------------------------------------------------- keyframes */
+
+@keyframes lsa-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes lsa-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 103, 232, 0.45);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 9px rgba(37, 103, 232, 0);
+  }
+}
+
+@keyframes lsa-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+@keyframes lsa-tick {
+  0% {
+    transform: scale(0);
+  }
+  8% {
+    transform: scale(1.15);
+  }
+  12%,
+  88% {
+    transform: scale(1);
+  }
+  96%,
+  100% {
+    transform: scale(0);
+  }
+}
+
+@keyframes lsa-grow {
+  0% {
+    transform: scaleY(0.18);
+  }
+  30%,
+  82% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(0.18);
+  }
+}
+
+@keyframes lsa-type {
+  0% {
+    max-width: 0;
+  }
+  18%,
+  100% {
+    max-width: 16ch;
+  }
+}
+
+@keyframes lsa-caret {
+  50% {
+    border-color: transparent;
+  }
+}
+
+@keyframes lsa-prov {
+  0%,
+  20% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  28%,
+  94% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@keyframes lsa-glow {
+  0%,
+  35% {
+    box-shadow: 0 0 0 0 rgba(37, 103, 232, 0);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(37, 103, 232, 0.18);
+  }
+  65%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 103, 232, 0);
+  }
+}
+
+@keyframes lsa-rail-x {
+  0% {
+    transform: scaleX(0);
+  }
+  60%,
+  92% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes lsa-rail-y {
+  0% {
+    transform: scaleY(0);
+  }
+  60%,
+  92% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes lsa-node {
+  0% {
+    background-color: var(--ink);
+    box-shadow: 0 0 0 0 rgba(37, 103, 232, 0);
+  }
+  6%,
+  80% {
+    background-color: var(--blue);
+    box-shadow: 0 0 0 6px rgba(37, 103, 232, 0.16);
+  }
+  100% {
+    background-color: var(--ink);
+    box-shadow: 0 0 0 0 rgba(37, 103, 232, 0);
+  }
+}
+
+@keyframes lsa-badge {
+  0%,
+  40% {
+    opacity: 0.35;
+    transform: scale(0.94);
+  }
+  50%,
+  90% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0.35;
+    transform: scale(0.94);
+  }
+}
+
+@keyframes lsa-status {
+  0%,
+  6% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  14%,
+  90% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@keyframes lsa-fill {
+  0% {
+    transform: scaleX(0);
+  }
+  22%,
+  90% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lsa-root [class*="lsa-"] {
+    animation: none !important;
+  }
+}

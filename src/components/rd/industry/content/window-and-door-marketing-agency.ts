@@ -155,6 +155,7 @@ export const CONTENT: IndustryContent = {
         ],
         links: [
           { href: "/services/google-ads", label: "Replacement ad management" },
+          { href: "/services/local-service-ads-agency", label: "Window company Local Services Ads" },
         ],
       },
       {

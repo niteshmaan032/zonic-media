@@ -123,6 +123,10 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
         label: "Google Ads management services",
         href: "/services/google-ads",
       },
+      {
+        label: "Local service ads agency",
+        href: "/services/local-service-ads-agency",
+      },
     ],
     cta: { label: "Audit My Google Ads", href: "/services/google-ads" },
   },

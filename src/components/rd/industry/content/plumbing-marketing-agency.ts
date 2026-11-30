@@ -141,7 +141,13 @@ export const CONTENT: IndustryContent = {
           "DIY and job-seeker negatives",
           "0% ad-spend markup",
         ],
-        links: [{ href: "/services/google-ads", label: "Plumbing Google Ads" }],
+        links: [
+          { href: "/services/google-ads", label: "Plumbing Google Ads" },
+          {
+            href: "/services/local-service-ads-agency",
+            label: "Plumbing Local Services Ads",
+          },
+        ],
       },
       {
         icon: "monitor",

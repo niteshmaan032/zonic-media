@@ -149,6 +149,7 @@ export const CONTENT: IndustryContent = {
         ],
         links: [
           { href: "/services/google-ads", label: "Paid ads for painters" },
+          { href: "/services/local-service-ads-agency", label: "Local Services Ads for painters" },
         ],
       },
       {

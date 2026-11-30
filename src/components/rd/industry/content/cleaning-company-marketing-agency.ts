@@ -160,6 +160,7 @@ export const CONTENT: IndustryContent = {
         ],
         links: [
           { href: "/services/google-ads", label: "Cleaning PPC management" },
+          { href: "/services/local-service-ads-agency", label: "House cleaning Local Services Ads" },
         ],
       },
       {

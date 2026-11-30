@@ -147,8 +147,9 @@ const SERVICES: Service[] = [
       "Leads reviewed for quality",
       "Reviews and profile in sync",
     ],
-    href: "/local-seo-google-business-optimization",
-    link: "Optimize my Google profile",
+    // The LSA page (30 Nov 2026) owns LSA management; this card hands off.
+    href: "/services/local-service-ads-agency",
+    link: "Optimize my Local Service Ads",
   },
   {
     icon: <FiRepeat />,

@@ -39,6 +39,8 @@ const STATIC_PAGES: MetadataRoute.Sitemap = [
   { url: `${BASE_URL}/services/gbp-reinstatement-service`,       changeFrequency: "weekly",  priority: 0.9 },
   { url: `${BASE_URL}/services/gmb-verification-help`,        changeFrequency: "monthly", priority: 0.8 },
   { url: `${BASE_URL}/services/google-ads`,                   changeFrequency: "monthly", priority: 0.8 },
+  // LSA agency page (30 Nov 2026), new.
+  { url: `${BASE_URL}/services/local-service-ads-agency`,     changeFrequency: "monthly", priority: 0.8 },
   { url: `${BASE_URL}/services/local-seo-for-home-services`,  changeFrequency: "monthly", priority: 0.8 },
   { url: `${BASE_URL}/services/launchpad`,                    changeFrequency: "monthly", priority: 0.7 },
   { url: `${BASE_URL}/services/industry/local-seo-services-for-hvac`,  changeFrequency: "monthly", priority: 0.8 },

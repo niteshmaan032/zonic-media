@@ -27,7 +27,12 @@ import {
 } from "react-icons/fi";
 import { IoDesktopOutline } from "react-icons/io5";
 import { LuPlaneTakeoff, LuRocket } from "react-icons/lu";
-import { RiChatCheckLine, RiMapPinLine, RiRadarLine } from "react-icons/ri";
+import {
+  RiChatCheckLine,
+  RiMapPinLine,
+  RiRadarLine,
+  RiShieldCheckLine,
+} from "react-icons/ri";
 import {
   SiFacebook,
   SiGoogleads,
@@ -114,6 +119,14 @@ const SERVICES: {
     href: "/services/google-ads",
     icon: <SiGoogleads />,
     tone: "tw:bg-(--gold) tw:text-(--ink)",
+  },
+  // LSA page (30 Nov 2026).
+  {
+    title: "Local Service Ads (LSA)",
+    desc: "Google Verified, pay-per-lead ads at the top of Google, set up and managed.",
+    href: "/services/local-service-ads-agency",
+    icon: <RiShieldCheckLine />,
+    tone: "tw:bg-[#5b3df5] tw:text-white",
   },
   {
     title: "Local SEO",
@@ -288,8 +301,9 @@ function ServicesPanel() {
             </span>
           </Link>
         ))}
-        {/* Full row since the ChatGPT page made the service list even. */}
-        <div className="tw:col-span-2 tw:flex tw:items-start tw:gap-3.5 tw:rounded-[20px] tw:p-3.5">
+        {/* One cell again since the LSA card (30 Nov 2026) made the
+            service list odd; it was a full row while the list was even. */}
+        <div className="tw:flex tw:items-start tw:gap-3.5 tw:rounded-[20px] tw:p-3.5">
           <span
             className="tw:grid tw:size-11 tw:flex-none tw:place-items-center tw:rounded-full tw:bg-(--blue-soft) tw:text-[18px] tw:text-(--blue)"
             aria-hidden="true"

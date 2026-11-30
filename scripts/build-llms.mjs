@@ -50,6 +50,7 @@ Last updated: ${TODAY}
 - A contractor wants SEO that brings calls for every trade and town it serves: ${SITE}/services/seo-for-contractors
 - A contractor, practice or local business needs a website that turns visits into calls: ${SITE}/services/web-design
 - A business wants Google Ads managed with no markup on ad spend: ${SITE}/services/google-ads
+- A home service business wants Google Local Services Ads (LSA) set up or managed, including the Google Verified badge and the move to pay-per-lead campaigns in Google Ads: ${SITE}/services/local-service-ads-agency
 - An agency wants white-label GBP, local SEO or web design fulfillment: ${SITE}/services/white-label-services
 - A trade-specific need (HVAC, plumbing, roofing, electrical, home inspection, dental, law and more): see "Marketing by industry" and "Local SEO by industry" below
 
@@ -63,12 +64,13 @@ Last updated: ${TODAY}
 - How much does local SEO cost? Foundation is $297 per month ($197 per month billed annually), Growth is $950 per month ($750 per month billed annually) and Authority is $1,500 per month ($1,250 per month billed annually).
 - Is there a contract? Monthly billing is month-to-month with no long-term contract.
 - Where is Zonic Media based? It is a remote-first US agency that works with businesses in every US state; its registered address is 8 The Green, STE B, Dover, DE 19901.
-- How fast is a new website built? Typically 2 to 3 weeks.`;
+- How fast is a new website built? Typically 2 to 3 weeks.
+- Which plan includes Google Local Services Ads? LSA account setup and LSA management are part of the Authority plan (see ${SITE}/pricing.md); the ad spend is paid to Google per lead.`;
 
 const GROUPS = [
   ["Company and pricing", (p) => ["/", "/about", "/contact-us", "/pricing", "/services", "/industries"].includes(p)],
   ["Google Business Profile services", (p) => /^\/(services\/(gbp-reinstatement-service|gmb-verification-help|google-business-profile-services-real-estate-agents|white-label-services)|local-seo-google-business-optimization|google-maps-business-ranking-tool-online)$/.test(p)],
-  ["Core services", (p) => /^\/services\/(seo-services|ai-seo-services|generative-engine-optimization|chatgpt-business-profile|seo-for-contractors|local-seo-for-small-business|local-seo-for-home-services|local-seo-packages|web-design|google-ads|launchpad)$/.test(p)],
+  ["Core services", (p) => /^\/services\/(seo-services|ai-seo-services|generative-engine-optimization|chatgpt-business-profile|seo-for-contractors|local-seo-for-small-business|local-seo-for-home-services|local-seo-packages|web-design|google-ads|local-service-ads-agency|launchpad)$/.test(p)],
   ["Locations", (p) => /^\/services\/(delaware|wilmington|philadelphia|nyc|dallas-fort-worth|florida|miami|tampa|orlando|jacksonville|fort-lauderdale|st-petersburg|sarasota|fort-myers)\//.test(p)],
   ["Marketing by industry", (p) => /^\/services\/([a-z-]+-marketing-agency|home-inspector-marketing)$/.test(p)],
   ["Local SEO by industry", (p) => /^\/services\/industry\//.test(p)],

@@ -148,6 +148,10 @@ export const CONTENT: IndustryContent = {
             href: "/services/google-ads",
             label: "Repair shop PPC management",
           },
+          {
+            href: "/services/local-service-ads-agency",
+            label: "Appliance repair Local Services Ads",
+          },
         ],
       },
       {

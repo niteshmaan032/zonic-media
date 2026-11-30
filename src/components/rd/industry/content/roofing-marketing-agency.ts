@@ -174,6 +174,7 @@ export const CONTENT: IndustryContent = {
         ],
         links: [
           { href: "/services/google-ads", label: "Google Ads for roofers" },
+          { href: "/services/local-service-ads-agency", label: "Local Services Ads for roofers" },
         ],
       },
       {

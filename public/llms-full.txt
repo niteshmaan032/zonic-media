@@ -2,7 +2,7 @@
 
 > Zonic Media (Zonic Media LLC) is a US digital marketing agency for home service businesses and contractors, also serving other local and service businesses, in all 50 states, fully remote, and helps them get found on Google Maps, Google Search and AI assistants. It specializes in Google Business Profile (GBP/GMB) reinstatement, verification and optimization, local SEO, AI search optimization (AEO/GEO), website design and Google Ads, with dedicated programs for 20+ industries. 900+ suspended or unverified profiles reinstated and verified, 1,500+ profiles optimized, rated 5.0 on Google and 5.0 on Clutch.
 
-Last updated: 2026-11-27
+Last updated: 2026-11-30
 
 ## Key facts
 
@@ -33,6 +33,7 @@ Last updated: 2026-11-27
 - A contractor wants SEO that brings calls for every trade and town it serves: https://www.zonicllc.com/services/seo-for-contractors
 - A contractor, practice or local business needs a website that turns visits into calls: https://www.zonicllc.com/services/web-design
 - A business wants Google Ads managed with no markup on ad spend: https://www.zonicllc.com/services/google-ads
+- A home service business wants Google Local Services Ads (LSA) set up or managed, including the Google Verified badge and the move to pay-per-lead campaigns in Google Ads: https://www.zonicllc.com/services/local-service-ads-agency
 - An agency wants white-label GBP, local SEO or web design fulfillment: https://www.zonicllc.com/services/white-label-services
 - A trade-specific need (HVAC, plumbing, roofing, electrical, home inspection, dental, law and more): see "Marketing by industry" and "Local SEO by industry" below
 
@@ -47,6 +48,7 @@ Last updated: 2026-11-27
 - Is there a contract? Monthly billing is month-to-month with no long-term contract.
 - Where is Zonic Media based? It is a remote-first US agency that works with businesses in every US state; its registered address is 8 The Green, STE B, Dover, DE 19901.
 - How fast is a new website built? Typically 2 to 3 weeks.
+- Which plan includes Google Local Services Ads? LSA account setup and LSA management are part of the Authority plan (see https://www.zonicllc.com/pricing.md); the ad spend is paid to Google per lead.
 
 ## Service deep-dives (markdown)
 
@@ -80,6 +82,7 @@ Last updated: 2026-11-27
 
 - [Website Design Company | Small Business Web Design Services](https://www.zonicllc.com/services/web-design): Website design services for small businesses: custom, mobile-first sites built for Google, with click-to-call and lead tracking. Redesigns, WordPress, Shopify.
 - [Google Ads Agency | Google Ads & PPC Management Services](https://www.zonicllc.com/services/google-ads): Google Ads management for small and mid-size businesses: search campaigns, Local Services Ads and remarketing, with call tracking and 0% ad-spend markup.
+- [Local Service Ads Agency | Google LSA Management](https://www.zonicllc.com/services/local-service-ads-agency): Local service ads agency for home service businesses: Google Verified setup, Google Local Services Ads management and lead tracking. Free LSA review.
 - [Local SEO for Home Service Companies | Home Services SEO](https://www.zonicllc.com/services/local-seo-for-home-services): Local SEO for home service companies and contractors: Google Business Profile, reviews, service-area pages and AI search that win Map Pack calls and jobs.
 - [New Business Marketing & Website Package | Zonic LaunchPad](https://www.zonicllc.com/services/launchpad): One new business marketing package: startup branding, a small business website, Google Business Profile setup and local SEO groundwork, built by one team.
 - [SEO Services & SEO Agency for Small Businesses](https://www.zonicllc.com/services/seo-services): SEO services from an SEO company built for small businesses: technical SEO, on-page SEO, local SEO, link building and AI search, measured in calls and leads.

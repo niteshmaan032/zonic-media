@@ -145,7 +145,13 @@ export const CONTENT: IndustryContent = {
           "After-hours call ads",
           "Ad spend billed at 0% markup",
         ],
-        links: [{ href: "/services/google-ads", label: "Call ad management" }],
+        links: [
+          { href: "/services/google-ads", label: "Call ad management" },
+          {
+            href: "/services/local-service-ads-agency",
+            label: "Garage door Local Services Ads",
+          },
+        ],
       },
       {
         icon: "monitor",
