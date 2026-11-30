@@ -546,8 +546,9 @@ export function HomePage({ blogs }: { blogs: HomeBlog[] }) {
 
           <Wrap>
             {/* Two lines on tablet and up (owner, 19 Oct), broken after the
-                head term; phones wrap naturally. Home services H1 (owner and
-                SEO expert, 27 Nov 2026); the title adds contractors. */}
+                head term; phones wrap naturally. H1 and lead wording from the
+                owner and SEO expert (30 Nov 2026): singular "Home Service" in
+                the H1, plural "Home Services" in the title. */}
             <Strip
               as="h1"
               id="home-h1"
@@ -555,17 +556,14 @@ export function HomePage({ blogs }: { blogs: HomeBlog[] }) {
               className="tw:mx-auto tw:max-bsmd:text-balance"
             >
               Digital Marketing Agency <br className="tw:max-bsmd:hidden" />
-              for Home Services Businesses
+              for Home Service Businesses
             </Strip>
-            {/* The lead names contractors and the other industries we serve,
-                so clinics and law firms still see the page is for them. */}
             <p className={cx(LEAD, "tw:mx-auto tw:mt-7 tw:max-w-[820px]")}>
-              Zonic Media helps small and mid-size home service businesses and
-              contractors get found and get booked, and we also work with
-              clinics, law firms and other local businesses. Our team runs
-              local SEO, AI search optimization,
-              Google Business Profile management, website design and Google Ads
-              as one plan, so more nearby customers call you and choose you.
+              Zonic Media helps home service businesses and contractors generate
+              more leads, calls, and booked jobs. From Local SEO and Google
+              Business Profile management to AI search optimization, website
+              design, and Google Ads, we bring everything together to help your
+              business get found, attract nearby customers, and grow.
             </p>
             <TrustLogos
               mapHref={SITE_CONTACT.mapHref}
