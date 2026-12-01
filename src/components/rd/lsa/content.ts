@@ -104,6 +104,10 @@ export const WHAT = {
     ],
     below: ["Search ads", "Map results", "Websites"],
   },
+  cta: {
+    label: "Check If My Business Qualifies",
+    note: "Free review. We reply within one business day.",
+  },
 };
 
 export type ServiceCard = {
@@ -183,6 +187,10 @@ export const CHANGES = {
     },
   ],
   note: "Lead disputes are gone as well: Google now reviews leads itself and credits invalid ones automatically, usually within 30 days.",
+  cta: {
+    label: "Check My LSA Account",
+    note: "Already running LSA? We'll check your account against each change above.",
+  },
 };
 
 export const COMPARE = {
@@ -204,6 +212,10 @@ export const COMPARE = {
     { href: "/services/google-ads", label: "Google Ads management services" },
     ".",
   ] as Rich,
+  cta: {
+    text: "Not sure where to start? We'll tell you which of the three fits your trade, your area and the calls your team can take.",
+    label: "Help Me Choose",
+  },
 };
 
 /** Trade pages linked from the trades section. `wave` marks the trades
@@ -252,6 +264,7 @@ export const TRADES = {
       "A verified Google Business Profile",
     ],
     foot: "Requirements vary by trade and state. Google says checks average three to four weeks once documents are in.",
+    cta: "Start My Verification",
   },
 };
 
@@ -280,6 +293,7 @@ export const PROCESS = {
       body: "Budget and job types moved toward what books, a monthly report, and your move to Google Ads handled on transition day.",
     },
   ],
+  cta: "Start My LSA Setup",
 };
 
 export const RANKING = {
@@ -304,11 +318,13 @@ export const RANKING = {
     ],
     caption: "Example only. Your free review scores your own account.",
   },
+  cta: "Get My Free LSA Health Check",
 };
 
 export const REVIEWS = {
   title: "Owners Rate Zonic Media 5.0 on Google",
   lead: "Real Google reviews, in business owners' own words.",
+  cta: "Work With Our LSA Team",
 };
 
 export const PRICING = {
@@ -321,6 +337,7 @@ export const PRICING = {
 export const FAQ = {
   title: "Local Service Ads FAQs",
   lead: "Costs, verification, missed calls, the move into Google Ads and who owns the account.",
+  cta: "Still have a question? Call or email our LSA team.",
   items: [
     {
       q: "What are Google Local Services Ads?",

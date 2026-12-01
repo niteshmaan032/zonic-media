@@ -77,6 +77,11 @@ import {
    → launch steps → ranking factors → Google reviews → pricing
    (owner-locked; headings only) → FAQ → free LSA review → banner.
    Copy lives in ./content.ts.
+
+   CTAs (owner, 1 Dec 2026: too few on the page): every section now ends
+   with its own call to action, worded for that section. They lead to the
+   free review form; a few add the phone, and the FAQ offers phone and
+   email because the form follows it.
 --------------------------------------------------------------------------- */
 
 const ServiceLeadForm = dynamic(
@@ -103,6 +108,43 @@ function CallPill() {
     <Pill href={SITE_CONTACT.phoneHref} tone="outline" size="md" fullOnPhone>
       <FiPhone aria-hidden="true" /> Call {SITE_CONTACT.phoneDisplay}
     </Pill>
+  );
+}
+
+/** A section's closing call to action: a button to the free review form,
+    plus the phone or a short note. No heading, so the page's H2/H3
+    outline stays the same. */
+function SectionCta({
+  label,
+  note,
+  call,
+  center,
+  tone = "ink",
+  className,
+}: {
+  label: string;
+  note?: string;
+  call?: boolean;
+  center?: boolean;
+  tone?: "ink" | "blue";
+  className?: string;
+}) {
+  return (
+    <div
+      className={cx(
+        "tw:mt-8 tw:flex tw:flex-wrap tw:items-center tw:gap-x-4 tw:gap-y-3",
+        center && "tw:justify-center",
+        className,
+      )}
+    >
+      <Pill href={REVIEW_HREF} tone={tone} arrow fullOnPhone>
+        {label}
+      </Pill>
+      {call ? <CallPill /> : null}
+      {note ? (
+        <p className="tw:max-w-[36ch] tw:text-[16px]/[1.5] tw:text-(--text)">{note}</p>
+      ) : null}
+    </div>
   );
 }
 
@@ -196,6 +238,7 @@ export function LsaPage() {
                     );
                   })}
                 </ul>
+                <SectionCta label={WHAT.cta.label} note={WHAT.cta.note} />
               </div>
               <Stage>
                 <SerpMock />
@@ -285,6 +328,7 @@ export function LsaPage() {
               />
               {CHANGES.note}
             </p>
+            <SectionCta label={CHANGES.cta.label} note={CHANGES.cta.note} tone="blue" />
           </Wrap>
         </Section>
 
@@ -305,6 +349,14 @@ export function LsaPage() {
             <p className={cx("tw:mt-6 tw:max-w-[900px] tw:text-[16.5px]/[1.65] tw:text-(--text)", LINKS)}>
               <RichText value={COMPARE.note} />
             </p>
+            <div className="tw:mt-8 tw:flex tw:flex-wrap tw:items-center tw:justify-between tw:gap-x-10 tw:gap-y-5 tw:rounded-[28px] tw:bg-white tw:px-8 tw:py-7 tw:max-bssm:rounded-3xl tw:max-bssm:px-5 tw:max-bssm:py-6">
+              <p className="tw:min-w-0 tw:max-w-[62ch] tw:flex-[1_1_420px] tw:text-[18px]/[1.55] tw:font-medium tw:text-(--ink)">
+                {COMPARE.cta.text}
+              </p>
+              <Pill href={REVIEW_HREF} arrow fullOnPhone>
+                {COMPARE.cta.label}
+              </Pill>
+            </div>
           </Wrap>
         </Section>
 
@@ -358,6 +410,11 @@ export function LsaPage() {
                 <p className="tw:mt-6 tw:border-t tw:border-(--line) tw:pt-5 tw:text-[15px]/[1.6] tw:text-(--text)">
                   {TRADES.checks.foot}
                 </p>
+                <div className="tw:mt-6">
+                  <Pill href={REVIEW_HREF} tone="blue" size="md" fullOnPhone>
+                    {TRADES.checks.cta}
+                  </Pill>
+                </div>
               </div>
             </div>
           </Wrap>
@@ -394,6 +451,7 @@ export function LsaPage() {
                 );
               })}
             </ol>
+            <SectionCta label={PROCESS.cta} call center className="tw:mt-10" />
           </Wrap>
         </Section>
 
@@ -424,6 +482,7 @@ export function LsaPage() {
                     </li>
                   ))}
                 </ol>
+                <SectionCta label={RANKING.cta} tone="blue" />
               </div>
               <Stage>
                 <HealthCheck />
@@ -455,6 +514,7 @@ export function LsaPage() {
             <div className="tw:flex tw:min-h-[360px] tw:flex-col tw:justify-center tw:rounded-(--r-xl) tw:bg-white tw:px-6 tw:py-7 tw:max-bssm:px-3 tw:max-bssm:py-5">
               <LenisIframeGuard widgetScriptSrc={REVIEWS_WIDGET} />
             </div>
+            <SectionCta label={REVIEWS.cta} call center className="tw:mt-10" />
           </Wrap>
         </Section>
 
@@ -494,6 +554,16 @@ export function LsaPage() {
                   </p>
                 </details>
               ))}
+            </div>
+            {/* The form follows, so this one offers phone and email. */}
+            <div className="tw:mt-10 tw:flex tw:flex-wrap tw:items-center tw:justify-center tw:gap-3 tw:text-center">
+              <p className="tw:mb-1 tw:w-full tw:text-[18px]/[1.5] tw:font-medium tw:text-balance tw:text-(--ink)">
+                {FAQ.cta}
+              </p>
+              <CallPill />
+              <Pill href={SITE_CONTACT.emailHref} tone="outline" size="md" fullOnPhone>
+                <FiMail aria-hidden="true" /> Email Our Team
+              </Pill>
             </div>
           </Wrap>
         </Section>
