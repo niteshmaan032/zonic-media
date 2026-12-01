@@ -6,13 +6,18 @@ import {
   FiAward,
   FiBarChart2,
   FiCalendar,
+  FiCheck,
   FiClipboard,
+  FiCompass,
   FiCpu,
   FiEdit3,
   FiHome,
   FiLayers,
+  FiLink,
+  FiList,
   FiMail,
   FiMapPin,
+  FiNavigation,
   FiPhone,
   FiPhoneCall,
   FiPlus,
@@ -23,6 +28,7 @@ import {
   FiTrendingUp,
   FiUser,
   FiUserCheck,
+  FiX,
   FiZap,
 } from "react-icons/fi";
 
@@ -51,7 +57,8 @@ import {
   Sparks,
   TrustLogos,
 } from "@/components/rd/dfw-kit/visuals";
-import { Stage, run } from "@/components/rd/delaware/uiBits";
+import { Stage, TICK_AT, run } from "@/components/rd/delaware/uiBits";
+import { RichText } from "@/components/rd/industry/ui";
 import { SITE_CONTACT } from "@/shared/siteConfig";
 import {
   CallLogUi,
@@ -62,15 +69,21 @@ import {
   JobsMini,
   RankMini,
   RankScanUi,
+  SearchSurfacesUi,
+  TerritoryBoardUi,
   WhyChoosePanels,
 } from "./homeServicesUi";
 import {
   CHOOSE_CARDS,
+  DEFINE,
   ESSENTIAL_CARDS,
+  FRANCHISE,
   HS_FAQS,
+  HS_PROCESS,
   INDUSTRY_GROUPS,
   MARQUEE,
   PRO_CARDS,
+  RED_FLAGS,
   WHY_ITEMS,
 } from "./content";
 
@@ -92,6 +105,20 @@ const ServiceLeadForm = dynamic(
    card visuals, the homeowner journey, the call log and the metrics
    board, a Google reviews widget, labels under their headings (owner: no
    eyebrows) and a phone / email / address list in the audit block.
+
+   1 Dec 2026 optimization (owner: "its ranking very very low around 46";
+   research in research_notes/Local SEO home services page Dec 2026/):
+   - H1 now leads with the head term "Home Services SEO". "Local SEO for
+     home service businesses" moved into the first sentence of the lead.
+   - New sections: what home services SEO is (definition, Google's three
+     local factors, local vs regular SEO), month one to month three,
+     franchises and multi-location companies, and the shortcuts that get
+     profiles suspended.
+   - Services grid: 5 → 8 cards (technical, citations/NAP, local links).
+   - FAQ: 11 → 15 questions. The LSA answer links the LSA page.
+   - The READY block links the Maps rank checker.
+   - The audit block lists phone and email only (owner, 26 Nov 2026: the
+     office address stays in the footer and on the contact page).
 --------------------------------------------------------------------------- */
 
 const FORM_ID = "local-seo-home-top";
@@ -142,12 +169,27 @@ const ESSENTIAL_UI: { icon: ReactNode; tone: string; ui: ReactNode }[] = [
   },
 ];
 
+/* Same order as PRO_CARDS (technical, citations and links added 1 Dec). */
 const PRO_ICONS: { icon: ReactNode; tone: string }[] = [
   { icon: <FiSearch />, tone: "tw:bg-[#fff1e6] tw:text-[#c2410c]" },
   { icon: <FiUserCheck />, tone: "tw:bg-(--blue-soft) tw:text-(--blue)" },
   { icon: <FiAward />, tone: "tw:bg-[#ccfbf1] tw:text-[#0f766e]" },
   { icon: <FiEdit3 />, tone: "tw:bg-(--gold-soft) tw:text-[#8a6400]" },
+  { icon: <FiZap />, tone: "tw:bg-[#e0f2fe] tw:text-[#0369a1]" },
+  { icon: <FiList />, tone: "tw:bg-[#ecfccb] tw:text-[#3f6212]" },
+  { icon: <FiLink />, tone: "tw:bg-[#fce7f3] tw:text-[#9d174d]" },
   { icon: <FiCpu />, tone: "tw:bg-[#f3e8ff] tw:text-[#6b21a8]" },
+];
+
+/* Google's three local factors, in DEFINE order. */
+const FACTOR_ICONS = [<FiSearch key="r" />, <FiNavigation key="d" />, <FiStar key="p" />];
+
+/* Franchise points, in FRANCHISE order. */
+const FRANCHISE_ICONS = [
+  <FiMapPin key="m" />,
+  <FiLayers key="l" />,
+  <FiCompass key="c" />,
+  <FiTrendingUp key="t" />,
 ];
 
 const INDUSTRY_ICONS: { icon: ReactNode; tone: string }[] = [
@@ -172,14 +214,13 @@ const TRUST: { icon: ReactNode; text: string }[] = [
   { icon: <FiAward />, text: "20+ Industries Served" },
 ];
 
-/* Audit block contact list (brief rule 9: phone, email and address on the
-   left). */
+/* Audit block contact list: phone and email (owner, 26 Nov 2026: the
+   office address stays in the footer and on the contact page). */
 const CONTACT: {
   icon: ReactNode;
   label: string;
   text: string;
   href: string;
-  external?: boolean;
 }[] = [
   {
     icon: <FiPhone />,
@@ -192,13 +233,6 @@ const CONTACT: {
     label: "Email",
     text: SITE_CONTACT.email,
     href: SITE_CONTACT.emailHref,
-  },
-  {
-    icon: <FiMapPin />,
-    label: "Office",
-    text: SITE_CONTACT.address,
-    href: SITE_CONTACT.mapHref,
-    external: true,
   },
 ];
 
@@ -336,8 +370,8 @@ export function HomeServicesSeoPage() {
               size="heroWide"
               className="tw:mx-auto tw:max-w-[1080px] tw:text-balance"
             >
-              Local SEO <InlineHousePin id="hs-house-h1" /> for Home Service
-              Businesses: More Calls, More Booked Jobs
+              Home Services SEO <InlineHousePin id="hs-house-h1" /> for More
+              Calls and Booked Jobs
             </Strip>
             <p
               className={cx(
@@ -345,11 +379,11 @@ export function HomeServicesSeoPage() {
                 "tw:mx-auto tw:mt-7 tw:max-w-[880px] tw:text-balance",
               )}
             >
-              Our home services SEO puts plumbers, HVAC techs, roofers,
-              electricians and other trades in the Google Map Pack, the top
-              organic results and AI answers. We tune your Google Business
-              Profile, reviews, service-area pages and local keywords so nearby
-              searches become calls you can book.
+              Zonic Media provides local SEO for home service businesses:
+              plumbers, HVAC techs, roofers, electricians and remodelers. We
+              tune your Google Business Profile, service-area pages, reviews and
+              citations so you show up in the Map Pack, the top organic results
+              and AI answers, and nearby searches turn into booked jobs.
             </p>
             <div className="tw:mt-8 tw:flex tw:flex-wrap tw:items-center tw:justify-center tw:gap-3">
               <Pill href={SITE_CONTACT.phoneHref} fullOnPhone>
@@ -413,6 +447,69 @@ export function HomeServicesSeoPage() {
             ))}
           </div>
         </div>
+
+        {/* ========================================================= WHAT IS */}
+        {/* 1 Dec 2026: the plain definition 8 of 11 top pages give, Google's
+            three local factors (linked to Google's help page) and local vs
+            regular SEO. The search card shows the three places to win.
+            Bento grid (owner, same day; same words, short enough for one
+            screen): definition and local-vs-regular on top, Google's line
+            and the three factors in a row, the wide search card below. The
+            factor list is display: contents so its items are grid tiles. */}
+        <Section labelledBy="hs-what-h" tone="white">
+          <Wrap>
+            <div className="tw:grid tw:grid-cols-12 tw:gap-4 tw:max-bslg:grid-cols-3 tw:max-bsmd:grid-cols-1">
+              <div className="tw:col-span-8 tw:flex tw:flex-col tw:justify-center tw:rounded-[24px] tw:p-8 tw:max-bssm:p-6 tw:bg-(--panel) tw:max-bslg:col-span-3 tw:max-bsmd:col-span-1">
+                <Strip id="hs-what-h" className={LONG_H}>
+                  {DEFINE.title}
+                </Strip>
+                <p className={cx(LEAD, "tw:mt-4")}>{DEFINE.answer}</p>
+              </div>
+              <p className="tw:col-span-4 tw:flex tw:flex-col tw:justify-end tw:rounded-[24px] tw:p-8 tw:max-bssm:p-6 tw:bg-(--ink) tw:text-[17px]/[1.6] tw:text-white/85 tw:max-bslg:col-span-3 tw:max-bsmd:col-span-1">
+                <b className="tw:mb-3 tw:block tw:text-[22px]/[1.25] tw:font-medium tw:text-white">
+                  {DEFINE.vs.split(":")[0]}:
+                </b>
+                {DEFINE.vs.slice(DEFINE.vs.indexOf(":") + 1)}
+              </p>
+              <p className="tw:col-span-3 tw:flex tw:items-end tw:rounded-[24px] tw:p-8 tw:max-bssm:p-6 tw:bg-(--blue) tw:text-[22px]/[1.35] tw:font-medium tw:text-white tw:[&_a]:text-white tw:[&_a]:underline tw:[&_a]:decoration-white/50 tw:[&_a]:underline-offset-[4px] tw:[&_a:hover]:decoration-white tw:max-bslg:col-span-3 tw:max-bsmd:col-span-1">
+                <span>
+                  <a
+                    href={DEFINE.factorsSource}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Google says
+                  </a>
+                  {DEFINE.factorsLead.replace(/^Google says/, "")}
+                </span>
+              </p>
+              <ul className="tw:contents">
+                {DEFINE.factors.map((f, i) => (
+                  <li
+                    key={f.title}
+                    className="tw:col-span-3 tw:rounded-[24px] tw:p-8 tw:max-bssm:p-6 tw:bg-white tw:ring-1 tw:ring-(--line) tw:max-bslg:col-span-1"
+                  >
+                    <span className="tw:flex tw:items-center tw:gap-3">
+                      <span
+                        className="tw:grid tw:size-10 tw:flex-none tw:place-items-center tw:rounded-[12px] tw:bg-[#fff1e6] tw:text-[18px] tw:text-[#c2410c]"
+                        aria-hidden="true"
+                      >
+                        {FACTOR_ICONS[i]}
+                      </span>
+                      <h3 className="tw:text-[20px]/[1.3]">{f.title}</h3>
+                    </span>
+                    <p className="tw:mt-3 tw:text-[16.5px]/[1.6] tw:text-(--text)">
+                      {f.body}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+              <div className="tw:col-span-12 tw:grid tw:place-items-center tw:rounded-[24px] tw:bg-(--panel) tw:p-5 tw:max-bslg:col-span-3 tw:max-bsmd:col-span-1 tw:max-bssm:p-3">
+                <SearchSurfacesUi />
+              </div>
+            </div>
+          </Wrap>
+        </Section>
 
         {/* ======================================================= ESSENTIAL */}
         <Section labelledBy="hs-why-h">
@@ -541,18 +638,12 @@ export function HomeServicesSeoPage() {
             >
               Everything it takes to rank, from your profile to your pages
             </CenterHead>
-            {/* Cards three then two; the "Talk to SEO experts" banner runs
-                full width and centred under them (owner, 24 Oct). */}
-            <div className="tw:grid tw:grid-cols-6 tw:gap-6 tw:max-bslg:grid-cols-2 tw:max-bssm:grid-cols-1 tw:max-bssm:gap-4">
+            {/* Eight cards, four by two (1 Dec 2026; was three then two);
+                the "Talk to SEO experts" banner runs full width and centred
+                under them (owner, 24 Oct). */}
+            <div className="tw:grid tw:grid-cols-4 tw:gap-6 tw:max-bsxl:grid-cols-2 tw:max-bssm:grid-cols-1 tw:max-bssm:gap-4">
               {PRO_CARDS.map((card, i) => (
-                <div
-                  key={card.title}
-                  className={cx(
-                    "tw:flex tw:*:w-full tw:max-bslg:col-span-1",
-                    i < 3 ? "tw:col-span-2" : "tw:col-span-3",
-                    i === 4 && "tw:max-bslg:col-span-2 tw:max-bssm:col-span-1",
-                  )}
-                >
+                <div key={card.title} className="tw:flex tw:*:w-full">
                   <CopyCard
                     icon={PRO_ICONS[i].icon}
                     tone={PRO_ICONS[i].tone}
@@ -562,7 +653,7 @@ export function HomeServicesSeoPage() {
                   />
                 </div>
               ))}
-              <div className="tw:relative tw:isolate tw:col-span-6 tw:flex tw:flex-col tw:items-center tw:gap-7 tw:overflow-hidden tw:rounded-(--r-xl) tw:bg-(--ink) tw:px-8 tw:py-12 tw:text-center tw:text-white tw:max-bslg:col-span-2 tw:max-bssm:col-span-1 tw:max-bssm:px-6 tw:max-bssm:py-10">
+              <div className="tw:relative tw:isolate tw:col-span-4 tw:flex tw:flex-col tw:items-center tw:gap-7 tw:overflow-hidden tw:rounded-(--r-xl) tw:bg-(--ink) tw:px-8 tw:py-12 tw:text-center tw:text-white tw:max-bsxl:col-span-2 tw:max-bssm:col-span-1 tw:max-bssm:px-6 tw:max-bssm:py-10">
                 {/* Floating icon tiles (owner, 24 Oct: icons instead of
                     shapes) over two soft glows. Decorative. */}
                 <span
@@ -609,6 +700,58 @@ export function HomeServicesSeoPage() {
           </Wrap>
         </Section>
 
+        {/* ========================================================= PROCESS */}
+        {/* 1 Dec 2026: the order of work. Each month's ticks turn green in
+            turn (de-dot-1…4 on the shared 8s loop). */}
+        <Section labelledBy="hs-steps-h">
+          <Wrap>
+            <CenterHead id="hs-steps-h" title={HS_PROCESS.title}>
+              {HS_PROCESS.lead}
+            </CenterHead>
+            <ol className="tw:grid tw:grid-cols-4 tw:gap-5 tw:max-bsxl:grid-cols-2 tw:max-bssm:grid-cols-1 tw:max-bssm:gap-4">
+              {HS_PROCESS.steps.map((st, i) => (
+                <li
+                  key={st.title}
+                  className="tw:flex tw:flex-col tw:rounded-(--r-xl) tw:bg-white tw:p-6"
+                >
+                  <span className="tw:flex tw:items-center tw:justify-between">
+                    <span className="tw:rounded-full tw:bg-[#fff1e6] tw:px-3 tw:py-1 tw:text-[13.5px] tw:font-semibold tw:text-[#c2410c]">
+                      {st.tag}
+                    </span>
+                    <span
+                      className="tw:text-[15px] tw:font-semibold tw:text-(--muted)"
+                      aria-hidden="true"
+                    >
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                  </span>
+                  <h3 className="tw:mt-5 tw:text-[21px]/[1.25]">{st.title}</h3>
+                  <p className="tw:mt-2.5 tw:mb-5 tw:text-[16.5px]/[1.6] tw:text-(--text)">
+                    {st.body}
+                  </p>
+                  <ul className="tw:mt-auto tw:grid tw:gap-2 tw:border-t tw:border-(--line) tw:pt-4">
+                    {st.tasks.map((t) => (
+                      <li
+                        key={t}
+                        className="tw:flex tw:items-center tw:gap-2.5 tw:text-[16px] tw:text-(--ink-2)"
+                      >
+                        <span
+                          className="tw:grid tw:size-5 tw:flex-none tw:place-items-center tw:rounded-full tw:bg-(--green) tw:text-white"
+                          style={run(TICK_AT[i])}
+                          aria-hidden="true"
+                        >
+                          <FiCheck className="tw:size-3 tw:[stroke-width:3]" />
+                        </span>
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ol>
+          </Wrap>
+        </Section>
+
         {/* ======================================================= INDUSTRIES */}
         <Section labelledBy="hs-ind-h">
           <Wrap>
@@ -621,9 +764,10 @@ export function HomeServicesSeoPage() {
               <div className={ROW_RIGHT}>
                 <Label>Find your trade</Label>
                 <p className={LEAD}>
-                  Remodelers, repair techs, outdoor crews and cleaners all win
-                  work from nearby searches. Pick your trade to see how we shape
-                  local SEO around its services and towns, for single shops and
+                  Local SEO for contractors works best trade by trade. From home
+                  improvement SEO for remodelers and window companies to repair
+                  techs, outdoor crews and cleaners, pick your trade to see how
+                  we shape it around its jobs and towns, for single shops and
                   multi-location teams across 20+ industries.
                 </p>
               </div>
@@ -676,6 +820,60 @@ export function HomeServicesSeoPage() {
           </Wrap>
         </Section>
 
+        {/* ======================================================= FRANCHISE */}
+        {/* 1 Dec 2026: franchise and multi-location phrases (about 1,000
+            searches a month) had no page on the site. Bento grid (owner,
+            same day; same words, short enough for one screen): heading tile
+            beside a dark lead-and-button tile, the four points in a row,
+            the wide location board below. The points list is display:
+            contents so its items are grid tiles. */}
+        <Section labelledBy="hs-fr-h" tone="white">
+          <Wrap>
+            <div className="tw:grid tw:grid-cols-12 tw:gap-4 tw:max-bslg:grid-cols-2 tw:max-bssm:grid-cols-1">
+              <div className="tw:col-span-7 tw:flex tw:items-end tw:rounded-[24px] tw:p-8 tw:max-bssm:p-6 tw:bg-(--panel) tw:max-bslg:col-span-2 tw:max-bssm:col-span-1">
+                <Strip id="hs-fr-h" className={LONG_H}>
+                  {/* Keep "Multi-Location" whole (it broke at the hyphen). */}
+                  {FRANCHISE.title.split("Multi-Location")[0]}
+                  <span className="tw:whitespace-nowrap">Multi-Location</span>
+                  {FRANCHISE.title.split("Multi-Location")[1]}
+                </Strip>
+              </div>
+              <div className="tw:col-span-5 tw:flex tw:flex-col tw:justify-between tw:gap-6 tw:rounded-[24px] tw:p-8 tw:max-bssm:p-6 tw:bg-(--ink) tw:max-bslg:col-span-2 tw:max-bssm:col-span-1">
+                <p className="tw:text-lg/[1.65] tw:text-white/85">
+                  {FRANCHISE.lead}
+                </p>
+                <div>
+                  <Pill href={AUDIT} tone="white" arrow fullOnPhone>
+                    {FRANCHISE.cta}
+                  </Pill>
+                </div>
+              </div>
+              <ul className="tw:contents">
+                {FRANCHISE.points.map((pt, i) => (
+                  <li
+                    key={pt.title}
+                    className="tw:col-span-3 tw:rounded-[24px] tw:bg-white tw:p-6 tw:ring-1 tw:ring-(--line) tw:max-bslg:col-span-1"
+                  >
+                    <span
+                      className="tw:grid tw:size-10 tw:place-items-center tw:rounded-full tw:bg-[#ccfbf1] tw:text-[17px] tw:text-[#0f766e]"
+                      aria-hidden="true"
+                    >
+                      {FRANCHISE_ICONS[i]}
+                    </span>
+                    <h3 className="tw:mt-3.5 tw:text-[19px]/[1.3]">{pt.title}</h3>
+                    <p className="tw:mt-1.5 tw:text-[16px]/[1.6] tw:text-(--text)">
+                      {pt.body}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+              <div className="tw:col-span-12 tw:grid tw:place-items-center tw:rounded-[24px] tw:bg-(--panel) tw:p-5 tw:max-bslg:col-span-2 tw:max-bssm:col-span-1 tw:max-bssm:p-3">
+                <TerritoryBoardUi />
+              </div>
+            </div>
+          </Wrap>
+        </Section>
+
         {/* =========================================================== READY */}
         <Section labelledBy="hs-ready-h">
           <Wrap flushOnPhone>
@@ -693,7 +891,14 @@ export function HomeServicesSeoPage() {
                   Ask for a free local SEO audit. We compare your profile, town
                   pages and reviews with the crews that outrank you, show your
                   rank across the area, and list the fixes that win those calls
-                  back.
+                  back. For a quick look first, try our free{" "}
+                  <Link
+                    href="/google-maps-business-ranking-tool-online"
+                    className="tw:font-medium tw:text-white tw:underline tw:decoration-white/40 tw:underline-offset-[3px] tw:hover:decoration-white"
+                  >
+                    Google Maps rank checker
+                  </Link>
+                  .
                 </p>
                 <div className="tw:mt-8 tw:flex tw:flex-wrap tw:gap-3">
                   <Pill href={AUDIT} tone="white" fullOnPhone>
@@ -773,6 +978,46 @@ export function HomeServicesSeoPage() {
           </Wrap>
         </Section>
 
+        {/* ======================================================= RED FLAGS */}
+        {/* 1 Dec 2026: shortcuts that get profiles suspended or sites
+            buried, drawn from the GBP reinstatement work. */}
+        <Section labelledBy="hs-flags-h">
+          <Wrap>
+            <RowHead align="start">
+              <div className={ROW_LEFT}>
+                <Strip id="hs-flags-h" className={LONG_H}>
+                  {RED_FLAGS.title}
+                </Strip>
+              </div>
+              <div className={ROW_RIGHT}>
+                <Label>Learned from 900+ reinstatements</Label>
+                <p className={cx(LEAD, LINKS)}>
+                  <RichText value={RED_FLAGS.lead} />
+                </p>
+              </div>
+            </RowHead>
+            <ul className="tw:grid tw:grid-cols-3 tw:gap-5 tw:max-bslg:grid-cols-2 tw:max-bssm:grid-cols-1 tw:max-bssm:gap-4">
+              {RED_FLAGS.items.map((f) => (
+                <li
+                  key={f.title}
+                  className="tw:rounded-(--r-xl) tw:bg-white tw:px-6 tw:py-6"
+                >
+                  <span
+                    className="tw:grid tw:size-11 tw:place-items-center tw:rounded-full tw:bg-[#fde4e1] tw:text-[18px] tw:text-[#b8352a]"
+                    aria-hidden="true"
+                  >
+                    <FiX className="tw:[stroke-width:3]" />
+                  </span>
+                  <h3 className="tw:mt-4 tw:text-[20px]/[1.3]">{f.title}</h3>
+                  <p className="tw:mt-2 tw:text-[16.5px]/[1.6] tw:text-(--text)">
+                    {f.body}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </Wrap>
+        </Section>
+
         {/* ========================================================= REVIEWS */}
         <Section labelledBy="hs-love-h">
           <Wrap>
@@ -835,8 +1080,17 @@ export function HomeServicesSeoPage() {
                       className="tw:size-[22px] tw:flex-none tw:transition-transform tw:duration-200 tw:group-open:rotate-45"
                     />
                   </summary>
-                  <p className="tw:max-w-[76ch] tw:pb-[22px] tw:text-lg/[1.65] tw:text-(--text)">
-                    {item.answer}
+                  <p
+                    className={cx(
+                      "tw:max-w-[76ch] tw:pb-[22px] tw:text-lg/[1.65] tw:text-(--text)",
+                      LINKS,
+                    )}
+                  >
+                    {typeof item.answer === "string" ? (
+                      item.answer
+                    ) : (
+                      <RichText value={item.answer} />
+                    )}
                   </p>
                 </details>
               ))}
@@ -885,9 +1139,6 @@ export function HomeServicesSeoPage() {
                       <a
                         href={c.href}
                         className="tw:flex tw:items-center tw:gap-3 tw:rounded-[14px] tw:px-2 tw:py-2 tw:text-[15.5px] tw:text-(--ink) tw:transition-colors tw:hover:bg-(--panel)"
-                        {...(c.external
-                          ? { target: "_blank", rel: "noopener noreferrer" }
-                          : {})}
                       >
                         <span
                           className="tw:grid tw:size-9 tw:flex-none tw:place-items-center tw:rounded-full tw:bg-[#fff1e6] tw:text-[16px] tw:text-[#c2410c]"

@@ -4,6 +4,7 @@ import {
   FiCalendar,
   FiCheck,
   FiGlobe,
+  FiLayers,
   FiMapPin,
   FiNavigation,
   FiPhoneCall,
@@ -929,6 +930,224 @@ export function WhyChoosePanels() {
           {panel}
         </div>
       ))}
+    </div>
+  );
+}
+
+/* --------------------------------------------- what-is card (1 Dec 2026) */
+
+/** Generic sparkle for the AI answer block (not any product's logo). */
+function Sparkle({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <path
+        d="M11 2c.6 4.7 2.9 7.5 8 8.5-5.1 1-7.4 3.8-8 8.5-.6-4.7-2.9-7.5-8-8.5 5.1-1 7.4-3.8 8-8.5Z"
+        fill="currentColor"
+      />
+      <path
+        d="M19.5 15c.3 1.8 1.1 2.8 2.8 3.2-1.7.4-2.5 1.4-2.8 3.2-.3-1.8-1.1-2.8-2.8-3.2 1.7-.4 2.5-1.4 2.8-3.2Z"
+        fill="currentColor"
+        opacity="0.6"
+      />
+    </svg>
+  );
+}
+
+const SURFACE =
+  "tw:rounded-[16px] tw:border-[1.5px] tw:border-transparent tw:bg-(--panel) tw:p-3.5 tw:max-bssm:p-3";
+
+/** The three surfaces light up in turn: the "why choose" highlight
+    keyframe (de-hs-card, a quarter of the loop) on a 9s loop, 3s apart. */
+const surfaceAt = (i: number): CSSProperties => ({
+  animation: "de-hs-card 9s ease infinite both",
+  animationDelay: `${i * 3}s`,
+});
+
+const SURFACE_PACK: [string, string, boolean][] = [
+  ["Your Company", "5.0", true],
+  ["Local plumber", "4.6", false],
+];
+
+/** "What is home services SEO" (1 Dec 2026): one homeowner search and the
+    three places Google can show the business for it, an AI answer, the Map
+    Pack and a regular result, lit in turn. Example search, decorative.
+    Wide and short from 768px (owner, 1 Dec: the section should fit one
+    screen): the three places sit side by side under the search bar. */
+export function SearchSurfacesUi() {
+  return (
+    <div
+      className={cx(
+        UI_CARD,
+        "tw:w-full tw:p-5 tw:text-left tw:text-(--ink) tw:max-bsmd:max-w-[520px] tw:max-bssm:p-3.5",
+      )}
+      aria-hidden="true"
+    >
+      <div className="tw:flex tw:items-center tw:gap-2.5 tw:rounded-full tw:border tw:border-(--line) tw:px-4 tw:py-2.5 tw:text-[13px]">
+        <GoogleG className="tw:size-4 tw:flex-none" />
+        <span className="tw:min-w-0 tw:flex-1 tw:truncate tw:font-medium">
+          water heater repair near me
+        </span>
+        <FiSearch className="tw:size-4 tw:flex-none tw:text-(--muted)" />
+      </div>
+
+      <div className="tw:mt-3.5 tw:grid tw:gap-2.5 tw:bsmd:grid-cols-3">
+        {/* 1. AI answer */}
+        <div className={SURFACE} style={surfaceAt(0)}>
+          <span className="tw:flex tw:items-center tw:gap-2 tw:text-[11.5px] tw:font-semibold tw:text-[#6b21a8]">
+            <Sparkle className="tw:size-4" />
+            AI answer
+            <span className="tw:ml-auto tw:truncate tw:rounded-full tw:bg-white tw:px-2 tw:py-0.5 tw:text-[10.5px] tw:font-medium tw:text-(--muted)">
+              Cites yourcompany.com
+            </span>
+          </span>
+          <p className="tw:mt-2 tw:text-[12.5px]/[1.5] tw:text-(--ink-2)">
+            For same-day water heater repair nearby,{" "}
+            <b className="tw:font-semibold tw:text-(--ink)">Your Company</b> is
+            rated 5.0 and repairs tank and tankless heaters.
+          </p>
+        </div>
+
+        {/* 2. Map Pack */}
+        <div className={SURFACE} style={surfaceAt(1)}>
+          <span className="tw:flex tw:items-center tw:gap-2 tw:text-[11.5px] tw:font-semibold tw:text-[#c2410c]">
+            <FiMapPin className="tw:size-3.5" />
+            Map Pack
+          </span>
+          <ul className="tw:mt-2 tw:grid tw:gap-1.5">
+            {SURFACE_PACK.map(([name, rating, you], i) => (
+              <li
+                key={name}
+                className="tw:flex tw:items-center tw:gap-2.5 tw:rounded-[10px] tw:bg-white tw:px-2.5 tw:py-1.5 tw:text-[12px]"
+              >
+                <span
+                  className={cx(
+                    "tw:grid tw:size-5 tw:flex-none tw:place-items-center tw:rounded-full tw:text-[10.5px] tw:font-bold",
+                    you
+                      ? "tw:bg-(--ink) tw:text-white"
+                      : "tw:bg-(--panel) tw:text-(--muted)",
+                  )}
+                >
+                  {i + 1}
+                </span>
+                <b
+                  className={cx(
+                    "tw:min-w-0 tw:flex-1 tw:truncate tw:font-semibold",
+                    !you && "tw:text-(--muted)",
+                  )}
+                >
+                  {name}
+                </b>
+                <span className="tw:flex tw:items-center tw:gap-1 tw:text-[11px] tw:text-(--muted)">
+                  <FiStar className="tw:size-3 tw:fill-[#fbbc04] tw:text-[#fbbc04]" />
+                  {rating}
+                </span>
+                {you ? (
+                  <FiPhoneCall className="tw:size-3.5 tw:flex-none tw:text-(--blue)" />
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* 3. Regular result */}
+        <div className={SURFACE} style={surfaceAt(2)}>
+          <span className="tw:flex tw:items-center tw:gap-2 tw:text-[11.5px] tw:font-semibold tw:text-(--blue)">
+            <FiGlobe className="tw:size-3.5" />
+            Search result
+          </span>
+          <span className="tw:mt-2 tw:block tw:truncate tw:text-[11px] tw:text-(--muted)">
+            yourcompany.com › water-heater-repair
+          </span>
+          <b className="tw:block tw:text-[13.5px]/[1.35] tw:font-semibold tw:text-[#1a0dab]">
+            Water Heater Repair in Riverside | Your Company
+          </b>
+          <span className="tw:mt-0.5 tw:block tw:text-[12px] tw:text-(--ink-2)">
+            Same-day repair and replacement. Call for a free estimate.
+          </span>
+        </div>
+      </div>
+
+      <p className="tw:mt-3 tw:text-center tw:text-[11.5px] tw:text-(--muted)">
+        Example search · one business, three places to win
+      </p>
+    </div>
+  );
+}
+
+/* ---------------------------------------- franchise board (1 Dec 2026) */
+
+/* Example territories: location page, verified profile, Map Pack rank. */
+const TERRITORIES: [string, string, number, number][] = [
+  ["Riverside", "riverside", 9, 2],
+  ["Oak Park", "oak-park", 12, 3],
+  ["Lakeside", "lakeside", 7, 1],
+  ["Hillcrest", "hillcrest", 15, 3],
+];
+
+/** Franchise block (1 Dec 2026): one brand, four territories, each with its
+    own location page and verified profile, and a Map Pack rank that moves
+    up (Flip, example ranks), plus the franchisor roll-up. Decorative.
+    Wide and short from 768px (owner, 1 Dec: the section should fit one
+    screen): the territories become four tiles in a row, so the column
+    labels are dropped there. */
+export function TerritoryBoardUi() {
+  return (
+    <div
+      className={cx(
+        UI_CARD,
+        "tw:w-full tw:p-5 tw:text-left tw:text-(--ink) tw:max-bsmd:max-w-[520px] tw:max-bssm:p-3.5",
+      )}
+      aria-hidden="true"
+    >
+      <UiHead
+        icon={<FiLayers />}
+        title="Locations · one brand"
+        right={<Chip>Example</Chip>}
+      />
+      <div className="tw:mt-4 tw:grid tw:grid-cols-[minmax(0,1fr)_auto_64px] tw:gap-3 tw:px-3 tw:text-[11px] tw:font-medium tw:text-(--muted) tw:bsmd:hidden">
+        <span>Territory page</span>
+        <span>Profile</span>
+        <span className="tw:text-right">Map Pack</span>
+      </div>
+      <ul className="tw:mt-1.5 tw:grid tw:gap-2 tw:bsmd:mt-4 tw:bsmd:grid-cols-4">
+        {TERRITORIES.map(([town, slug, from, to], i) => (
+          <li
+            key={town}
+            className="tw:grid tw:grid-cols-[minmax(0,1fr)_auto_64px] tw:items-center tw:gap-3 tw:rounded-[14px] tw:bg-(--panel) tw:px-3 tw:py-2.5 tw:bsmd:grid-cols-[minmax(0,1fr)_auto] tw:bsmd:gap-y-2.5 tw:bsmd:py-3"
+            style={inAt(i + 1)}
+          >
+            <span className="tw:min-w-0 tw:bsmd:col-span-2">
+              <b className="tw:block tw:truncate tw:text-[13px] tw:font-semibold">
+                {town}
+              </b>
+              <span className="tw:block tw:truncate tw:text-[11px] tw:text-(--muted)">
+                /locations/{slug}
+              </span>
+            </span>
+            <Chip tone="green" className="tw:flex tw:w-fit tw:items-center tw:gap-1">
+              <FiCheck className="tw:size-3" /> Verified
+            </Chip>
+            <span className="tw:flex tw:items-center tw:justify-end tw:gap-1 tw:text-[13px] tw:font-semibold">
+              <FiMapPin className="tw:size-3.5 tw:text-[#c2410c]" />
+              <Flip
+                n={i % 2 ? 2 : 1}
+                from={<span className="tw:text-[#d93025]">#{from}</span>}
+                to={<span className="tw:text-[#188038]">#{to}</span>}
+              />
+            </span>
+          </li>
+        ))}
+      </ul>
+      <div
+        className="tw:mt-3 tw:flex tw:flex-wrap tw:items-center tw:justify-between tw:gap-2 tw:rounded-[14px] tw:border tw:border-(--line) tw:px-3 tw:py-2.5 tw:text-[12px]"
+        style={run("de-late")}
+      >
+        <span className="tw:flex tw:items-center tw:gap-2 tw:font-semibold">
+          <FiTrendingUp className="tw:size-4 tw:text-(--green)" />
+          Franchisor roll-up
+        </span>
+        <span className="tw:text-(--muted)">Rank, calls and jobs by location</span>
+      </div>
     </div>
   );
 }

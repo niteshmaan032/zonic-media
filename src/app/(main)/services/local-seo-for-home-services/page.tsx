@@ -1,50 +1,52 @@
 /*
- * LOCAL SEO FOR HOME SERVICES — redesign draft (24 Oct 2026). Markup and
- * copy live in src/components/rd/homeservices/ so Tailwind always scans
+ * LOCAL SEO FOR HOME SERVICES (live since the 26 Oct 2026 redesign). Markup
+ * and copy live in src/components/rd/homeservices/ so Tailwind always scans
  * them; this route only holds metadata and JSON-LD.
  *
- * Copy re-optimized 24 Oct 2026 (docs/content-optimization-brief.md,
- * "Special care"). The live URL ranks (Semrush US, 24 Oct) for "local seo
- * for home services companies", "home services seo agency", "home service
- * seo agency", "seo services for home services", "home services seo
- * services", "seo experts for home services", "home improvement seo
- * services / company" and "organic search for home service businesses";
- * the title keeps the live exact phrase "Local SEO for Home Service
- * Companies" and adds the head term "home services seo" (2,400/mo).
- * Canonical, breadcrumb, Service and FAQPage JSON-LD blocks are the live
- * page's (FAQ text comes from HS_FAQS). Robots: noindex until the owner
- * approves the swap. At swap time keyword-guard will report the title,
- * description, H1 and H2 changes: expected, update the baseline snapshot
- * in that commit and ship it on its own.
+ * 1 Dec 2026 optimization (owner: "its ranking very very low around 46";
+ * research in research_notes/Local SEO home services page Dec 2026/):
+ * - Title leads with the head term (home services seo, 2,400/mo) plus
+ *   "agency", the page's top GSC query family (home services seo agency /
+ *   company at 23–31), and the URL phrase "local seo for home services"
+ *   (880). "Contractors" stays out of the title, so /services/seo-for-
+ *   contractors keeps "seo for contractors".
+ * - The Service node names the page's phrases and lists the eight
+ *   deliverables. FAQPage is built from HS_FAQS (plain text via faqText).
+ *   Never add aggregateRating to a Service schema: GSC flags it.
  */
 
 import type { Metadata } from "next";
 import { HomeServicesSeoPage } from "@/components/rd/homeservices/HomeServicesSeoPage";
-import { HS_FAQS } from "@/components/rd/homeservices/content";
+import {
+  HS_FAQS,
+  PRO_CARDS,
+  faqText,
+} from "@/components/rd/homeservices/content";
 import { buildBreadcrumbJsonLd, buildServiceJsonLd } from "@/shared/seoSchemas";
+
+const PAGE_URL = "/services/local-seo-for-home-services";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Local SEO for Home Service Companies | Home Services SEO",
+    absolute: "Home Services SEO Agency | Local SEO for Home Services",
   },
   description:
-    "Local SEO for home service companies and contractors: Google Business Profile, reviews, service-area pages and AI search that win Map Pack calls and jobs.",
+    "Home services SEO and local SEO for contractors: Google Business Profile, service-area pages, reviews and AI search that turn Map Pack views into booked jobs.",
   keywords: [
-    "local seo for home services",
     "home services seo",
     "home service seo",
-    "local seo for contractors",
+    "local seo for home services",
     "seo for home services",
-    "local seo for home service companies",
-    "local seo for home service businesses",
-    "home services seo company",
     "home services seo agency",
-    "seo for home service companies",
+    "home services seo company",
+    "local seo for home service businesses",
+    "local seo for home service companies",
+    "local seo for contractors",
+    "seo for home service contractors",
+    "seo for home service franchises",
     "home improvement seo",
-    "google business profile for contractors",
   ],
-  alternates: { canonical: "/services/local-seo-for-home-services" },
-  // Redesign draft: out of the index until it replaces the live page.
+  alternates: { canonical: PAGE_URL },
   openGraph: {
     images: [
       {
@@ -54,10 +56,10 @@ export const metadata: Metadata = {
         alt: "Zonic Media — Marketing Agency for Small & Mid-Size Businesses",
       },
     ],
-    title: "Local SEO for Home Service Companies | Zonic Media",
+    title: "Home Services SEO Agency | Zonic Media",
     description:
-      "Home services SEO that puts plumbers, HVAC techs, roofers and other contractors in the Google Map Pack and AI answers. Book a free local SEO audit.",
-    url: "/services/local-seo-for-home-services",
+      "Local SEO for home service businesses, contractors and franchises: Map Pack rankings, AI answers and more booked jobs. Book a free local SEO audit.",
+    url: PAGE_URL,
     type: "website",
   },
 };
@@ -65,31 +67,49 @@ export const metadata: Metadata = {
 const breadcrumbJsonLd = buildBreadcrumbJsonLd([
   { name: "Home", url: "/" },
   { name: "Services", url: "/services" },
-  {
-    name: "Local SEO for Home Services",
-    url: "/services/local-seo-for-home-services",
-  },
+  { name: "Local SEO for Home Services", url: PAGE_URL },
 ]);
 
-const serviceJsonLd = buildServiceJsonLd({
-  name: "Local SEO for Home Services",
-  description:
-    "Home services SEO and local SEO for contractors: Google Business Profile, reviews, service-area pages and AI search visibility for plumbers, HVAC, roofers, electricians and other trades.",
-  pageUrl: "/services/local-seo-for-home-services",
-  serviceType: "Local SEO",
-  areaServed: "United States",
-});
+const serviceJsonLd = {
+  ...buildServiceJsonLd({
+    name: "Home Services SEO",
+    description:
+      "Home services SEO and local SEO for home service businesses, contractors and franchises: Google Business Profile optimization, service and town pages, technical SEO, citations, reviews, local links, AI search visibility and call and form tracking.",
+    pageUrl: PAGE_URL,
+    serviceType: "Local SEO",
+    areaServed: "United States",
+  }),
+  alternateName: [
+    "Local SEO for Home Services",
+    "Home Service SEO",
+    "Local SEO for Contractors",
+    "SEO for Home Service Franchises",
+    "Home Improvement SEO",
+  ],
+  audience: {
+    "@type": "BusinessAudience",
+    audienceType: "Home service businesses, contractors and franchises",
+  },
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Home Services SEO Services",
+    itemListElement: PRO_CARDS.map((c) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: c.title },
+    })),
+  },
+};
 
 const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  url: "https://www.zonicllc.com/services/local-seo-for-home-services",
+  url: `https://www.zonicllc.com${PAGE_URL}`,
   mainEntity: HS_FAQS.map((faq) => ({
     "@type": "Question",
     name: faq.question,
     acceptedAnswer: {
       "@type": "Answer",
-      text: faq.answer,
+      text: faqText(faq.answer),
     },
   })),
 };

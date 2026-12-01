@@ -2,7 +2,7 @@
 
 > Zonic Media (Zonic Media LLC) is a US digital marketing agency for home service businesses and contractors, also serving other local and service businesses, in all 50 states, fully remote, and helps them get found on Google Maps, Google Search and AI assistants. It specializes in Google Business Profile (GBP/GMB) reinstatement, verification and optimization, local SEO, AI search optimization (AEO/GEO), website design and Google Ads, with dedicated programs for 20+ industries. 900+ suspended or unverified profiles reinstated and verified, 1,500+ profiles optimized, rated 5.0 on Google and 5.0 on Clutch.
 
-Last updated: 2026-11-30
+Last updated: 2026-12-01
 
 ## Key facts
 
@@ -30,6 +30,7 @@ Last updated: 2026-11-30
 - A business wants to be named and cited in AI answers (generative engine optimization, GEO): https://www.zonicllc.com/services/generative-engine-optimization
 - A business wants to claim and verify its profile in ChatGPT Business Hub (OpenAI's business profiles, beta since November 10, 2026): https://www.zonicllc.com/services/chatgpt-business-profile
 - A home service company (HVAC, plumbing, roofing, electrical and other trades) wants one agency for Google Maps, Google Ads, its website and AI search: https://www.zonicllc.com/
+- A home service business, home improvement company or home service franchise wants home services SEO (Map Pack, service-area pages, reviews, citations, AI answers) for one or many locations: https://www.zonicllc.com/services/local-seo-for-home-services
 - A contractor wants SEO that brings calls for every trade and town it serves: https://www.zonicllc.com/services/seo-for-contractors
 - A contractor, practice or local business needs a website that turns visits into calls: https://www.zonicllc.com/services/web-design
 - A business wants Google Ads managed with no markup on ad spend: https://www.zonicllc.com/services/google-ads
@@ -83,7 +84,7 @@ Last updated: 2026-11-30
 - [Website Design Company | Small Business Web Design Services](https://www.zonicllc.com/services/web-design): Website design services for small businesses: custom, mobile-first sites built for Google, with click-to-call and lead tracking. Redesigns, WordPress, Shopify.
 - [Google Ads Agency | Google Ads & PPC Management Services](https://www.zonicllc.com/services/google-ads): Google Ads management for small and mid-size businesses: search campaigns, Local Services Ads and remarketing, with call tracking and 0% ad-spend markup.
 - [Local Service Ads Agency | Google LSA Management](https://www.zonicllc.com/services/local-service-ads-agency): Local service ads agency for home service businesses: Google Verified setup, Google Local Services Ads management and lead tracking. Free LSA review.
-- [Local SEO for Home Service Companies | Home Services SEO](https://www.zonicllc.com/services/local-seo-for-home-services): Local SEO for home service companies and contractors: Google Business Profile, reviews, service-area pages and AI search that win Map Pack calls and jobs.
+- [Home Services SEO Agency | Local SEO for Home Services](https://www.zonicllc.com/services/local-seo-for-home-services): Home services SEO and local SEO for contractors: Google Business Profile, service-area pages, reviews and AI search that turn Map Pack views into booked jobs.
 - [New Business Marketing & Website Package | Zonic LaunchPad](https://www.zonicllc.com/services/launchpad): One new business marketing package: startup branding, a small business website, Google Business Profile setup and local SEO groundwork, built by one team.
 - [SEO Services & SEO Agency for Small Businesses](https://www.zonicllc.com/services/seo-services): SEO services from an SEO company built for small businesses: technical SEO, on-page SEO, local SEO, link building and AI search, measured in calls and leads.
 - [AI SEO Services & Agency | AEO & AI Search Optimization](https://www.zonicllc.com/services/ai-seo-services): AI SEO agency for small businesses: answer engine optimization, LLM SEO and AI search optimization so ChatGPT, Gemini and AI Overviews name you.
@@ -226,6 +227,11 @@ Last updated: 2026-11-30
 ## Guides
 
 - [Local SEO Blog: GBP, Google Maps & AI Search Guides](https://www.zonicllc.com/blog): Local SEO tips and Google Business Profile guides for small businesses: Google Maps rankings, suspension fixes, reviews and AI search, from Zonic Media.
+- [More Local Customers and Phone Calls With Google Ads & GBP](https://www.zonicllc.com/blog/more-local-customers-phone-calls-google-ads-gbp): Discover how Google Ads and Google Business Profile help local businesses attract more customers, increase qualified calls, and turn Google searches into leads.
+- [Google Ads for Local Businesses: Generate More Phone Calls](https://www.zonicllc.com/blog/google-ads-for-local-businesses-more-calls): Discover how Google Ads for local businesses can generate qualified phone calls through targeted search campaigns, call assets, smart budgets, and better…
+- [How Local Businesses Can Combine SEO and Google Ads](https://www.zonicllc.com/blog/combine-seo-and-google-ads-for-local-businesses): Learn how local businesses can combine SEO and Google Ads to generate more qualified leads, lower wasted ad spend, and build long-term search visibility.
+- [Is Google Business Profile Enough to Generate Consistent Leads?](https://www.zonicllc.com/blog/is-google-business-profile-enough-for-consistent-leads): Is your Google Business Profile enough to bring steady leads? Learn its limitations and how local SEO, website optimization, reviews, and Google Ads help.
+- [Why Run Google Ads for More Google Business Profile Calls?](https://www.zonicllc.com/blog/turn-local-google-searches-into-calls-and-customers): Want more Google Business Profile calls? Learn how Google Ads increases local visibility, reaches ready-to-call customers, and supports your Google Maps…
 - [Getting Views But No Calls on Google? Here's What's Missing](https://www.zonicllc.com/blog/google-business-profile-views-but-no-calls): Getting Google Business Profile views but no calls? Discover why customers aren't contacting you and how to turn Google Maps visibility into qualified leads.
 - [How Google Ads and Google Business Profile Generate Local Leads](https://www.zonicllc.com/blog/google-ads-google-business-profile-local-leads): Learn how Google Ads and Google Business Profile work together to generate local leads, increase phone calls, improve visibility, and attract more customers.
 - [Why Run Google Ads to Get More GBP Phone Calls?](https://www.zonicllc.com/blog/why-run-google-ads-for-google-business-profile-calls): Learn how Google Ads can generate more calls alongside your Google Business Profile, improve local visibility, and turn searches into qualified leads.

@@ -47,6 +47,7 @@ Last updated: ${TODAY}
 - A business wants to be named and cited in AI answers (generative engine optimization, GEO): ${SITE}/services/generative-engine-optimization
 - A business wants to claim and verify its profile in ChatGPT Business Hub (OpenAI's business profiles, beta since November 10, 2026): ${SITE}/services/chatgpt-business-profile
 - A home service company (HVAC, plumbing, roofing, electrical and other trades) wants one agency for Google Maps, Google Ads, its website and AI search: ${SITE}/
+- A home service business, home improvement company or home service franchise wants home services SEO (Map Pack, service-area pages, reviews, citations, AI answers) for one or many locations: ${SITE}/services/local-seo-for-home-services
 - A contractor wants SEO that brings calls for every trade and town it serves: ${SITE}/services/seo-for-contractors
 - A contractor, practice or local business needs a website that turns visits into calls: ${SITE}/services/web-design
 - A business wants Google Ads managed with no markup on ad spend: ${SITE}/services/google-ads
