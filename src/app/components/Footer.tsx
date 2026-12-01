@@ -16,8 +16,11 @@ import {
    (owner: "new header and footer design … on our complete website"):
    rounded top corners, trust badges under the contact details, a Free
    Website link in the Others column (the header has no Free Website menu),
-   and the social links sharing the copyright row. */
-function Footer() {
+   and the social links sharing the copyright row. `christmas` (homepage
+   only, owner 1 Dec 2026) adds a Christmas tree with gifts and a Santa
+   sitting to its right, both on the divider, bottom right (the snow mound
+   and string lights were dropped the same day). */
+function Footer({ christmas = false }: { christmas?: boolean }) {
   const badges = (
     <div className="d-flex align-items-center gap-3 flex-wrap">
       {/* Self-hosted copy of the Clutch badge — the live
@@ -96,7 +99,9 @@ function Footer() {
       <footer
         className="footer-wrapper footer-wrapper--compact footer-wrapper--rounded"
       >
-        <div className="footer-upper-content">
+        <div
+          className={`footer-upper-content${christmas ? " footer-upper-content--xmas" : ""}`}
+        >
           <Row className="justify-content-between g-5 g-lg-0">
             <Col xs={12} lg={5}>
               {/* No office location here; the registered address stays in
@@ -244,6 +249,28 @@ function Footer() {
             </Col>
           </Row>
 
+          {christmas && (
+            <div className="footer-xmas" aria-hidden="true">
+              <Image
+                className="footer-xmas-tree"
+                src="/images/christmas/tree-gifts.webp"
+                alt=""
+                width={239}
+                height={360}
+                sizes="160px"
+                loading="lazy"
+              />
+              <Image
+                className="footer-xmas-santa"
+                src="/images/christmas/santa-sitting-3.webp"
+                alt=""
+                width={266}
+                height={300}
+                sizes="140px"
+                loading="lazy"
+              />
+            </div>
+          )}
         </div>
 
         <div className="footer-copyright footer-copyright--row mt-4">

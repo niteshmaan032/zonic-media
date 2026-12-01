@@ -294,3 +294,55 @@
     border-radius: 28px 28px 0 0;
   }
 }
+
+/* Christmas tree and a sitting Santa on the homepage footer (owner,
+   1 Dec 2026; Footer `christmas` prop). Desktop: pinned bottom right,
+   standing on the divider in the space under the Others and Legal
+   columns. Below 992px the columns stack, so they sit in the flow at the
+   end, right-aligned and a little smaller. */
+.footer-upper-content--xmas {
+  position: relative;
+}
+.footer-xmas {
+  display: flex;
+  align-items: flex-end;
+  align-self: flex-end;
+  margin-bottom: -40px;
+  pointer-events: none;
+}
+.footer-xmas-tree {
+  display: block;
+  width: auto;
+  height: 170px;
+}
+.footer-xmas-santa {
+  display: block;
+  width: auto;
+  height: 110px;
+  margin-left: -6px;
+}
+@media (min-width: 992px) {
+  .footer-xmas {
+    position: absolute;
+    right: 10px;
+    bottom: 0;
+    margin-bottom: 0;
+  }
+  .footer-xmas-tree {
+    height: 210px;
+  }
+  .footer-xmas-santa {
+    height: 135px;
+    margin-left: -8px;
+  }
+}
+/* Narrower desktops: a little smaller so the tree clears the long
+   Services links. */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .footer-xmas-tree {
+    height: 175px;
+  }
+  .footer-xmas-santa {
+    height: 112px;
+  }
+}

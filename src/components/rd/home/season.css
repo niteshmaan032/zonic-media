@@ -1,0 +1,20 @@
+/* Christmas sky behind the homepage hero (owner, 1 Dec 2026: "blueish bg
+   like /services/chatgpt-business-profile, snow in white"). Same sky blue
+   as that page, but the clouds are soft gradients rather than its texture
+   image. Fades to white behind the stat cards. Shown while season.ts says
+   it is Christmas. */
+.home-sky {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: calc(100% - 140px);
+  background:
+    radial-gradient(38% 15% at 14% 30%, rgba(255, 255, 255, 0.55), transparent 70%),
+    radial-gradient(30% 11% at 32% 12%, rgba(255, 255, 255, 0.35), transparent 70%),
+    radial-gradient(34% 13% at 84% 22%, rgba(255, 255, 255, 0.5), transparent 70%),
+    radial-gradient(46% 17% at 62% 52%, rgba(255, 255, 255, 0.4), transparent 70%),
+    radial-gradient(30% 11% at 8% 64%, rgba(255, 255, 255, 0.35), transparent 70%),
+    linear-gradient(180deg, #86ccf5 0%, #95d3f7 45%, #b2dff9 100%);
+  -webkit-mask-image: linear-gradient(#000 62%, transparent);
+  mask-image: linear-gradient(#000 62%, transparent);
+}
