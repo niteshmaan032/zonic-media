@@ -55,6 +55,16 @@
 .footer-menus {
   display: flex;
   justify-content: space-between;
+  gap: 24px 28px;
+}
+
+/* Services, Locations and Others (16 Dec 2026): on small laptops
+   (992–1199px) a column drops to a second line instead of squeezing the
+   words. */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .footer-menus {
+    flex-wrap: wrap;
+  }
 }
 
 .footer-menus ul {
@@ -270,41 +280,6 @@
   width: 92px;
   height: auto;
 }
-/* Locations row (16 Dec 2026): every city page as a plain link, between the
-   upper block and the copyright row. */
-.footer-locations {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 12px 20px;
-  margin-top: 32px;
-  padding-top: 24px;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  color: var(--white);
-}
-.footer-locations-head {
-  font-size: 18px;
-  font-weight: 500;
-}
-.footer-locations ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 22px;
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-.footer-locations a {
-  font-size: 15.5px;
-  color: var(--white);
-  text-decoration: none;
-  opacity: 0.88;
-}
-.footer-locations a:hover {
-  color: var(--primary);
-  opacity: 1;
-}
-
 .footer-copyright--row {
   display: flex;
   flex-wrap: wrap;
@@ -317,6 +292,28 @@
 }
 .footer-copyright--row p {
   margin: 0;
+}
+/* Legal links beside the copyright (16 Dec 2026). */
+.footer-legal-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 28px;
+}
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footer-legal a {
+  color: var(--white);
+  text-decoration: none;
+}
+.footer-legal a:hover {
+  color: var(--primary);
 }
 
 /* Rounded top corners (24 Oct 2026, owner); sitewide since 26 Oct. */
@@ -332,8 +329,8 @@
 
 /* Christmas tree and a sitting Santa on the homepage footer (owner,
    1 Dec 2026; Footer `christmas` prop). Desktop: pinned bottom right,
-   standing on the divider in the space under the Others and Legal
-   columns. Below 992px the columns stack, so they sit in the flow at the
+   standing on the divider in the space under the Others column (the
+   Legal column moved to the copyright row on 16 Dec 2026). Below 992px the columns stack, so they sit in the flow at the
    end, right-aligned and a little smaller. */
 .footer-upper-content--xmas {
   position: relative;

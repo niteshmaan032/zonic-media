@@ -16,23 +16,23 @@ import {
    (owner: "new header and footer design … on our complete website"):
    rounded top corners, trust badges under the contact details, a Free
    Website link in the Others column (the header has no Free Website menu),
-   and the social links sharing the copyright row. `christmas` (homepage
+   and the social links sharing the copyright row (with the legal links
+   next to the copyright since 16 Dec 2026). `christmas` (homepage
    only, owner 1 Dec 2026) adds a Christmas tree with gifts and a Santa
    sitting to its right, both on the divider, bottom right (the snow mound
    and string lights were dropped the same day). */
 
-/* City pages for the Locations row (16 Dec 2026; the Philadelphia SEO link
-   moved here from the Services column). */
+/* Locations column (16 Dec 2026): each city hub as a plain link on every
+   page. The header's mega-menu panels mount after load, so crawlers that
+   don't run JavaScript (Bing, AI tools) only find city pages here. A
+   full-width row of all 12 city pages was replaced the same day (owner:
+   not good UI); the hubs link their own SEO, PPC and web design pages.
+   Philadelphia SEO keeps the footer link it had in the Services column. */
 const FOOTER_LOCATIONS: [string, string][] = [
-  ["Delaware Digital Marketing", "/services/delaware/digital-marketing"],
-  ["Delaware SEO", "/services/delaware/seo"],
-  ["Delaware Web Design", "/services/delaware/web-design"],
-  ["Delaware PPC", "/services/delaware/ppc"],
+  ["Delaware", "/services/delaware/digital-marketing"],
   ["Wilmington, DE", "/services/wilmington/digital-marketing"],
-  ["Philadelphia Digital Marketing", "/services/philadelphia/digital-marketing"],
-  ["Philadelphia SEO Company", "/services/philadelphia/local-seo"],
-  ["Philadelphia PPC", "/services/philadelphia/ppc"],
-  ["Philadelphia SEM", "/services/philadelphia/sem"],
+  ["Philadelphia", "/services/philadelphia/digital-marketing"],
+  ["Philadelphia SEO", "/services/philadelphia/local-seo"],
   ["New York City", "/services/nyc/digital-marketing"],
   ["Florida", "/services/florida/digital-marketing"],
   ["Dallas–Fort Worth", "/services/dallas-fort-worth/digital-marketing-agency"],
@@ -165,7 +165,7 @@ function Footer({ christmas = false }: { christmas?: boolean }) {
               {badges}
             </Col>
 
-            <Col xs={12} lg={5}>
+            <Col xs={12} lg={6}>
               <div className="footer-menus">
                 <ul>
                   <li className="footer-menus-head">Services</li>
@@ -224,6 +224,15 @@ function Footer({ christmas = false }: { christmas?: boolean }) {
                 </ul>
 
                 <ul>
+                  <li className="footer-menus-head">Locations</li>
+                  {FOOTER_LOCATIONS.map(([label, href]) => (
+                    <li key={href}>
+                      <Link href={href}>{label}</Link>
+                    </li>
+                  ))}
+                </ul>
+
+                <ul>
                   <li className="footer-menus-head">Others</li>
                   <li>
                     <Link href={SITE_PATHS.about}>About Us</Link>
@@ -247,24 +256,6 @@ function Footer({ christmas = false }: { christmas?: boolean }) {
                   </li>
                 </ul>
 
-                <ul>
-                  <li className="footer-menus-head">Legal</li>
-                  <li>
-                    <Link href={SITE_PATHS.terms}>Terms & Condition</Link>
-                  </li>
-                  <li>
-                    <Link href={SITE_PATHS.privacy}>Privacy Policy</Link>
-                  </li>
-                  <li>
-                    <Link href={SITE_PATHS.refund}>Refund Policy</Link>
-                  </li>
-                  {/* <li>
-                    <Link href={SITE_PATHS.legalPlaceholder}>
-                      Fair Use Policy
-                    </Link>
-                  </li> */}
-                </ul>
-                <div></div>
               </div>
             </Col>
           </Row>
@@ -293,26 +284,26 @@ function Footer({ christmas = false }: { christmas?: boolean }) {
           )}
         </div>
 
-        {/* Every city page linked from every page, as plain HTML (16 Dec
-            2026): the header mega-menu panels mount after load, so crawlers
-            that don't run JavaScript never saw these links. Sits below the
-            upper block so it clears the Christmas figures. */}
-        <nav className="footer-locations" aria-label="Locations">
-          <span className="footer-locations-head">Locations</span>
-          <ul>
-            {FOOTER_LOCATIONS.map(([label, href]) => (
-              <li key={href}>
-                <Link href={href}>{label}</Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
         <div className="footer-copyright footer-copyright--row mt-4">
           {socials}
-          <p className="text-white d-flex align-item-center gap-1">
-            <MdCopyright /> 2026 . All Rights Reserved
-          </p>
+          {/* Legal links sit just left of the copyright (owner, 16 Dec 2026);
+              they were a fourth menu column. */}
+          <div className="footer-legal-row">
+            <ul className="footer-legal">
+              <li>
+                <Link href={SITE_PATHS.terms}>Terms & Condition</Link>
+              </li>
+              <li>
+                <Link href={SITE_PATHS.privacy}>Privacy Policy</Link>
+              </li>
+              <li>
+                <Link href={SITE_PATHS.refund}>Refund Policy</Link>
+              </li>
+            </ul>
+            <p className="text-white d-flex align-item-center gap-1">
+              <MdCopyright /> 2026 . All Rights Reserved
+            </p>
+          </div>
         </div>
       </footer>
     </>
