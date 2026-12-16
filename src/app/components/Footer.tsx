@@ -20,6 +20,24 @@ import {
    only, owner 1 Dec 2026) adds a Christmas tree with gifts and a Santa
    sitting to its right, both on the divider, bottom right (the snow mound
    and string lights were dropped the same day). */
+
+/* City pages for the Locations row (16 Dec 2026; the Philadelphia SEO link
+   moved here from the Services column). */
+const FOOTER_LOCATIONS: [string, string][] = [
+  ["Delaware Digital Marketing", "/services/delaware/digital-marketing"],
+  ["Delaware SEO", "/services/delaware/seo"],
+  ["Delaware Web Design", "/services/delaware/web-design"],
+  ["Delaware PPC", "/services/delaware/ppc"],
+  ["Wilmington, DE", "/services/wilmington/digital-marketing"],
+  ["Philadelphia Digital Marketing", "/services/philadelphia/digital-marketing"],
+  ["Philadelphia SEO Company", "/services/philadelphia/local-seo"],
+  ["Philadelphia PPC", "/services/philadelphia/ppc"],
+  ["Philadelphia SEM", "/services/philadelphia/sem"],
+  ["New York City", "/services/nyc/digital-marketing"],
+  ["Florida", "/services/florida/digital-marketing"],
+  ["Dallas–Fort Worth", "/services/dallas-fort-worth/digital-marketing-agency"],
+];
+
 function Footer({ christmas = false }: { christmas?: boolean }) {
   const badges = (
     <div className="d-flex align-items-center gap-3 flex-wrap">
@@ -178,6 +196,13 @@ function Footer({ christmas = false }: { christmas?: boolean }) {
                   <li>
                     <Link href="/services/google-ads">Pay Per Click (PPC)</Link>
                   </li>
+                  {/* Sitewide link to the LSA page (16 Dec 2026): it had
+                      ~14 links in page text and sat at position 53. */}
+                  <li>
+                    <Link href="/services/local-service-ads-agency">
+                      Local Service Ads
+                    </Link>
+                  </li>
                   <li>
                     <Link href="/services/local-seo-for-home-services">
                       Local SEO
@@ -189,11 +214,6 @@ function Footer({ christmas = false }: { christmas?: boolean }) {
                   <li>
                     <Link href="/services/local-seo-packages">
                       Local SEO Packages
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/services/philadelphia/local-seo">
-                      Philadelphia SEO Company
                     </Link>
                   </li>
                   <li>
@@ -272,6 +292,21 @@ function Footer({ christmas = false }: { christmas?: boolean }) {
             </div>
           )}
         </div>
+
+        {/* Every city page linked from every page, as plain HTML (16 Dec
+            2026): the header mega-menu panels mount after load, so crawlers
+            that don't run JavaScript never saw these links. Sits below the
+            upper block so it clears the Christmas figures. */}
+        <nav className="footer-locations" aria-label="Locations">
+          <span className="footer-locations-head">Locations</span>
+          <ul>
+            {FOOTER_LOCATIONS.map(([label, href]) => (
+              <li key={href}>
+                <Link href={href}>{label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         <div className="footer-copyright footer-copyright--row mt-4">
           {socials}

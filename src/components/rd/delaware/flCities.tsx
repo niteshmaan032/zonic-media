@@ -6,6 +6,7 @@ import { fortLauderdaleUi } from "./flFortLauderdaleUi";
 import { sarasotaUi } from "./flSarasotaUi";
 import { stPetersburgUi } from "./flStPetersburgUi";
 import { fortMyersUi } from "./flFortMyersUi";
+import { dePpcUi } from "./dePpcUi";
 import type { DelawareKind, FlCityKind, FlCityUi } from "./types";
 
 /* Florida city digital marketing pages (18 Nov 2026): each city's UI set,
@@ -22,6 +23,12 @@ const FL_CITY_UI: Record<FlCityKind, FlCityUi> = {
   "fl-fort-myers": fortMyersUi,
 };
 
+/* Later pages built the same way (16 Dec 2026: Delaware PPC). */
+const PAGE_UI: Partial<Record<DelawareKind, FlCityUi>> = {
+  ...FL_CITY_UI,
+  "de-ppc": dePpcUi,
+};
+
 export function cityUi(kind: DelawareKind): FlCityUi | null {
-  return kind in FL_CITY_UI ? FL_CITY_UI[kind as FlCityKind] : null;
+  return PAGE_UI[kind] ?? null;
 }

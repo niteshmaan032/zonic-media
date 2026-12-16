@@ -2,7 +2,7 @@
 
 > Zonic Media (Zonic Media LLC) is a US digital marketing agency for home service businesses and contractors, also serving other local and service businesses, in all 50 states, fully remote, and helps them get found on Google Maps, Google Search and AI assistants. It specializes in Google Business Profile (GBP/GMB) reinstatement, verification and optimization, local SEO, AI search optimization (AEO/GEO), website design and Google Ads, with dedicated programs for 20+ industries. 900+ suspended or unverified profiles reinstated and verified, 1,500+ profiles optimized, rated 5.0 on Google and 5.0 on Clutch.
 
-Last updated: 2026-12-01
+Last updated: 2026-12-16
 
 ## Key facts
 
@@ -83,7 +83,7 @@ Last updated: 2026-12-01
 
 - [Website Design Company | Small Business Web Design Services](https://www.zonicllc.com/services/web-design): Website design services for small businesses: custom, mobile-first sites built for Google, with click-to-call and lead tracking. Redesigns, WordPress, Shopify.
 - [Google Ads Agency | Google Ads & PPC Management Services](https://www.zonicllc.com/services/google-ads): Google Ads management for small and mid-size businesses: search campaigns, Local Services Ads and remarketing, with call tracking and 0% ad-spend markup.
-- [Local Service Ads Agency | Google LSA Management](https://www.zonicllc.com/services/local-service-ads-agency): Local service ads agency for home service businesses: Google Verified setup, Google Local Services Ads management and lead tracking. Free LSA review.
+- [Local Service Ads Agency | Local Services Ads Management](https://www.zonicllc.com/services/local-service-ads-agency): Local service ads management for HVAC, plumbing, roofing and other home services: Google Verified setup, missed-call protection and booked-job reports. Free review.
 - [Home Services SEO Agency | Local SEO for Home Services](https://www.zonicllc.com/services/local-seo-for-home-services): Home services SEO and local SEO for contractors: Google Business Profile, service-area pages, reviews and AI search that turn Map Pack views into booked jobs.
 - [New Business Marketing & Website Package | Zonic LaunchPad](https://www.zonicllc.com/services/launchpad): One new business marketing package: startup branding, a small business website, Google Business Profile setup and local SEO groundwork, built by one team.
 - [SEO Services & SEO Agency for Small Businesses](https://www.zonicllc.com/services/seo-services): SEO services from an SEO company built for small businesses: technical SEO, on-page SEO, local SEO, link building and AI search, measured in calls and leads.
@@ -97,8 +97,9 @@ Last updated: 2026-12-01
 ## Locations
 
 - [Digital Marketing Agency in Delaware | Zonic Media, Dover DE](https://www.zonicllc.com/services/delaware/digital-marketing): Delaware digital marketing agency for businesses in Dover, Wilmington and beyond: local SEO, Google Ads, social media and web design in all three counties.
-- [SEO Company in Delaware | SEO Services in Dover, DE](https://www.zonicllc.com/services/delaware/seo): Delaware SEO company for Wilmington, Dover and Lewes: local SEO, Google Business Profile, technical SEO and content that help Delaware businesses rank higher.
+- [Delaware SEO Company | SEO Services in Delaware & Dover, DE](https://www.zonicllc.com/services/delaware/seo): Delaware SEO company for Wilmington, Dover and Lewes: local SEO, Google Business Profile, technical SEO and content that help Delaware businesses rank higher.
 - [Web Design Delaware | Custom Website Design in Dover, DE](https://www.zonicllc.com/services/delaware/web-design): Delaware web design company for Dover, Wilmington and Lewes: custom, SEO-ready websites for businesses in all three counties, built fast and mobile-first.
+- [Delaware PPC Agency | PPC Management & Google Ads in DE](https://www.zonicllc.com/services/delaware/ppc): Delaware PPC agency for Google Ads and pay-per-click management: campaigns for New Castle, Kent and Sussex counties, call tracking and a free ads audit.
 - [Digital Marketing Agency in Wilmington, DE | Wilmington SEO](https://www.zonicllc.com/services/wilmington/digital-marketing): Wilmington, DE digital marketing agency for search engine optimization, Google Maps, Google Ads and web design across New Castle County.
 - [Local SEO Services NYC | New York Local SEO Company](https://www.zonicllc.com/services/nyc/local-seo): Local SEO services in NYC: Google Business Profile, reviews, citations and neighborhood pages that rank New York businesses in the Map Pack, borough by borough.
 - [Digital Marketing Agency NYC | New York Marketing Company](https://www.zonicllc.com/services/nyc/digital-marketing): NYC digital marketing agency for local businesses: Google Maps, Google Ads, social media and websites run by one team and reported in calls and booked jobs.
@@ -115,7 +116,7 @@ Last updated: 2026-12-01
 - [Digital Marketing Agency St. Petersburg, FL | St. Pete Marketing](https://www.zonicllc.com/services/st-petersburg/digital-marketing): Digital marketing agency in St. Petersburg, FL: local SEO, Google Ads, web design, reviews and AI search for St. Pete and Pinellas businesses, town by town.
 - [Digital Marketing Fort Myers | Lee County Marketing Agency](https://www.zonicllc.com/services/fort-myers/digital-marketing): Fort Myers digital marketing agency for Lee County businesses: local SEO, Google Ads, web design and AI search, timed to season and storm repairs.
 - [NYC Web Design Agency | Web Design New York & Brooklyn](https://www.zonicllc.com/services/nyc/web-design): Web design in NYC for small businesses: fast, accessible websites with booking, payments and local SEO built in, for Manhattan, Brooklyn, Queens and beyond.
-- [Digital Marketing Agency Philadelphia | SEO, Ads & Social](https://www.zonicllc.com/services/philadelphia/digital-marketing): Philadelphia digital marketing agency for local businesses: Google Maps, SEO, Google Ads, social media and websites run as one plan, priced flat. Free audit.
+- [Digital Marketing Agency Philadelphia | SEO, Ads & Social](https://www.zonicllc.com/services/philadelphia/digital-marketing): Philadelphia digital marketing agency for local businesses: Google Maps, SEO, Google Ads, social media and websites run as one plan, month to month. Free audit.
 - [Digital Marketing Agency Dallas–Fort Worth](https://www.zonicllc.com/services/dallas-fort-worth/digital-marketing-agency): Dallas–Fort Worth digital marketing agency for local businesses: Google Business Profile, local SEO, web design and Google Ads. Free audit, no contracts.
 - [Dallas Web Design & Fort Worth Website Design](https://www.zonicllc.com/services/dallas-fort-worth/web-design-agency): Dallas web design agency building fast, mobile-first websites that turn Dallas–Fort Worth visitors into calls. Free strategy call and a flat project quote.
 - [Local SEO Dallas & Fort Worth | Dallas Local SEO Company](https://www.zonicllc.com/services/dallas-fort-worth/local-seo-agency): Dallas local SEO company for DFW businesses: Google Business Profile, reviews, listings and suburb pages that win the Map Pack in Dallas, Fort Worth and beyond.

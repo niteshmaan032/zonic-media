@@ -75,7 +75,7 @@ export const metadata: Metadata = {
     ],
     title: "Digital Marketing Agency in Wilmington, DE | Wilmington SEO",
     description:
-      "SEO, Google Maps, Google Ads and websites for Wilmington, Delaware businesses, from a Delaware agency. Free audit.",
+      "SEO, Google Maps, Google Ads and websites for Wilmington, DE businesses across New Castle County. Free audit.",
     url: PAGE_PATH,
     type: "website",
   },
@@ -95,7 +95,7 @@ const serviceJsonLd = {
   serviceType: "Digital Marketing",
   url: `${SITE_URL}${PAGE_PATH}`,
   description:
-    "Search engine optimization, Google Business Profile management, Google Ads and web design for Wilmington, Delaware businesses, from a Delaware agency.",
+    "Search engine optimization, Google Business Profile management, Google Ads and web design for Wilmington, DE businesses across New Castle County.",
   provider: {
     "@type": "Organization",
     "@id": `${SITE_URL}/#organization`,
@@ -202,12 +202,12 @@ const data: DelawareData = {
     eyebrow: "",
     h1Start: "Wilmington Digital Marketing Agency",
     h1Highlight: "Growing New Castle County Businesses",
-    sub: "Zonic Media helps Wilmington businesses win local search with SEO, Google Business Profile work, Google Ads and websites. We are a Delaware company, planning your marketing suburb by suburb, from downtown to Newark, Hockessin and Middletown.",
+    sub: "Zonic Media helps Wilmington businesses win local search with SEO, Google Business Profile work, Google Ads and websites. We plan your marketing suburb by suburb, from downtown to Newark, Hockessin and Middletown.",
     media: {
       src: "/images/geo/wilmington-digital-marketing/wilmington-riverfront-business-owner.webp",
       alt: "Wilmington business owner using a phone along the Christina Riverfront",
     },
-    floatA: { strong: "Delaware company", text: "statewide" },
+    floatA: { strong: "New Castle County", text: "suburb by suburb" },
     floatB: { strong: "5.0 on Google", text: "client rating" },
     stats: [
       {
@@ -312,11 +312,12 @@ const data: DelawareData = {
         desc: "Pay-per-click and Local Services Ads aimed at Wilmington and its suburbs, with waste trimmed every week.",
         points: [
           "Ads by suburb and service",
-          "Google Guaranteed badge setup",
+          // Google Verified replaced Google Guaranteed in Oct 2025.
+          "Google Verified badge setup",
           "Weekly search-term reviews",
         ],
-        href: "/services/google-ads",
-        link: "How we manage Google Ads",
+        href: "/services/delaware/ppc",
+        link: "See PPC management in Delaware",
       },
       {
         tone: "gold",
@@ -395,7 +396,7 @@ const data: DelawareData = {
       {
         tag: "Week 1",
         title: "Free Map Pack and Market Review",
-        desc: "We see who holds the Map Pack in your suburbs, check your profile and site, and return a flat-rate plan.",
+        desc: "We see who holds the Map Pack in your suburbs, check your profile and site, and return a fixed-price plan.",
       },
       {
         tag: "Weeks 2–4",
@@ -434,7 +435,7 @@ const data: DelawareData = {
   },
   compare: {
     h2: "Comparing Marketing Agencies in Wilmington, DE",
-    lead: "Here's what changes when your agency answers to you in Delaware.",
+    lead: "Here's what changes when your marketing is planned around Wilmington, DE.",
     themTitle: "Out-of-Area Agency",
     themSub: "Why so many Wilmington campaigns stall",
     them: [
@@ -445,7 +446,7 @@ const data: DelawareData = {
       "Contracts that outlive the results",
     ],
     usTitle: "Zonic Media in Wilmington",
-    usSub: "Answerable in Delaware",
+    usSub: "Planned around New Castle County",
     us: [
       "A registered Delaware company",
       "Targeting by suburb, Newark to Claymont",
@@ -463,7 +464,7 @@ const data: DelawareData = {
     ],
   },
   why: {
-    h2: "A Delaware Company Wilmington Can Hold to Account",
+    h2: "A Marketing Partner Wilmington, DE Can Hold to Account",
     lead: "Plenty of agencies sell Wilmington searches with one generic plan. We plan by suburb and report every lead back to you.",
     cards: [
       {
@@ -537,7 +538,7 @@ const data: DelawareData = {
   form: {
     eyebrow: "",
     h2: "Request a Wilmington Market Review",
-    lead: "Tell us about your business and we'll send a market review and a plan at one flat price.",
+    lead: "Tell us about your business and we'll send a market review and a plan at one fixed price.",
     formType: "wilmington-digital-marketing",
     badge: "Free Audit",
     title: "Request your Wilmington audit",
@@ -616,10 +617,10 @@ const extras: DelawareExtras = {
       {
         label: "Paid search",
         title: "Google Ads and LSAs That Make the Phone Ring",
-        body: "Local Services Ads put a Google Guaranteed badge at the very top, and search ads cover the terms you don't rank for yet. We run both by suburb and trim wasted spend weekly.",
+        body: "Local Services Ads put a Google Verified badge at the very top, and search ads cover the terms you don't rank for yet. We run both by suburb and trim wasted spend weekly.",
         points: [
           {
-            t: "Google Guaranteed",
+            t: "Google Verified",
             d: "Local Services Ads set up and managed.",
           },
           { t: "Suburb budgets", d: "Spend aimed where the best jobs are." },

@@ -9,6 +9,13 @@
  * DELAWARE SEO — the #1 content gap in the Aug 2026 SEO plan. Primary keyword
  * "seo company delaware"; every top-5 competitor ranks an exact-match
  * Delaware-SEO URL.
+ *
+ * 16 Dec 2026 (location pages audit, Phase 1; owner's go-ahead): title leads
+ * with "Delaware SEO Company" (page at 15–20 for delaware seo / seo company
+ * delaware, KD 9–14); towns named per county in the about card; a "based in
+ * Delaware?" FAQ answered without office claims; Delaware County, PA
+ * searches pointed at the Philadelphia SEO page; honest image alt and no
+ * "Delaware web design team". See research_notes/ and the owner's sheet.
  */
 
 import type { Metadata } from "next";
@@ -50,7 +57,7 @@ import {
 const PAGE_PATH = "/services/delaware/seo";
 
 export const metadata: Metadata = {
-  title: { absolute: "SEO Company in Delaware | SEO Services in Dover, DE" },
+  title: { absolute: "Delaware SEO Company | SEO Services in Delaware & Dover, DE" },
   description:
     "Delaware SEO company for Wilmington, Dover and Lewes: local SEO, Google Business Profile, technical SEO and content that help Delaware businesses rank higher.",
   keywords: [
@@ -79,7 +86,7 @@ export const metadata: Metadata = {
         alt: "Zonic Media — Marketing Agency for Small & Mid-Size Businesses",
       },
     ],
-    title: "SEO Company in Delaware | SEO Services in Dover, DE",
+    title: "Delaware SEO Company | SEO Services in Delaware & Dover, DE",
     description:
       "SEO company for Delaware businesses in Dover, Wilmington and Lewes: local SEO, Google Business Profile, technical fixes and content. Free audit.",
     url: PAGE_PATH,
@@ -140,7 +147,7 @@ const DelSeoFaqs = [
   {
     question: "Do you offer SEO in Dover, Wilmington and Lewes?",
     answer:
-      "Yes. We cover the whole state: Wilmington, Newark and the rest of New Castle County; Dover, Smyrna, Milford and Kent County; and Lewes, Rehoboth Beach, Seaford, Millsboro and Sussex County. We also help Delaware businesses that sell into nearby Maryland and Pennsylvania.",
+      "Yes. We cover the whole state: Wilmington, Newark and the rest of New Castle County; Dover, Smyrna, Milford and Kent County; and Lewes, Rehoboth Beach, Seaford, Millsboro and Sussex County. We also help Delaware businesses that sell into nearby Maryland and Pennsylvania. Searching for Delaware County, Pennsylvania? That is covered by our Philadelphia SEO service.",
   },
   {
     question: "What sets your SEO company apart from others in Delaware?",
@@ -150,7 +157,7 @@ const DelSeoFaqs = [
   {
     question: "Can SEO be built into a new website?",
     answer:
-      "Yes, and doing both at once costs less. When we build your site, target keywords, tidy page structure and schema are part of the plan from day one, so you never pay a second time to fix search problems after launch. Our Delaware web design team handles the build.",
+      "Yes, and doing both at once costs less. When we build your site, target keywords, tidy page structure and schema are part of the plan from day one, so you never pay a second time to fix search problems after launch. Our Delaware web design service handles the build.",
   },
   {
     question: "Do you sell one-time SEO projects?",
@@ -166,6 +173,11 @@ const DelSeoFaqs = [
     question: "Can an SEO company guarantee first-page rankings?",
     answer:
       "No honest one can. Google changes results daily and no agency controls them. What we guarantee is what we control: the work in your plan, full access to your accounts and a monthly report that shows your rankings, what moved and the work behind it.",
+  },
+  {
+    question: "Do I need an SEO company based in Delaware?",
+    answer:
+      "No. What matters is a plan built around Delaware's towns and the way people here search. Zonic Media is registered in Delaware and works with clients across all three counties by phone, email and video, so you get county-level SEO without paying for a storefront.",
   },
   {
     question: "How do I pick the best SEO company in Delaware?",
@@ -374,8 +386,8 @@ const data: DelawareData = {
       <>
         All work stays in-house. Want calls while rankings build? We pair SEO
         with{" "}
-        <Link href="/services/google-ads" className="phl-inline-link">
-          Google Ads
+        <Link href="/services/delaware/ppc" className="phl-inline-link">
+          Delaware PPC management
         </Link>
         , and if your listing is ever suspended, our{" "}
         <Link
@@ -692,7 +704,8 @@ const extras: DelawareExtras = {
   // Owner's photo (22 Oct); crop keeps the wall sign in frame.
   aboutPhoto: {
     src: "/images/delaware/delaware-digital-marketing-team.webp",
-    alt: "Zonic Media's Delaware SEO team reviewing search rankings and organic traffic results together in the office",
+    // Honest alt (16 Dec 2026): no "Delaware team" or "in the office".
+    alt: "Zonic Media team reviewing search rankings and organic traffic results",
     position: "50% 18%",
   },
   // Own pillar colours (owner: a different set on every page).
@@ -716,9 +729,9 @@ const extras: DelawareExtras = {
     kicker: "SEO for every Delaware county",
     title: "A plan for each county",
     points: [
-      "New Castle: Wilmington, Newark and suburbs",
-      "Kent: Dover, Smyrna and Milford searches",
-      "Sussex: Lewes and the beach towns",
+      "New Castle: Wilmington, Newark, Middletown and Bear",
+      "Kent: Dover, Smyrna, Camden and Milford",
+      "Sussex: Lewes, Rehoboth Beach, Georgetown and Seaford",
       "Reports on calls, not just rankings",
     ],
     foot: "New Castle, Kent and Sussex County",

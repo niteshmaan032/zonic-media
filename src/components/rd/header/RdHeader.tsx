@@ -171,6 +171,7 @@ const LOCATIONS: {
     tags: [
       { label: "SEO Company Delaware", href: "/services/delaware/seo" },
       { label: "Delaware Web Design", href: "/services/delaware/web-design" },
+      { label: "Delaware PPC Agency", href: "/services/delaware/ppc" },
       { label: "Wilmington", href: "/services/wilmington/digital-marketing" },
     ],
   },

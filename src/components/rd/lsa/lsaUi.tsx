@@ -599,3 +599,55 @@ export function CheckList({ items }: { items: string[] }) {
     </ul>
   );
 }
+
+/* ------------------------------------------------------- trade listing */
+
+/** A Local Services listing for one trade (trade section, 16 Dec 2026):
+    the Google Verified badge, stars, the trade and a call button, with
+    the listing's tagline under it. Decorative. */
+export function TradeListing({
+  trade,
+  meta,
+  tone,
+}: {
+  trade: string;
+  meta: string;
+  /** Avatar background, one per trade. */
+  tone: string;
+}) {
+  return (
+    <div
+      className="tw:rounded-[18px] tw:border tw:border-(--line) tw:bg-white tw:px-4 tw:py-3.5"
+      aria-hidden="true"
+    >
+      <span className="tw:text-[11.5px] tw:font-semibold tw:text-(--muted)">
+        Sponsored · Local services
+      </span>
+      <span className="tw:mt-2.5 tw:flex tw:items-center tw:gap-3">
+        <span
+          className={cx(
+            "tw:grid tw:size-10 tw:flex-none tw:place-items-center tw:rounded-full tw:text-[15px] tw:font-semibold",
+            tone,
+          )}
+        >
+          Y
+        </span>
+        <span className="tw:min-w-0">
+          <b className="tw:block tw:text-[15px] tw:font-medium">Your Company</b>
+          <span className="tw:mt-0.5 tw:flex tw:items-center tw:gap-1 tw:text-[12.5px] tw:font-semibold tw:text-[#1e8e3e]">
+            <VerifiedMark className="tw:size-3.5 tw:flex-none" /> Google Verified
+          </span>
+          <span className="tw:mt-0.5 tw:flex tw:items-center tw:gap-1.5 tw:text-[12.5px] tw:text-(--muted)">
+            <Stars /> {trade}
+          </span>
+        </span>
+        <span className="tw:ml-auto tw:grid tw:size-9 tw:flex-none tw:place-items-center tw:rounded-full tw:bg-(--blue) tw:text-white">
+          <FiPhone className="tw:size-4" />
+        </span>
+      </span>
+      <span className="tw:mt-2.5 tw:block tw:border-t tw:border-(--line) tw:pt-2.5 tw:text-[12.5px] tw:text-(--ink-2)">
+        {meta}
+      </span>
+    </div>
+  );
+}

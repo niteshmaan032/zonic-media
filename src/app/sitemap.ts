@@ -193,6 +193,7 @@ const STATIC_PAGES: MetadataRoute.Sitemap = [
   { url: `${BASE_URL}/services/delaware/digital-marketing`,     changeFrequency: "monthly", priority: 0.8 },
   { url: `${BASE_URL}/services/delaware/seo`,                   changeFrequency: "monthly", priority: 0.9 },
   { url: `${BASE_URL}/services/delaware/web-design`,            changeFrequency: "monthly", priority: 0.8 },
+  { url: `${BASE_URL}/services/delaware/ppc`,                   changeFrequency: "monthly", priority: 0.8 },
   { url: `${BASE_URL}/services/wilmington/digital-marketing`,   changeFrequency: "monthly", priority: 0.8 },
   { url: `${BASE_URL}/services/nyc/local-seo`,                  changeFrequency: "monthly", priority: 0.8 },
   { url: `${BASE_URL}/services/nyc/digital-marketing`,          changeFrequency: "monthly", priority: 0.8 },

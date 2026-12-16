@@ -1,9 +1,15 @@
 /*
- * REDESIGN DRAFT (23 Oct 2026) of /services/philadelphia/digital-marketing, in the Dallas–Fort Worth layout
- * (src/components/rd/delaware/DelawareLanding.tsx, the same template as
- * the Delaware drafts). Same schema and form type as the live page, which
- * stays untouched; this route is noindex. This page's own UI:
- * phlMarketingUi.tsx.
+ * /services/philadelphia/digital-marketing (redesigned 23 Oct 2026, live
+ * since the 26 Oct go-live), in the Dallas–Fort Worth layout
+ * (src/components/rd/delaware/DelawareLanding.tsx, the same template as the
+ * Delaware pages). This page's own UI: phlMarketingUi.tsx.
+ *
+ * 16 Dec 2026 (location pages audit, Phase 1; owner's go-ahead): Google had
+ * never crawled this URL ("Discovered – currently not indexed", 0
+ * impressions since August) and 30% of its 5-word phrases also sat on the
+ * Delaware digital marketing page. Made it its own: neighborhoods and
+ * suburbs in the about card, two Philadelphia FAQs, no "Philly Team"
+ * headings (no local team or office claims), no "flat" price wording.
  *
  * Copy re-optimized 24 Oct 2026 (docs/content-optimization-brief.md): fresh
  * wording, no unverified stats, no budget estimates. Semrush had no organic
@@ -62,7 +68,7 @@ export const metadata: Metadata = {
     absolute: "Digital Marketing Agency Philadelphia | SEO, Ads & Social",
   },
   description:
-    "Philadelphia digital marketing agency for local businesses: Google Maps, SEO, Google Ads, social media and websites run as one plan, priced flat. Free audit.",
+    "Philadelphia digital marketing agency for local businesses: Google Maps, SEO, Google Ads, social media and websites run as one plan, month to month. Free audit.",
   keywords: [
     "digital marketing agency philadelphia",
     "philadelphia digital marketing agency",
@@ -195,7 +201,7 @@ const PhilaDigitalFaqs = [
   {
     question: "What do your Philadelphia marketing plans cost?",
     answer:
-      "Our plans cost $297, $950 or $1,500 monthly at a flat rate, with no long-term contract. The right one depends on how many channels and locations you need, which the free audit makes clear. If you run ads, that spend is billed by Google, with 0% markup from us.",
+      "Our plans cost $297, $950 or $1,500 a month, billed month to month with no long-term contract. The right one depends on how many channels and locations you need, which the free audit makes clear. If you run ads, that spend is billed by Google, with 0% markup from us.",
   },
   {
     question:
@@ -212,6 +218,16 @@ const PhilaDigitalFaqs = [
     question: "Do you offer social media marketing in Philadelphia?",
     answer:
       "Yes. We plan and post content for Instagram, Facebook, TikTok and LinkedIn, edit short videos from your own footage, answer comments and messages, and run paid social that retargets people who visited your site. Social is reported next to search and ads, so you can see which posts lead to calls.",
+  },
+  {
+    question: "Do I need a marketing agency located in Philadelphia?",
+    answer:
+      "No. What matters is a plan built around Philadelphia's neighborhoods, suburbs and search habits, and a team you can reach when you need it. We work with Philadelphia clients by phone, email and video, and one monthly report shows the calls and jobs each channel brings in.",
+  },
+  {
+    question: "Which Philadelphia businesses do you build marketing plans for?",
+    answer:
+      "Service businesses that win work from local searches: home service contractors in the Northeast and the suburbs, dental and medical practices near University City, law firms in Center City, restaurants and shops in Fishtown and East Passyunk, and real estate teams on the Main Line.",
   },
   {
     question: "What should I ask a marketing firm before hiring it?",
@@ -474,12 +490,12 @@ const data: DelawareData = {
   },
   process: {
     eyebrow: "",
-    h2: "Your First 90 Days With Our Philly Team",
+    h2: "Your First 90 Days as a Philly Client",
     steps: [
       {
         tag: "Week 1",
         title: "Full Marketing Audit",
-        desc: "We review your profile, website, ads and social, look at who is winning your customers, and send a plan with a flat price.",
+        desc: "We review your profile, website, ads and social, look at who is winning your customers, and send a plan with a fixed monthly price.",
       },
       {
         tag: "Weeks 2–4",
@@ -505,7 +521,7 @@ const data: DelawareData = {
   },
   showcase: undefined,
   compare: {
-    h2: "Many Vendors vs. One Philly Marketing Team",
+    h2: "Many Vendors vs. One Philly Marketing Partner",
     lead: "The same budget, spent two different ways.",
     themTitle: "A Patchwork of Vendors",
     themSub: "Why marketing split across agencies stalls",
@@ -545,7 +561,7 @@ const data: DelawareData = {
       },
       {
         icon: <FiZap aria-hidden="true" />,
-        title: "Flat monthly plans",
+        title: "Fixed monthly plans",
         desc: "Choose $297, $950 or $1,500 a month, month to month.",
       },
       {
@@ -609,7 +625,7 @@ const data: DelawareData = {
   form: {
     eyebrow: "",
     h2: "Request a Free Philadelphia Marketing Audit",
-    lead: "Tell us about your business and we will send a full audit and a flat-price plan.",
+    lead: "Tell us about your business and we will send a full audit and a fixed-price plan.",
     formType: "philadelphia-digital-marketing",
     badge: "Free Audit",
     title: "Get your free Philly marketing audit",
@@ -634,13 +650,13 @@ const extras: DelawareExtras = {
     position: "50% 0%",
   },
   aboutCard: {
-    kicker: "One team, every channel",
+    kicker: "Neighborhood by neighborhood",
     title: "Philly and the suburbs",
     points: [
-      "Google Maps and local SEO",
-      "Google Ads and remarketing",
-      "Instagram, Facebook and TikTok",
-      "Websites and landing pages",
+      "Center City, Old City and University City",
+      "Fishtown, Northern Liberties and Kensington",
+      "South Philly, Manayunk and the Northeast",
+      "Main Line, Delco, Bucks and South Jersey",
     ],
     foot: "Philadelphia and the Delaware Valley",
   },
@@ -724,7 +740,7 @@ const extras: DelawareExtras = {
   },
   pricing: {
     title: "Digital Marketing Plans for Philadelphia",
-    lead: "Plans for Philly businesses, from local visibility to full SEO, ads and social, at one flat monthly price.",
+    lead: "Plans for Philly businesses, from local visibility to full SEO, ads and social, at one fixed monthly price.",
     compareTitle: "Philly Plans Side by Side",
     compareLead: "Every deliverable at a glance.",
     addOnsTitle: "Add-Ons for Philly Businesses",
@@ -746,7 +762,7 @@ const extras: DelawareExtras = {
   contact: {
     before: "Ready to Grow",
     after: "Across Philadelphia?",
-    lead: `Tell us your services and the neighborhoods you serve. We will send a free audit of your search, ads and social, plus a flat-priced plan.`,
+    lead: `Tell us your services and the neighborhoods you serve. We will send a free audit of your search, ads and social, plus a fixed-price plan.`,
   },
   stepLinks: [
     "#de-contact",

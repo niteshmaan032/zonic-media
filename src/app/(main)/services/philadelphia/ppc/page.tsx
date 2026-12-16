@@ -310,7 +310,7 @@ const data: DelawareData = {
           href="/services/philadelphia/local-seo"
           className="phl-inline-link"
         >
-          Philadelphia SEO team
+          Philadelphia SEO company
         </Link>{" "}
         picks it up; for campaigns outside the city, see our nationwide{" "}
         <Link href="/services/google-ads" className="phl-inline-link">
@@ -355,11 +355,13 @@ const data: DelawareData = {
         desc: "Earn the Google Verified badge at the very top of local results and pay for leads, not clicks.",
         points: [
           "Badge verification handled",
-          "Lead disputes filed for you",
+          // Google ended manual lead disputes; invalid leads are credited
+          // automatically (16 Dec 2026).
+          "Leads rated, credits tracked",
           "Reviews kept fresh",
         ],
-        href: "#de-contact",
-        link: "Ask about Local Services Ads",
+        href: "/services/local-service-ads-agency",
+        link: "Local Services Ads management",
       },
       {
         tone: "blue",
@@ -430,14 +432,11 @@ const data: DelawareData = {
           href="/services/philadelphia/digital-marketing"
           className="phl-inline-link"
         >
-          Philadelphia marketing plans
-        </Link>
-        , the{" "}
-        <Link
-          href="/services/delaware/digital-marketing"
-          className="phl-inline-link"
-        >
-          Delaware marketing program
+          Philadelphia marketing agency
+        </Link>{" "}
+        plans, our{" "}
+        <Link href="/services/delaware/ppc" className="phl-inline-link">
+          Delaware PPC agency
         </Link>{" "}
         if you serve both states, or{" "}
         <Link
@@ -538,7 +537,7 @@ const data: DelawareData = {
       {
         icon: <FiPercent aria-hidden="true" />,
         title: "No markup on spend",
-        desc: "Google bills you for clicks; our plan fee is a separate, flat line.",
+        desc: "Google bills your clicks directly, and we add 0% markup to that spend.",
       },
       {
         icon: <FiBarChart2 aria-hidden="true" />,
@@ -601,7 +600,7 @@ const data: DelawareData = {
   form: {
     eyebrow: "",
     h2: "Request a Free Philadelphia PPC Audit",
-    lead: "Share what you spend now and we will audit your account and send a flat management quote.",
+    lead: "Share what you spend now and we will audit your account and send a plan and a quote.",
     formType: "philadelphia-ppc",
     badge: "Free Audit",
     title: "Book your free Google Ads audit",
@@ -698,7 +697,7 @@ const extras: DelawareExtras = {
   },
   pricing: {
     title: "PPC Management Plans for Philly",
-    lead: "Flat monthly management, month to month, with Google billing your ad spend directly.",
+    lead: "Month-to-month plans, with Google billing your ad spend directly.",
     compareTitle: "Compare PPC Plans",
     compareLead: "Campaigns, tracking and reporting by plan.",
     addOnsTitle: "Add Campaigns or Landing Pages",
@@ -715,7 +714,7 @@ const extras: DelawareExtras = {
   contact: {
     before: "Let’s Cut",
     after: "Your Wasted Ad Spend",
-    lead: `Tell us what you spend and what you want from it. We audit your account free and reply with a plan and a flat management quote.`,
+    lead: `Tell us what you spend and what you want from it. We audit your account free and reply with a plan and a quote.`,
   },
   stepLinks: [
     "#de-contact",

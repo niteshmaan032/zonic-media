@@ -34,6 +34,7 @@ const VERTICALS: { match: string[]; links: RelLink[] }[] = [
     { href: "/services/google-ads", label: "Google Ads Management" },
     { href: "/services/florida/ppc", label: "PPC Agency Florida" },
     { href: "/services/philadelphia/ppc", label: "PPC Agency Philadelphia" },
+    { href: "/services/delaware/ppc", label: "PPC Agency Delaware" },
   ]},
   // Contractor SEO hub (26 Nov 2026).
   { match: ["seo-for-contractors"], links: [
@@ -195,6 +196,7 @@ const VERTICALS: { match: string[]; links: RelLink[] }[] = [
     { href: "/services/philadelphia/ppc", label: "PPC Philadelphia" },
     { href: "/services/philadelphia/digital-marketing", label: "Digital Marketing Philadelphia" },
     { href: "/services/delaware/digital-marketing", label: "Digital Marketing Delaware" },
+    { href: "/services/delaware/ppc", label: "PPC Delaware" },
   ]},
 ];
 

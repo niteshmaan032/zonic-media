@@ -466,7 +466,7 @@ const data: DelawareData = {
           href="/services/philadelphia/digital-marketing"
           className="phl-inline-link"
         >
-          digital marketing plans
+          Philadelphia digital marketing services
         </Link>{" "}
         or the{" "}
         <Link

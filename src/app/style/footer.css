@@ -270,6 +270,41 @@
   width: 92px;
   height: auto;
 }
+/* Locations row (16 Dec 2026): every city page as a plain link, between the
+   upper block and the copyright row. */
+.footer-locations {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px 20px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--white);
+}
+.footer-locations-head {
+  font-size: 18px;
+  font-weight: 500;
+}
+.footer-locations ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.footer-locations a {
+  font-size: 15.5px;
+  color: var(--white);
+  text-decoration: none;
+  opacity: 0.88;
+}
+.footer-locations a:hover {
+  color: var(--primary);
+  opacity: 1;
+}
+
 .footer-copyright--row {
   display: flex;
   flex-wrap: wrap;

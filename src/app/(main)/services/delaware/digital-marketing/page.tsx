@@ -294,8 +294,10 @@ const ServiceCards = [
       "Weekly search-term cleanup",
       "0% markup on your ad spend",
     ],
-    href: "/services/google-ads",
-    link: "How we run Google Ads",
+    // Delaware PPC page (16 Dec 2026): Google showed this page for
+    // "delaware ppc agency", so the PPC card points there.
+    href: "/services/delaware/ppc",
+    link: "See our Delaware PPC agency",
   },
   {
     tone: "blue" as const,
@@ -644,8 +646,8 @@ const data: DelawareData = {
     steps: [
       {
         tag: "Week 1",
-        title: "Free Audit and Flat Quote",
-        desc: "We review your Google profile, website, ads and rankings across Delaware, check who is winning your calls and send a plan at one flat price.",
+        title: "Free Audit and Fixed Quote",
+        desc: "We review your Google profile, website, ads and rankings across Delaware, check who is winning your calls and send a plan at one fixed price.",
       },
       {
         tag: "Weeks 2–4",
@@ -753,7 +755,7 @@ const data: DelawareData = {
   form: {
     eyebrow: "",
     h2: "Request a Delaware Marketing Audit",
-    lead: "Tell us about your business and we'll send an audit plus a plan at one flat monthly price.",
+    lead: "Tell us about your business and we'll send an audit plus a plan at one fixed monthly price.",
     formType: "delaware-digital-marketing",
     badge: "Free Audit",
     title: "Get your Delaware marketing audit",
@@ -783,7 +785,7 @@ const extras: DelawareExtras = {
   },
   aboutPhoto: {
     src: "/images/delaware/delaware-digital-marketing-team.webp",
-    alt: "Zonic Media's Delaware digital marketing team planning SEO, social media, web design and ad campaigns",
+    alt: "Zonic Media team planning SEO, social media, web design and ad campaigns",
     // Keep the "Delaware Digital Marketing Agency" wall sign in frame.
     position: "50% 18%",
   },
@@ -875,8 +877,8 @@ const extras: DelawareExtras = {
           },
           { t: "Zero markup", d: "You pay Google directly for every click." },
         ],
-        href: "/services/google-ads",
-        link: "See Google Ads management",
+        href: "/services/delaware/ppc",
+        link: "See PPC management in Delaware",
         ui: "ads",
       },
       {
@@ -955,7 +957,7 @@ const extras: DelawareExtras = {
   contact: {
     before: "Ready for",
     after: "More Delaware Customers?",
-    lead: "Tell us what you offer and where you want more customers. We'll reply with a free review of your search, ads and website, plus a plan at one flat monthly price.",
+    lead: "Tell us what you offer and where you want more customers. We'll reply with a free review of your search, ads and website, plus a plan at one fixed monthly price.",
   },
   stepLinks: [
     "#de-contact",

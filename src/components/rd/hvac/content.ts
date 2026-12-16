@@ -44,10 +44,14 @@ export const SERVICES = [
   {
     title: "HVAC PPC & Local Services Ads",
     desc: "Google Ads and Local Services Ads on emergency and install searches, with budgets raised before each busy season.",
-    href: "/services/google-ads",
-    link: "Google Ads management",
+    // LSA page link (16 Dec 2026): this page gets impressions for "hvac
+    // company local services ads management". Google Ads management stays
+    // linked in the services intro. Google Verified replaced Google
+    // Guaranteed in Oct 2025.
+    href: "/services/local-service-ads-agency",
+    link: "HVAC Local Services Ads management",
     points: [
-      "Google Guaranteed setup",
+      "Google Verified setup",
       "Emergency & seasonal keywords",
       "0% ad-spend markup",
     ],

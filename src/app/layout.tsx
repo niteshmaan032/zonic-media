@@ -106,6 +106,15 @@ const organizationJsonLd = {
     email: "contact@zonicllc.com",
     areaServed: ["US", "CA", "GB", "AU", "AE", "IN"],
     availableLanguage: ["English"],
+    // Phone and email hours, as in the footer. They used to sit on the
+    // business node as office opening hours, which with the Dover
+    // registered address read as a staffed walk-in office (16 Dec 2026).
+    hoursAvailable: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:00",
+      closes: "17:00",
+    },
   },
 };
 
@@ -131,12 +140,9 @@ const localBusinessJsonLd = {
   logo: `${SITE_URL}/images/logo.webp`,
   address: postalAddressJsonLd,
   priceRange: "$$",
-  openingHoursSpecification: {
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-    opens: "09:00",
-    closes: "17:00",
-  },
+  // No openingHoursSpecification: the Dover address is a registered
+  // address with no staff, so it gets no walk-in hours (16 Dec 2026).
+  // Contact hours sit on the Organization's contactPoint.
   areaServed: ["United States", "Canada", "United Kingdom", "Australia", "United Arab Emirates", "India"],
   sameAs: sameAsLinks,
   knowsAbout: knowsAboutTopics,

@@ -103,7 +103,7 @@ export function SuburbsUi() {
   );
 }
 
-/** Local Services Ads: your Google Guaranteed listing on top, a lead
+/** Local Services Ads: your Google Verified listing on top, a lead
     arriving below. */
 export function LsaUi() {
   return (
@@ -122,7 +122,7 @@ export function LsaUi() {
         >
           <b className="tw:block tw:text-[13px]">Your Business</b>
           <span className="tw:mt-1 tw:flex tw:items-center tw:gap-1 tw:text-[11px] tw:font-semibold tw:text-[#1f7a3a]">
-            <FiShield className="tw:size-3" /> Google Guaranteed
+            <FiShield className="tw:size-3" /> Google Verified
           </span>
           <Stars className="tw:mt-1.5" />
           <span className="tw:mt-2 tw:flex tw:items-center tw:justify-center tw:gap-1 tw:rounded-full tw:bg-(--blue) tw:py-1 tw:text-[11px] tw:font-semibold tw:text-white">

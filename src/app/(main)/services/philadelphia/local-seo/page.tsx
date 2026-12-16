@@ -209,13 +209,13 @@ const PhilaSeoFaqs = [
   {
     question: "How are your Philadelphia SEO plans priced?",
     answer:
-      "Our SEO plans are flat: $297, $950 or $1,500 each month, paid monthly with no annual lock-in. Which one fits depends on your locations, how competitive your trade is and how many neighborhoods you want to rank in. The free audit recommends a plan before you commit to anything.",
+      "Our SEO plans cost $297, $950 or $1,500 a month, billed monthly with no annual lock-in. Which one fits depends on your locations, how competitive your trade is and how many neighborhoods you want to rank in. The free audit recommends a plan before you commit to anything.",
   },
   {
     question:
       "Can one business rank across Center City, the Northeast and the suburbs?",
     answer:
-      "Yes, with the right setup. Map results lean heavily on distance, so one profile will not rank equally in Port Richmond, Roxborough and Conshohocken. We build area pages, set your profile's service areas and earn local signals in each part of your footprint, then track rankings by ZIP code.",
+      "Yes, with the right setup. Map results lean heavily on distance, so one profile will not rank equally in Port Richmond, Roxborough and Conshohocken. We build area pages, set your profile's service areas and earn local signals in each part of your footprint, then track rankings by ZIP code. That covers the suburbs too: the Main Line, Bucks and Montgomery counties, and Delaware County, PA (Delco).",
   },
   {
     question: "Can any SEO company promise the #1 spot on Google?",
@@ -315,7 +315,7 @@ const data: DelawareData = {
         and profile signals for each Philadelphia neighborhood you serve.
       </>,
       <>
-        You get a named SEO consultant, a flat monthly plan and a report showing
+        You get a fixed monthly plan and a report showing
         rankings by ZIP code and the calls they bring. Add our{" "}
         <Link href="/services/philadelphia/ppc" className="phl-inline-link">
           Philadelphia PPC management
@@ -433,7 +433,7 @@ const data: DelawareData = {
           href="/services/philadelphia/digital-marketing"
           className="phl-inline-link"
         >
-          full-service marketing plan
+          Philadelphia digital marketing agency
         </Link>
         . If a suspension ever takes your listing down, our{" "}
         <Link
@@ -511,7 +511,7 @@ const data: DelawareData = {
       "Reports on calls and directions",
       "Hand-earned local links",
       "A consultant who knows Philly",
-      "Flat plans with no hidden fees",
+      "Fixed plans with no hidden fees",
     ],
     scoreTitle: "Sample Local SEO Check",
     scoreSub: "Scores shown for illustration",
@@ -597,7 +597,7 @@ const data: DelawareData = {
   form: {
     eyebrow: "",
     h2: "Request a Free Philadelphia SEO Audit",
-    lead: "Tell us your services and neighborhoods and we will send a full SEO audit and a flat monthly quote.",
+    lead: "Tell us your services and neighborhoods and we will send a full SEO audit and a fixed monthly quote.",
     formType: "philadelphia-local-seo",
     badge: "Free Audit",
     title: "Request your free Philly SEO audit",
@@ -694,7 +694,7 @@ const extras: DelawareExtras = {
   },
   pricing: {
     title: "SEO Plans for Philadelphia Businesses",
-    lead: "Flat monthly SEO plans for Philly, from Map Pack basics to multi-location growth.",
+    lead: "Fixed monthly SEO plans for Philly, from Map Pack basics to multi-location growth.",
     compareTitle: "Compare Philly SEO Plans",
     compareLead: "What each plan includes, line by line.",
     addOnsTitle: "SEO Add-Ons",
@@ -711,7 +711,7 @@ const extras: DelawareExtras = {
   contact: {
     before: "Ready to Rank",
     after: "Higher Across Philly?",
-    lead: `Tell us your services and neighborhoods. We will audit your rankings, site and profile for free and send a flat monthly quote.`,
+    lead: `Tell us your services and neighborhoods. We will audit your rankings, site and profile for free and send a fixed monthly quote.`,
   },
   stepLinks: [
     "#de-contact",

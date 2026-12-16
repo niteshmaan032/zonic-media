@@ -39,7 +39,9 @@ import {
   COMPARE,
   FAQ,
   HERO,
+  HIRE,
   PAGE_URL,
+  PLAYS,
   PRICING,
   PROCESS,
   RANKING,
@@ -59,6 +61,7 @@ import {
   SERVICE_ICONS,
   STEP_MINIS,
   SerpMock,
+  TradeListing,
   VerifiedMark,
 } from "./lsaUi";
 
@@ -74,7 +77,9 @@ import {
 
    Order: hero → what LSA is → management services → what changed in
    2026 → LSA vs Google Ads vs Business Profile → trades and badge checks
-   → launch steps → ranking factors → Google reviews → pricing
+   → HVAC, plumbing and roofing → questions to ask an LSA agency (both
+   16 Dec 2026) → launch steps → ranking
+   factors → Google reviews → pricing
    (owner-locked; headings only) → FAQ → free LSA review → banner.
    Copy lives in ./content.ts.
 
@@ -328,6 +333,24 @@ export function LsaPage() {
               />
               {CHANGES.note}
             </p>
+            {/* Google's own pages as sources (16 Dec 2026); no visible date
+                (owner rule). */}
+            <p className="tw:mt-4 tw:text-[15px]/[1.6] tw:text-(--text)">
+              Checked against Google&apos;s help pages:{" "}
+              {CHANGES.sources.map((src, i) => (
+                <span key={src.href}>
+                  {i ? " · " : null}
+                  <a
+                    href={src.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="tw:text-(--blue) tw:underline tw:underline-offset-2"
+                  >
+                    {src.label}
+                  </a>
+                </span>
+              ))}
+            </p>
             <SectionCta label={CHANGES.cta.label} note={CHANGES.cta.note} tone="blue" />
           </Wrap>
         </Section>
@@ -417,6 +440,93 @@ export function LsaPage() {
                 </div>
               </div>
             </div>
+          </Wrap>
+        </Section>
+
+        {/* ================================================ HVAC, PLUMBING, ROOFING */}
+        <Section labelledBy="lsa-plays-h">
+          <Wrap>
+            <RowHead align="start">
+              <div className="tw:min-w-0 tw:max-w-[780px] tw:flex-[1_1_560px]">
+                <Strip id="lsa-plays-h" className="tw:text-balance">
+                  {PLAYS.title}
+                </Strip>
+              </div>
+              <p className={cx(LEAD, "tw:max-w-[440px] tw:flex-[0_1_440px] tw:bslg:pt-2")}>
+                {PLAYS.lead}
+              </p>
+            </RowHead>
+            <ul className="tw:grid tw:grid-cols-3 tw:gap-6 tw:max-bslg:grid-cols-1 tw:max-bssm:gap-4">
+              {PLAYS.items.map((p) => (
+                <li
+                  key={p.trade}
+                  className="tw:flex tw:flex-col tw:rounded-(--r-xl) tw:bg-white tw:p-7 tw:max-bssm:p-6"
+                >
+                  <TradeListing trade={p.trade} meta={p.meta} tone={p.tone} />
+                  <h3 className="tw:mt-6 tw:text-[21px]/[1.25]">{p.title}</h3>
+                  <p className="tw:mt-3 tw:text-[16.5px]/[1.6] tw:text-(--text)">{p.body}</p>
+                  <p className="tw:mt-5 tw:text-[13px] tw:font-semibold tw:tracking-[0.14em] tw:text-(--muted) tw:uppercase">
+                    Job types we set up
+                  </p>
+                  <ul className="tw:mt-3 tw:mb-6 tw:flex tw:flex-wrap tw:gap-2">
+                    {p.jobs.map((j) => (
+                      <li
+                        key={j}
+                        className="tw:rounded-full tw:bg-(--panel) tw:px-3.5 tw:py-1.5 tw:text-[15px] tw:font-medium tw:text-(--ink-2)"
+                      >
+                        {j}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    href={p.href}
+                    className="tw:group tw:mt-auto tw:inline-flex tw:items-center tw:gap-2 tw:text-[15.5px] tw:font-medium tw:text-(--blue)"
+                  >
+                    {p.link}
+                    <FiArrowRight
+                      aria-hidden="true"
+                      className="tw:transition-transform tw:group-hover:translate-x-[3px]"
+                    />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <SectionCta label={PLAYS.cta} center className="tw:mt-10" />
+          </Wrap>
+        </Section>
+
+        {/* ================================================ QUESTIONS TO ASK */}
+        <Section labelledBy="lsa-hire-h" tone="white">
+          <Wrap>
+            <CenterHead id="lsa-hire-h" title={HIRE.title}>
+              {HIRE.lead}
+            </CenterHead>
+            <ul className="tw:grid tw:grid-cols-3 tw:gap-5 tw:max-bslg:grid-cols-2 tw:max-bssm:grid-cols-1 tw:max-bssm:gap-3.5">
+              {HIRE.items.map((item, i) => (
+                <li
+                  key={item.q}
+                  className="tw:rounded-[24px] tw:bg-(--panel) tw:p-6 tw:max-bssm:p-5"
+                >
+                  <span className="tw:flex tw:items-start tw:gap-3">
+                    <span
+                      className="tw:grid tw:size-8 tw:flex-none tw:place-items-center tw:rounded-full tw:bg-(--ink) tw:text-[14px] tw:font-semibold tw:text-white"
+                      aria-hidden="true"
+                    >
+                      {i + 1}
+                    </span>
+                    <h3 className="tw:pt-0.5 tw:text-[19px]/[1.3]">{item.q}</h3>
+                  </span>
+                  <p className="tw:mt-3 tw:flex tw:items-start tw:gap-2 tw:text-[16px]/[1.55] tw:text-(--ink-2)">
+                    <FiCheck
+                      aria-hidden="true"
+                      className="tw:mt-1 tw:size-4 tw:flex-none tw:text-(--green) tw:[stroke-width:3]"
+                    />
+                    {item.a}
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <SectionCta label={HIRE.cta} call center className="tw:mt-10" />
           </Wrap>
         </Section>
 

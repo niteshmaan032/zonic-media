@@ -31,17 +31,39 @@ export type Rich = (string | { href: string; label: string })[];
 export const PAGE_URL = "/services/local-service-ads-agency";
 export const REVIEW_ID = "lsa-review";
 
+/* 16 Dec 2026 update (owner: "very low, no impressions, no clicks"). GSC,
+   3–15 Dec: indexed 3 Dec, 114 impressions, average position 53; Google
+   tests it for "local services ads management agency" (66), "local service
+   ads agency" (46) and "local services ads agency" (31). Semrush US, 16 Dec:
+   local service ads management 320 (KD 17) is the biggest agency term;
+   google local service ads 27,100 now KD 7; the HVAC LSA management terms
+   (hvac local services ads management 140, hvac company … 140, local
+   services ads management for hvac companies 110, all KD ≤ 10) have risen
+   all year; google local service ads for plumbers 390 (KD 20); local
+   service ads categories 170. Research the same day (research_notes/LSA
+   page optimization Dec 2026/): for "management" Google's plural has caught
+   up with the singular, while the singular still leads for "agency", so the
+   title carries both exact phrases; no new Google LSA change since 30 Nov,
+   but Google's Phase 1 list covers most trades and its pay-per-lead best
+   practices (two-hour service areas, replies within a day) were missing.
+   So: both phrases in the title, trades in the lead and description, the
+   singular "local service ads" in the "what are" heading, a section for
+   HVAC, plumbing and roofing, a "questions to ask" section, Google's own
+   help pages as sources, and FAQs on eligibility, HVAC, the badge,
+   response time, running both ad types, ads not showing and guarantees.
+   The H1 keeps the owner's wording. */
 export const META = {
-  title: "Local Service Ads Agency | Google LSA Management | Zonic",
+  title: "Local Service Ads Agency | Local Services Ads Management",
   description:
-    "Local service ads agency for home service businesses: Google Verified setup, Google Local Services Ads management and lead tracking. Free LSA review.",
+    "Local service ads management for HVAC, plumbing, roofing and other home services: Google Verified setup, missed-call protection and booked-job reports. Free review.",
   keywords: [
-    "local service ads agency",
     "local service ads management",
+    "local service ads agency",
+    "local services ads management agency",
     "google local service ads agency",
     "google local services ads management",
-    "local services ads agency",
-    "lsa agency",
+    "hvac local services ads management",
+    "google local service ads for plumbers",
     "lsa management",
     "google verified badge",
   ],
@@ -49,7 +71,7 @@ export const META = {
 
 export const HERO = {
   h1: "Local Service Ads (LSA) Agency for Home Service Businesses",
-  lead: "Zonic Media sets up and manages Google Local Services Ads for home service businesses and contractors. We take you through Google Verified, keep your profile, reviews and budget tuned, and help your team answer and book every lead.",
+  lead: "Zonic Media handles local service ads management for HVAC, plumbing, roofing and other home service businesses. We take you through Google Verified, keep your profile, reviews and budget tuned, and help your team answer and book every lead.",
   cta: "Get My Free LSA Review",
 };
 
@@ -77,7 +99,7 @@ export const BENTO = {
 };
 
 export const WHAT = {
-  title: "What Are Google Local Services Ads?",
+  title: "What Are Google Local Service Ads (LSA)?",
   answer:
     "Google Local Services Ads (LSA), often called local service ads, are pay-per-lead ads for local service businesses. They show at the very top of Google Search and in Google Maps with your Google Verified badge, star rating and hours. Customers call, message or book you straight from the ad, and you pay per lead, not per click.",
   facts: [
@@ -131,7 +153,7 @@ export const SERVICES = {
     {
       icon: "profile",
       title: "Job Types and Service Areas",
-      desc: "Categories, job types, service areas, hours and photos set to the work you want, so the leads you pay for are jobs you take.",
+      desc: "Categories, job types, service areas within a two-hour drive, hours and the broad-search setting tuned to the work you want, so the leads you pay for are jobs you take.",
       points: ["Only job types you do", "Areas you actually serve", "Hours your phones are staffed"],
     },
     {
@@ -149,7 +171,7 @@ export const SERVICES = {
     {
       icon: "inbox",
       title: "Lead Inbox and Booking",
-      desc: "Calls and messages answered fast and rated in the inbox, because responsiveness affects your ad rank and missed calls can now be charged.",
+      desc: "Calls answered fast and rated in the inbox, with messages and bookings switched on only if your team can reply within a day. Responsiveness affects your ad rank, and missed calls can now be charged.",
       points: ["A fast-reply routine", "Leads rated and marked booked", "Call recordings reviewed"],
     },
     {
@@ -186,7 +208,14 @@ export const CHANGES = {
       body: "A missed call during business hours counts as a lead when the caller stays on the line for more than 20 seconds, voicemail and greetings included.",
     },
   ],
-  note: "Lead disputes are gone as well: Google now reviews leads itself and credits invalid ones automatically, usually within 30 days.",
+  note: "Lead disputes are gone as well: Google reviews leads itself and credits invalid ones automatically, usually within 30 days, and the same credits apply after the move into Google Ads.",
+  /** Google's own pages behind the dates above (checked 16 Dec 2026). */
+  sources: [
+    { href: "https://support.google.com/localservices/answer/6224841?hl=en", label: "Getting started with Local Services Ads" },
+    { href: "https://support.google.com/google-ads/answer/17213585?hl=en", label: "The move to Performance Max" },
+    { href: "https://support.google.com/google-ads/answer/18550592", label: "How pay-per-lead leads work" },
+    { href: "https://support.google.com/google-ads/answer/17326561?hl=en", label: "Pay-per-lead best practices" },
+  ],
   cta: {
     label: "Check My LSA Account",
     note: "Already running LSA? We'll check your account against each change above.",
@@ -218,9 +247,10 @@ export const COMPARE = {
   },
 };
 
-/** Trade pages linked from the trades section. `wave` marks the trades
-    Google named for the first move into Google Ads (Aug 2026); lawn care,
-    the ninth, has no page of its own. Every entry is an eligible US LSA
+/** Trade pages linked from the trades section. `wave` marks the trades on
+    Google's Phase 1 list for the move into Google Ads (from Aug 2026;
+    Google Ads Help 17326460, checked 16 Dec 2026): garage door moves in
+    2027 and towing isn't listed. Every entry is an eligible US LSA
     category on Google's list (checked 30 Nov 2026). */
 export const TRADES = {
   title: "Local Service Ads for Home Services and Contractors",
@@ -229,7 +259,7 @@ export const TRADES = {
     { href: "/", label: "home services marketing agency" },
     " plan.",
   ] as Rich,
-  waveNote: "Wave 1: among the first trades Google is moving into Google Ads (from August 2026), with lawn care.",
+  waveNote: "Phase 1: trades Google began moving into Google Ads from August 2026. Garage door follows in 2027.",
   items: [
     { label: "HVAC", href: "/services/hvac-marketing-agency", wave: true },
     { label: "Plumbing", href: "/services/plumbing-marketing-agency", wave: true },
@@ -239,19 +269,19 @@ export const TRADES = {
     { label: "House cleaning", href: "/services/cleaning-company-marketing-agency", wave: true },
     { label: "Pest control", href: "/services/pest-control-marketing-agency", wave: true },
     { label: "Moving", href: "/services/moving-company-marketing-agency", wave: true },
-    { label: "Landscaping", href: "/services/landscaping-marketing-agency", wave: false },
+    { label: "Landscaping", href: "/services/landscaping-marketing-agency", wave: true },
     { label: "Garage door", href: "/services/garage-door-marketing-agency", wave: false },
-    { label: "Tree service", href: "/services/tree-service-marketing-agency", wave: false },
-    { label: "Fencing", href: "/services/fence-company-marketing-agency", wave: false },
-    { label: "Flooring", href: "/services/flooring-marketing-agency", wave: false },
-    { label: "Painting", href: "/services/painting-contractor-marketing-agency", wave: false },
-    { label: "Pool service", href: "/services/pool-service-marketing-agency", wave: false },
-    { label: "Kitchen remodeling", href: "/services/kitchen-remodeling-marketing-agency", wave: false },
-    { label: "Bathroom remodeling", href: "/services/bathroom-remodeling-marketing-agency", wave: false },
-    { label: "General contractors", href: "/services/general-contractor-marketing-agency", wave: false },
-    { label: "Windows and doors", href: "/services/window-and-door-marketing-agency", wave: false },
-    { label: "Solar", href: "/services/solar-marketing-agency", wave: false },
-    { label: "Septic", href: "/services/septic-marketing-agency", wave: false },
+    { label: "Tree service", href: "/services/tree-service-marketing-agency", wave: true },
+    { label: "Fencing", href: "/services/fence-company-marketing-agency", wave: true },
+    { label: "Flooring", href: "/services/flooring-marketing-agency", wave: true },
+    { label: "Painting", href: "/services/painting-contractor-marketing-agency", wave: true },
+    { label: "Pool service", href: "/services/pool-service-marketing-agency", wave: true },
+    { label: "Kitchen remodeling", href: "/services/kitchen-remodeling-marketing-agency", wave: true },
+    { label: "Bathroom remodeling", href: "/services/bathroom-remodeling-marketing-agency", wave: true },
+    { label: "General contractors", href: "/services/general-contractor-marketing-agency", wave: true },
+    { label: "Windows and doors", href: "/services/window-and-door-marketing-agency", wave: true },
+    { label: "Solar", href: "/services/solar-marketing-agency", wave: true },
+    { label: "Septic", href: "/services/septic-marketing-agency", wave: true },
     { label: "Towing", href: "/services/towing-marketing-agency", wave: false },
   ],
   checks: {
@@ -268,14 +298,72 @@ export const TRADES = {
   },
 };
 
+/** HVAC, plumbing and roofing (16 Dec 2026): the trade searches that grew
+    this year, and three of the first trades Google moved into Google Ads
+    (August 2026). Job types are the work each business chooses to take. */
+export const PLAYS = {
+  title: "LSA Management for HVAC, Plumbing and Roofing Companies",
+  lead: "Three trades where most customers call first, and three of the first Google moved into Google Ads. Each gets its own job types, hours and budget.",
+  items: [
+    {
+      trade: "HVAC",
+      meta: "Open now · Heating and air conditioning",
+      tone: "tw:bg-(--blue-soft) tw:text-(--blue)",
+      title: "Local Services Ads for HVAC Companies",
+      body: "Cooling calls peak in summer and heating calls in winter, so we move budget between job types as the weather turns and keep evening calls going to someone who answers.",
+      jobs: ["AC repair", "Furnace repair", "Heat pumps", "New systems"],
+      href: "/services/hvac-marketing-agency",
+      link: "HVAC marketing agency",
+    },
+    {
+      trade: "Plumber",
+      meta: "Open 24 hours · Emergency plumbing",
+      tone: "tw:bg-(--gold-soft) tw:text-[#8a6400]",
+      title: "Local Services Ads for Plumbers",
+      body: "Burst pipes, blocked drains and failed water heaters arrive as phone calls, often after hours. We match ad hours to your on-call schedule and switch off the jobs you don’t take.",
+      jobs: ["Drain cleaning", "Water heaters", "Leak repair", "Sewer lines"],
+      href: "/services/plumbing-marketing-agency",
+      link: "Plumbing marketing agency",
+    },
+    {
+      trade: "Roofer",
+      meta: "Free estimates · Roof repair and replacement",
+      tone: "tw:bg-(--green-soft) tw:text-(--green)",
+      title: "Local Services Ads for Roofers",
+      body: "Roofing leads come in fewer but worth more, so we aim the budget at the towns you serve, ask for photo reviews after each job and track which leads become signed estimates.",
+      jobs: ["Roof repair", "Roof replacement", "Flat roofs", "Gutters"],
+      href: "/services/roofing-marketing-agency",
+      link: "Roofing marketing agency",
+    },
+  ],
+  cta: "Plan LSA for My Trade",
+};
+
+/** "Questions to ask" (16 Dec 2026): buyers, and the AI answers built on
+    roundups, judge LSA managers on these points. Worded as what to ask any
+    manager, never as a claim about other firms. */
+export const HIRE = {
+  title: "Questions to Ask Before You Hire a Local Service Ads Agency",
+  lead: "Six questions worth asking any LSA manager, with our answers.",
+  items: [
+    { q: "Is the account in my name?", a: "Yes. We set it up or connect it under your business, and it stays yours if you leave." },
+    { q: "Will reports show booked jobs?", a: "Yes. Each month you see leads and booked jobs by job type, plus the leads Google credited." },
+    { q: "Are you current on Google's 2026 changes?", a: "Yes: Google Verified, automatic lead credits, missed-call charges and the move into Google Ads." },
+    { q: "Who answers my calls?", a: "Your team. We set ad hours to the times someone can pick up and give them a fast-reply routine." },
+    { q: "Do you promise the top spot or lead disputes?", a: "No. Google decides placement and credits, so we work on the factors it ranks instead." },
+    { q: "What will you fix first?", a: "The free LSA review answers that: what to fix first, and how we'll report the results." },
+  ],
+  cta: "Get My Free LSA Review",
+};
+
 export const PROCESS = {
   title: "From Sign-Up to Booked Jobs: How We Launch Your LSA",
   lead: "The same four stages for every account, so you always know what happens next.",
   steps: [
     {
       tag: "Week 1",
-      title: "Eligibility and Ownership",
-      body: "We confirm your category and service areas, then set up or connect the account in your business's name.",
+      title: "Audit, Eligibility and Ownership",
+      body: "We review your current account or Business Profile, confirm your category and service areas, then set up or connect the account in your business's name.",
     },
     {
       tag: "Weeks 1–4",
@@ -297,7 +385,7 @@ export const PROCESS = {
 };
 
 export const RANKING = {
-  title: "How Google Ranks Local Service Ads, and What We Improve",
+  title: "How to Optimize Google Local Service Ads: What Google Ranks",
   lead: "Google ranks LSA on your bid and budget, how likely you are to win the job, and the quality of your profile. Here is what we work on for each.",
   factors: [
     { title: "Bid and budget", body: "Enough budget to stay in the auction all week, with bid targets set around the leads you want." },
@@ -336,7 +424,7 @@ export const PRICING = {
 
 export const FAQ = {
   title: "Local Service Ads FAQs",
-  lead: "Costs, verification, missed calls, the move into Google Ads and who owns the account.",
+  lead: "Costs, the Google Verified badge, response time, ads that stop showing, the move into Google Ads and who owns the account.",
   cta: "Still have a question? Call or email our LSA team.",
   items: [
     {
@@ -349,15 +437,23 @@ export const FAQ = {
     },
     {
       q: "How much do local service ads cost?",
-      a: "You pay Google per lead, meaning a call, message or booking, not per click. What a lead costs depends on your trade, your area and your competition, and you set the budget. Google credits invalid leads automatically. Our LSA setup and management are part of the Authority plan in the pricing section above.",
+      a: "You pay Google per lead, meaning a call, message or booking, not per click. What a lead costs depends on your trade, your area and your competition, and you set the budget; after the move into Google Ads it becomes a daily budget with a monthly spend limit. Google credits invalid leads automatically. Our LSA setup and management are part of the Authority plan in the pricing section above.",
     },
     {
       q: "Are local service ads worth it?",
       a: "For most home service trades, yes, as long as someone answers the phone. LSA puts you above the regular results and bills per lead, but it rewards fast responses, steady reviews and accurate job types. Businesses that answer quickly and book their leads get the most from it.",
     },
     {
-      q: "How long does Google Verified take?",
-      a: "Google says checks take three to four weeks on average once your documents are submitted. Business details, licenses, insurance and background checks for owners and field staff all have to clear. In many trades, pre-badge ads can start bringing leads before the badge is issued.",
+      q: "What is the Google Verified badge, and how do I get it?",
+      a: "Google Verified has been the one trust badge on Local Services Ads since October 2025, replacing Google Guaranteed and Google Screened. To earn it, your business passes Google's checks: registration, a license where your state requires one, insurance, background checks for owners and field staff, and a verified Business Profile. Google says this takes three to four weeks on average once documents are in, and in many trades pre-badge ads can bring leads sooner.",
+    },
+    {
+      q: "Which businesses qualify for Local Services Ads?",
+      a: "In the US, Local Services Ads cover most home service trades, such as HVAC, plumbing, electrical, roofing, cleaning, pest control and moving, plus legal, financial, real estate and health care services. Since August 2026 they also cover many storefront businesses, such as auto repair, salons and restaurants. Each needs a verified Google Business Profile and screening for its category.",
+    },
+    {
+      q: "Do Local Services Ads work for HVAC companies?",
+      a: "Yes. HVAC is one of the core LSA categories and one of the first trades Google moved into Google Ads, from August 2026. The accounts that do best answer calls fast, choose only the job types they want, such as AC repair or new systems, and keep fresh reviews coming on their Business Profile, which now supplies the LSA rating.",
     },
     {
       q: "What happened to Google Guaranteed?",
@@ -365,15 +461,31 @@ export const FAQ = {
     },
     {
       q: "Can I dispute a bad lead on local service ads?",
-      a: "Not by hand anymore. Google reviews leads itself and credits invalid ones automatically, usually within 30 days, and it no longer credits leads for job types or areas you don't serve. Accurate job types, service areas and lead ratings are now the way to cut bad leads.",
+      a: "Not by hand anymore. Google reviews leads itself and credits invalid ones automatically, usually within 30 days, including after the move into Google Ads, and it no longer credits leads for job types or areas you don't serve. So the levers are accurate job types, service areas within a two-hour drive, rating every lead and reviewing the broad-search setting.",
     },
     {
       q: "Are missed calls charged on local service ads?",
       a: "Since 1 October 2026, yes, in one case: a missed call during your business hours is charged when the caller stays on the line for more than 20 seconds, including calls that reach voicemail or a greeting. That is why we set your ad hours to the times someone can answer.",
     },
     {
-      q: "Is LSA moving into Google Ads?",
-      a: "Yes. Google is moving Local Services Ads into Google Ads as Performance Max campaigns with pay-per-lead goals. The first wave started in August 2026 with trades such as plumbing, HVAC and roofing, service-area businesses follow in late 2026 and more categories in 2027. Lead history moves over but past reports don't, so we export them first.",
+      q: "Is Google Local Services Ads going away or moving into Google Ads?",
+      a: "It's moving, not going away. Google is moving Local Services Ads into Google Ads as Performance Max campaigns with pay-per-lead goals: from August 2026 for trades such as plumbing, HVAC and roofing, late 2026 for service-area businesses and 2027 for the rest. You still pay per valid lead, and the ads still show only on Search and Maps. Past reports don't move over, apart from a lead-totals download, so we export them first.",
+    },
+    {
+      q: "How does Google judge my LSA response time?",
+      a: "Google ranks Local Services Ads partly on responsiveness: how quickly you answer calls and reply to messages. Missed calls hurt it, and a missed call during business hours is now charged once the caller stays on the line for more than 20 seconds. Once you have two or more message leads in 90 days, your reply time can also show on the ad.",
+    },
+    {
+      q: "Can I run Local Services Ads and Google Ads together?",
+      a: "Yes, and most home service businesses do. Local Services Ads bill per lead and show at the top of Search and Maps. Search ads bill per click on the keywords you choose and cover the services Local Services Ads don't. After the move, both sit in one Google Ads account, and we report them side by side.",
+    },
+    {
+      q: "Why did my Local Services Ads stop showing?",
+      a: "Google documents a few causes: the campaign or ad is paused, under review or inactive; it's outside your ad schedule or business hours, or your profile says you aren't taking customers; service areas are set too narrowly; the monthly budget is used up; there's a billing or account issue; Business Profile name or address edits have triggered a 24–48 hour review; or the account is suspended, which shows in Policy Manager.",
+    },
+    {
+      q: "Can an LSA agency guarantee the top spot?",
+      a: "No. Google ranks Local Services Ads on factors such as responsiveness, reviews, location and your budget, and it also balances results for the overall health of the ads, so no one can promise first place. What an agency can do is improve each factor Google ranks on, which is how we work.",
     },
     {
       q: "Who owns the LSA account?",

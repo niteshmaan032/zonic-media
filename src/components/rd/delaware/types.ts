@@ -32,7 +32,10 @@ export type DelawareKind =
   | "fl-seo"
   | "fl-ppc"
   | "fl-web"
-  | FlCityKind;
+  | FlCityKind
+  /** Delaware PPC (16 Dec 2026): its UI set comes through the same
+      registry as the Florida city pages (flCities.tsx). */
+  | "de-ppc";
 
 /** Florida city digital marketing pages (18 Nov 2026). Each city's UIs come
     from its own file through the registry in flCities.tsx. */
@@ -56,8 +59,9 @@ export type FlCityName =
   | "Fort Lauderdale"
   | "Miami";
 
-/** One Florida city page's UI set: the three feature panels, the journey
-    phone, the dark band card, the compare scorecard and the 4 step cards. */
+/** One page's own UI set (the Florida city pages, Delaware PPC): the three
+    feature panels, the journey phone, the dark band card, the compare
+    scorecard and the 4 step cards. */
 export type FlCityUi = {
   Feature1: ComponentType;
   Feature2: ComponentType;
@@ -144,7 +148,8 @@ export type DelawareFeature = {
     | "fl-web-1"
     | "fl-web-2"
     | "fl-web-3"
-    /** Florida city pages: the city's own Feature1–3. */
+    /** Pages with their own UI file (Florida cities, Delaware PPC): that
+        file's Feature1–3. */
     | "city-1"
     | "city-2"
     | "city-3";

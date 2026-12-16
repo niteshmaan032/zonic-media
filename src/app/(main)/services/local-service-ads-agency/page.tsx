@@ -4,6 +4,12 @@
  * agency / management", "google local service ads agency / management" and
  * the LSA questions; /services/google-ads keeps Google Ads management and
  * links here for LSA. Research: research_notes/LSA agency page/.
+ *
+ * 16 Dec 2026 update (owner: almost no impressions or clicks): title with
+ * both exact phrases, trades in the lead, HVAC/plumbing/roofing and
+ * "questions to ask" sections, 16 FAQs, Google sources, WebPage
+ * dateModified. See content.ts and research_notes/LSA page optimization
+ * Dec 2026/.
  */
 
 import type { Metadata } from "next";
@@ -69,6 +75,20 @@ const serviceJsonLd = {
   },
 };
 
+// Freshness for crawlers and AI tools: a hidden dateModified only, no
+// visible "Updated" line (owner rule). Bump it when the copy changes.
+const webPageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": `${SITE_URL}${PAGE_URL}`,
+  url: `${SITE_URL}${PAGE_URL}`,
+  name: META.title,
+  description: META.description,
+  datePublished: "2026-11-30",
+  dateModified: "2026-12-16",
+  isPartOf: { "@id": `${SITE_URL}/#website` },
+};
+
 const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -90,6 +110,10 @@ export default function Page() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd) }}
       />
       <script
         type="application/ld+json"

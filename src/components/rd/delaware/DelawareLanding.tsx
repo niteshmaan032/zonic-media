@@ -138,6 +138,7 @@ const PLACE: Record<DelawareKind, string> = {
   "fl-sarasota": "Sarasota",
   "fl-st-petersburg": "St. Petersburg",
   "fl-fort-myers": "Fort Myers",
+  "de-ppc": "Delaware",
 };
 
 function withPin(line: string, place: string) {
