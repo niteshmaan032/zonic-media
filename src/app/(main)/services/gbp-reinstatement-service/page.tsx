@@ -120,7 +120,7 @@ const GmbResinstFaqs = [
   {
     question: "Do you need my Google password?",
     answer:
-      "No. You add us as a manager on the Business Profile, or we guide you through each step on a call. Never share your password or verification codes with anyone, including us. Google's own tips for working with third parties say the same: only profile owners control who has access.",
+      "No. You add us as a manager on the Business Profile, or we guide you through each step on a call. Never share your password or verification codes with anyone, including us.",
   },
   {
     question: "Will my reviews come back after reinstatement?",
@@ -583,9 +583,9 @@ function page() {
               <p>
                 Suspensions usually come down to a conflict with Google&apos;s
                 guidelines, verification standards, or trust signals — and
-                service-area trades like{" "}
-                <Link href="/services/plumbing-marketing-agency" className="gmb-inline-link">
-                  plumbing companies
+                service-area businesses like{" "}
+                <Link href="/" className="gmb-inline-link">
+                  home service companies and contractors
                 </Link>{" "}
                 get flagged more often than most. These are the issues our
                 specialists resolve most often.
@@ -959,14 +959,10 @@ function page() {
               ,{" "}
               <a href="https://support.google.com/business/answer/13597551" target="_blank" rel="noopener noreferrer">
                 Appeal Business Profile content &amp; profile restrictions
-              </a>
-              ,{" "}
-              <a href="https://support.google.com/business/answer/13762416" target="_blank" rel="noopener noreferrer">
-                Overview of Google Business Profile policies
               </a>{" "}
               and{" "}
-              <a href="https://support.google.com/business/answer/7353941" target="_blank" rel="noopener noreferrer">
-                Business Profile third-party policies
+              <a href="https://support.google.com/business/answer/13762416" target="_blank" rel="noopener noreferrer">
+                Overview of Google Business Profile policies
               </a>
               .
             </p>
