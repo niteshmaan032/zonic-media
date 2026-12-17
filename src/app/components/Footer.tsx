@@ -299,6 +299,19 @@ function Footer({ christmas = false }: { christmas?: boolean }) {
               <li>
                 <Link href={SITE_PATHS.refund}>Refund Policy</Link>
               </li>
+              {/* Google's third-party policy (support.google.com/business/
+                  answer/7353941) asks agencies that manage Business Profiles
+                  to link this notice from a clearly discoverable place, such
+                  as the footer (17 Dec 2026). */}
+              <li>
+                <a
+                  href="https://support.google.com/business/answer/7163406"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Working With a Third Party (Google)
+                </a>
+              </li>
             </ul>
             <p className="text-white d-flex align-item-center gap-1">
               <MdCopyright /> 2026 . All Rights Reserved

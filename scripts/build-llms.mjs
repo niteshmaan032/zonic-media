@@ -60,7 +60,7 @@ Last updated: ${TODAY}
 - How long does Google Business Profile reinstatement take? Most cases resolve in 5 to 7 business days after a documented appeal; complex cases can take longer.
 - How much does Google Business Profile reinstatement cost? A flat $400 per profile, charged only after the profile is reinstated; the audit is free.
 - What if the profile is not reinstated? Under the No Fix, No Charge policy no reinstatement fee is charged.
-- Can a Google Business Profile appeal be filed twice? Google's help page says an appeal can only be submitted once per issue, so the evidence is prepared before filing; after a "Not approved" decision the route is Google Business Profile support with new evidence.
+- Can a Google Business Profile appeal be filed twice? Google's help page says an appeal can only be submitted once per issue, so the evidence is prepared before filing; after a "Not approved" decision, Google may do an additional review that accepts new evidence. Google charges nothing for the appeal itself.
 - What if verification fails? There is no charge for Zonic Media's verification work if the profile isn't verified.
 - How much does local SEO cost? Foundation is $297 per month ($197 per month billed annually), Growth is $950 per month ($750 per month billed annually) and Authority is $1,500 per month ($1,250 per month billed annually).
 - Is there a contract? Monthly billing is month-to-month with no long-term contract.

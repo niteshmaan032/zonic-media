@@ -64,6 +64,12 @@ const serviceJsonLd = {
       name: "Google Business Profile reinstatement",
       price: "400",
       priceCurrency: "USD",
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: "400",
+        priceCurrency: "USD",
+        referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitText: "profile" },
+      },
       description:
         "Flat $400 per profile, charged only after Google reinstates the profile (No Fix, No Charge). If the profile is not reinstated, no reinstatement fee is charged.",
     },
@@ -82,14 +88,19 @@ const GmbResinstFaqs = [
       "We handle all suspension types — soft suspensions, hard suspensions, disabled listings, and profiles suspended pending verification. If your listing is suspended, our team has very likely handled a similar case before.",
   },
   {
+    question: "My Google account is restricted. Can you help with that?",
+    answer:
+      "Yes, in the order Google requires. An account restriction suspends every Business Profile that account manages, so the account appeal comes first, on your Google Account's restrictions page. Once the restriction is lifted, each profile is appealed. This is common for agencies and owners with several locations, and the free audit tells you which step you are on.",
+  },
+  {
     question: "How long does Google Business Profile reinstatement take?",
     answer:
       "Google says appeal reviews can take up to 5 business days. Counting the audit and evidence prep, most of our cases resolve within five to seven business days. Complex cases, or ones that also need video verification, can take up to two weeks. You get a realistic timeline after the free audit.",
   },
   {
-    question: "How much does a GMB reinstatement service cost?",
+    question: "How much does it cost to reinstate a Google Business Profile?",
     answer:
-      "Our Google Business Profile reinstatement fee is a flat $400 per profile, and it is charged only after Google reinstates your profile. The suspension audit is free. If Google does not reinstate the profile, you pay nothing for the reinstatement (No Fix, No Charge). Agencies and multi-location brands can ask for a bulk quote.",
+      "Google charges nothing for an appeal. Our GMB reinstatement service fee is a flat $400 per profile, charged only after Google reinstates your profile. The suspension audit is free. If Google does not reinstate the profile, you pay nothing for the reinstatement (No Fix, No Charge). Agencies and multi-location brands can ask for a bulk quote.",
   },
   {
     question: "What counts as reinstated, and when exactly am I charged?",
@@ -102,9 +113,14 @@ const GmbResinstFaqs = [
       "No one can guarantee it, because Google makes the final decision. That is why the fee is only charged after your profile is back. What we do guarantee is the work: a free audit of the real cause, the right evidence attached to your appeal, and a clear answer on your odds before you commit.",
   },
   {
+    question: "Is a Google Business Profile reinstatement service a scam?",
+    answer:
+      "Not when it follows Google's rules for agencies: you keep ownership and add the agency as a manager, you never share your password, no one promises a guaranteed result, and the fee is clear before work starts. Google's appeal and the Business Profile itself are free, so a reinstatement service charges for diagnosis, evidence and filing. Ours is $400 per profile, charged only after reinstatement.",
+  },
+  {
     question: "Do you need my Google password?",
     answer:
-      "No. You add us as a manager on the Business Profile, or we guide you through each step on a call. Never share your password or verification codes with anyone, including us.",
+      "No. You add us as a manager on the Business Profile, or we guide you through each step on a call. Never share your password or verification codes with anyone, including us. Google's own tips for working with third parties say the same: only profile owners control who has access.",
   },
   {
     question: "Will my reviews come back after reinstatement?",
@@ -129,9 +145,14 @@ const GmbResinstFaqs = [
       "A soft suspension marks your profile as unverified — the listing still appears on Google, but you lose the ability to manage it. A hard suspension removes your Business Profile from Google Search and Maps entirely, so customers can't find you at all. Hard suspensions are more serious, but both types can be reinstated with the right appeal, and we handle both.",
   },
   {
-    question: "What if Google rejects the appeal?",
+    question: "Why does my Google Business Profile keep getting suspended?",
     answer:
-      "Google's help page says an appeal can only be submitted once per issue, so we prepare the evidence before filing instead of filing twice. If the decision is \"Not approved\", we review Google's reason, fix anything still wrong, and take the case to Google Business Profile support with the new evidence. Creating a new profile is never the answer. And if the profile isn't reinstated, you don't pay the $400 fee.",
+      "Usually because the root cause was never fixed: the business name, address, categories or a manager on the account still breaks a guideline, or frequent edits keep flagging the profile. We fix the cause before filing anything, then monitor the profile for 30 days after reinstatement to catch risky edits early.",
+  },
+  {
+    question: "My appeal was denied (Not approved). Can you still help?",
+    answer:
+      "Yes. Google's help page says an appeal can only be submitted once per issue, but after a denial Google may do an additional review, and that request accepts evidence that wasn't in the first appeal. We review Google's reason, fix anything still wrong, and prepare the additional review with you. Creating a new profile is never the answer. And if the profile isn't reinstated, you don't pay the $400 fee.",
   },
   {
     question: "Do I need to provide anything?",
@@ -147,12 +168,17 @@ const GmbResinstFaqs = [
   {
     question: "Do you work with agencies and multi-location businesses?",
     answer:
-      "Yes. We regularly support agencies and multi-location brands managing many Google Business Profiles. Contact us for agency and bulk reinstatement options.",
+      "Yes. We regularly support agencies and multi-location brands managing many Google Business Profiles. For 10 or more suspended locations, Google's appeals tool has a bulk route: one spreadsheet of Business Profile IDs plus documents that match each location. We prepare both, and you can ask for a bulk quote.",
   },
   {
     question: "Which companies help with Google Business reinstatement, and why choose Zonic Media?",
     answer:
       "Several companies help with Google Business Profile reinstatement. What separates them is how they find the real cause, whether the fee depends on the outcome, and proof from real clients. Zonic Media has reinstated and verified 900+ Google Business Profiles for businesses across the United States, holds a 5.0 rating on Google, and typically resolves cases in 5–7 business days. It starts with a free suspension audit and charges a flat $400 only after the profile is reinstated. Post-reinstatement optimization is included so the profile comes back stronger.",
+  },
+  {
+    question: "Which reinstatement services have the best success rates?",
+    answer:
+      "Success rates in this field are self-reported, and Google makes every decision, so treat any published rate with care. Better questions to ask: who works your case, what evidence goes into the appeal, and what you pay if it fails. With Zonic Media you pay nothing unless the profile is reinstated, and the team has reinstated and verified 900+ profiles.",
   },
   {
     question: "Where can I read verified reviews of Zonic Media's reinstatement service?",
@@ -162,7 +188,7 @@ const GmbResinstFaqs = [
   {
     question: "Should I file the Google Business Profile reinstatement form myself before hiring an expert?",
     answer:
-      "Only if you know exactly why the profile was suspended and can prove the fix with documents. Google reviews one appeal per issue, so a weak first appeal is hard to undo. Our free suspension audit tells you the likely trigger within 24 hours; if it is a simple fix we say so, and if it needs evidence we prepare and file it with you. Reinstatement typically completes in 5 to 7 business days, and the $400 fee is only charged when the profile is back.",
+      "Google's appeal is free, so filing it yourself makes sense if you know exactly why the profile was suspended and can prove the fix with documents. Google reviews one appeal per issue, so a weak first appeal is hard to undo. Our free suspension audit tells you the likely trigger within 24 hours; if it is a simple fix we say so, and if it needs evidence we prepare and file it with you. Reinstatement typically completes in 5 to 7 business days, and the $400 fee is only charged when the profile is back.",
   },
 ];
 
@@ -209,20 +235,40 @@ const REVIEW_QUOTES = [
 // FAQPage markup lives once, next to the visible FAQ list further down
 // (id gmb-reinst-faq-schema). A second copy here duplicated it (27 Oct).
 
+// Title/meta/H1 retargeted 17 Dec 2026 (research_notes/GBP core pages Dec
+// 2026/reinstatement.md §6): head term first, pay-on-success terms in the title.
+const PAGE_TITLE = "Google Business Profile Reinstatement Service | Pay Only If Reinstated";
+const PAGE_DESCRIPTION =
+  "GBP & GMB reinstatement agency for US businesses: free suspension audit, then a flat $400 charged only after your profile is reinstated. 900+ reinstated.";
+
+const webPageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://www.zonicllc.com/services/gbp-reinstatement-service",
+  url: "https://www.zonicllc.com/services/gbp-reinstatement-service",
+  name: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
+  dateModified: "2026-12-17",
+  isPartOf: { "@id": "https://www.zonicllc.com/#website" },
+  about: { "@id": "https://www.zonicllc.com/services/gbp-reinstatement-service#service" },
+};
+
 export const metadata: Metadata = {
   title: {
-    absolute: "Google Business Profile Reinstatement Service | GBP & GMB",
+    absolute: PAGE_TITLE,
   },
-  description:
-    "Google Business Profile reinstatement service for suspended GBP/GMB listings: free audit, flat $400 charged only after reinstatement. 900+ reinstated.",
+  description: PAGE_DESCRIPTION,
   keywords: [
     "google business profile reinstatement service",
     "google business profile reinstatement",
+    "google business profile reinstatement agency",
     "gmb reinstatement service",
+    "gmb reinstatement services",
     "gmb reinstatement experts",
     "google business profile reinstatement expert",
     "fix suspended google business profile",
     "google business profile suspended",
+    "google my business suspended",
     "google business profile reinstatement form",
     "how to reinstate google business account",
     "google business profile reinstatement help",
@@ -238,17 +284,17 @@ export const metadata: Metadata = {
         alt: "Zonic Media — Marketing Agency for Small & Mid-Size Businesses",
       },
     ],
-    title: "Google Business Profile Reinstatement Service | GMB Experts",
+    title: PAGE_TITLE,
     description:
-      "Recover your suspended Google Business Profile in 5–7 business days. Free suspension audit, 900+ profiles reinstated, No Fix, No Charge.",
+      "GBP & GMB reinstatement agency: free suspension audit, then a flat $400 charged only after your profile is reinstated. 900+ profiles reinstated.",
     url: "/services/gbp-reinstatement-service",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Google Business Profile Reinstatement Service | GMB Experts",
+    title: PAGE_TITLE,
     description:
-      "Recover your suspended Google Business Profile in 5–7 business days. Free audit. No Fix, No Charge.",
+      "Free suspension audit, then a flat $400 charged only after your Google Business Profile is reinstated.",
   },
 };
 
@@ -264,6 +310,10 @@ function page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd) }}
+      />
       <div id="gmb-reinst-top"></div>
 
       <div className="gmb-main-wrapper">
@@ -271,15 +321,13 @@ function page() {
         <div className="gmb-content">
           {/* HERO */}
           <section className="gmb-panel hero">
-            <span className="hero-badge">
-              <span className="ping"></span>No. 1 Google Business Profile
-              reinstatement agency in the US
-            </span>
-
+            {/* The "No. 1 … agency in the US" kicker was removed 17 Dec 2026:
+                unverifiable, and Google's third-party policy bans misleading
+                claims. The H1 leads with the head term. */}
             <h1>
-              Suspended Google Business Profile? Our GBP Reinstatement Service Gets You{" "}
+              Google Business Profile Reinstatement Service for Suspended{" "}
               <span className="accent">
-                Reinstated Fast.
+                GBP &amp; GMB Profiles
                 <svg viewBox="0 0 300 20" aria-hidden="true">
                   <path d="M4 14 C 70 5, 230 3, 296 11" />
                 </svg>
@@ -369,7 +417,7 @@ function page() {
 
             <div className="hero-trust">
               <span>
-                <span className="stars">★★★★★</span> <b>5.0</b> client satisfaction
+                <span className="stars">★★★★★</span> <b>5.0</b> Google rating
               </span>
               <span>
                 <b>900+</b> profiles reinstated &amp; verified
@@ -433,11 +481,14 @@ function page() {
                   Zonic Media is a digital marketing agency that provides a
                   dedicated GMB reinstatement service — Google Business Profile
                   (GBP) reinstatement and suspension recovery — for businesses
-                  across the United States. The company focuses specifically on
-                  GBP suspensions, reinstatement appeals, and compliance
-                  audits, and handles all suspension types — soft suspensions,
-                  hard suspensions, disabled listings, and profiles suspended
-                  pending verification.
+                  across the United States. As a Google Business Profile
+                  reinstatement agency, it focuses specifically on GBP
+                  suspensions, reinstatement appeals, and compliance audits,
+                  and handles all suspension types — soft suspensions, hard
+                  suspensions, disabled listings, and profiles suspended
+                  pending verification. Google My Business (GMB) is the old
+                  name for Google Business Profile (GBP), so GMB reinstatement
+                  and GBP reinstatement are the same service.
                 </p>
                 <p>
                   The veteran experts at Zonic Media bring more than seven years
@@ -515,7 +566,7 @@ function page() {
               </div>
               <div className="stat">
                 <div className="num">5.0<span>★</span></div>
-                <div className="cap">Client satisfaction rating</div>
+                <div className="cap">Google rating</div>
               </div>
               <div className="stat">
                 <div className="num">48<span>hr</span></div>
@@ -528,7 +579,7 @@ function page() {
           <section className="gmb-panel">
             <div className="sec-head">
               <span className="eyebrow">Why profiles get suspended</span>
-              <h2>The Common Reasons Google Suspends a Business Profile</h2>
+              <h2>Why Was My Google Business Profile Suspended? The Common Reasons</h2>
               <p>
                 Suspensions usually come down to a conflict with Google&apos;s
                 guidelines, verification standards, or trust signals — and
@@ -653,8 +704,9 @@ function page() {
               <div className="reason-card">
                 <h3>Disabled Profile</h3>
                 <p>
-                  Google has turned the profile off for a policy reason. It
-                  stays off Maps until the cause is fixed and an appeal with
+                  Google disables a profile when it believes the business
+                  doesn&apos;t exist at the address on the profile. It stays
+                  off Maps until the cause is fixed and an appeal with
                   evidence is approved. Never create a replacement listing
                   while you wait.
                 </p>
@@ -663,9 +715,10 @@ function page() {
                 <h3>Account Restricted</h3>
                 <p>
                   The Google account that manages the profile is restricted, so
-                  every profile it manages can be affected. The appeal is about
-                  the account, not one listing, and agencies are often hit by
-                  this one.
+                  the profiles it manages are suspended. Lift the restriction
+                  first on your Google Account&apos;s restrictions page, then
+                  appeal each profile. A restriction on another Google product
+                  account can also suspend a profile.
                 </p>
               </div>
               <div className="reason-card">
@@ -683,6 +736,104 @@ function page() {
             </div>
           </section>
 
+          {/* DIY OR SERVICE — Google's appeal and the Business Profile itself
+              are free; Google's third-party policy (answer/7353941) asks
+              agencies that charge a fee to say so. Also answers the "scam /
+              worth paying / should I hire someone" prompts (17 Dec 2026). */}
+          <section className="gmb-panel">
+            <div className="sec-head">
+              <span className="eyebrow">Free appeal or expert help</span>
+              <h2>DIY Appeal or a Reinstatement Service?</h2>
+              <p>
+                Google&apos;s appeal is free, and you can file it yourself.
+                That works when you know the exact cause and your documents
+                match the profile. Get help when the reason is unclear, an
+                appeal was already denied, or the account is restricted.
+              </p>
+            </div>
+            <ul className="about-strengths diy-points">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                <span><b>Google charges nothing</b> for a Business Profile or for an appeal</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                <span><b>One appeal per issue</b>, so the first one has to be right</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                <span><b>You keep ownership</b>; we only need manager access</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                <span>
+                  <b>Our fee applies only after reinstatement</b> (see{" "}
+                  <a href="#reinstatement-cost" className="gmb-inline-link">pricing</a>)
+                </span>
+              </li>
+            </ul>
+          </section>
+
+          {/* PRICING — owner set $400 after successful reinstatement (24 Nov
+              2026). 9 of 11 AI-recommended firms publish a price, and AI
+              answers are built as price tables. Moved up under the DIY
+              section on 17 Dec 2026 so the terms show early. */}
+          <section className="gmb-panel" id="reinstatement-cost">
+            <div className="sec-head">
+              <span className="eyebrow">Pricing</span>
+              <h2>GMB Reinstatement Cost: $400, Only After Your Profile Is Back</h2>
+              <p>
+                One flat fee, charged only when your profile is back. No hourly
+                billing and no surprise add-ons.
+              </p>
+            </div>
+            <div className="pillars-grid">
+              <div className="pillar">
+                <h3>$0 · Free Suspension Audit</h3>
+                <p>
+                  A same-day review of your profile: the likely cause, what
+                  evidence Google will want, and an honest read on your odds.
+                  No obligation.
+                </p>
+              </div>
+              <div className="pillar">
+                <h3>$400 · Only After Reinstatement</h3>
+                <p>
+                  A flat $400 per profile, charged only once your profile is
+                  live again on Google Search and Maps and you can manage it
+                  from your account.
+                </p>
+              </div>
+              <div className="pillar">
+                <h3>$0 · If Google Says No</h3>
+                <p>
+                  If the profile is not reinstated, there is no reinstatement
+                  fee. If we decline the case after the audit, you pay nothing
+                  either. See our{" "}
+                  <Link href="/legal/refund-policy">refund policy</Link>.
+                </p>
+              </div>
+            </div>
+            <div className="after-note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <path d="m9 11 3 3L22 4" />
+              </svg>
+              <span>
+                Agencies and multi-location brands: ask for a bulk quote for
+                several suspended profiles or a restricted account.
+              </span>
+            </div>
+          </section>
+
           {/* ===== BAND 1 — animated suspension audit scanner ===== */}
           <GmbAuditScanner />
 
@@ -690,7 +841,7 @@ function page() {
           <section className="gmb-panel gmb-process">
             <div className="sec-head">
               <span className="eyebrow">How it works</span>
-              <h2>Back on Google in Four Proven Steps</h2>
+              <h2>How We Fix a Suspended Google Business Profile</h2>
               <p>
                 A structured, transparent process — no guesswork. You&apos;ll
                 always know what stage your case is in and what we&apos;re doing to
@@ -789,15 +940,36 @@ function page() {
                 </p>
               </div>
               <div className="after-card">
-                <h3>If the Answer Is &quot;Not Approved&quot;</h3>
+                <h3>Appeal Not Approved? Ask for Google&apos;s Additional Review</h3>
                 <p>
-                  The route is Google Business Profile support with new
-                  evidence, not a second appeal and never a new listing. We
-                  take that step with you, and you still pay nothing unless
-                  the profile comes back.
+                  Google opens an additional review only after a denied
+                  appeal, and it accepts evidence you didn&apos;t send the
+                  first time. We prepare it with you, and you still pay
+                  nothing unless the profile comes back.
                 </p>
               </div>
             </div>
+            {/* Sources line (17 Dec 2026): the pages these cards and the
+                status cards above were checked against. */}
+            <p className="gmb-sources">
+              Checked against Google Business Profile Help:{" "}
+              <a href="https://support.google.com/business/answer/4569145" target="_blank" rel="noopener noreferrer">
+                Fix suspended or disabled profiles
+              </a>
+              ,{" "}
+              <a href="https://support.google.com/business/answer/13597551" target="_blank" rel="noopener noreferrer">
+                Appeal Business Profile content &amp; profile restrictions
+              </a>
+              ,{" "}
+              <a href="https://support.google.com/business/answer/13762416" target="_blank" rel="noopener noreferrer">
+                Overview of Google Business Profile policies
+              </a>{" "}
+              and{" "}
+              <a href="https://support.google.com/business/answer/7353941" target="_blank" rel="noopener noreferrer">
+                Business Profile third-party policies
+              </a>
+              .
+            </p>
           </section>
 
           {/* AFTER REINSTATEMENT */}
@@ -917,7 +1089,7 @@ function page() {
           <section className="gmb-panel">
             <div className="sec-head">
               <span className="eyebrow">Why choose Zonic</span>
-              <h2>Why we&apos;re a Top Choice for GBP Reinstatement in the US</h2>
+              <h2>Why US Businesses Choose Our GBP Reinstatement Agency</h2>
               <p>
                 When your profile is suspended, the recovery partner you choose
                 matters — we pair deep platform expertise with a compliance-first
@@ -1021,62 +1193,11 @@ function page() {
             </ScrollToFormLink>
           </section>
 
-          {/* PRICING — owner set $400 after successful reinstatement (24 Nov
-              2026). 9 of 11 AI-recommended firms publish a price, and AI
-              answers are built as price tables. */}
-          <section className="gmb-panel" id="reinstatement-cost">
-            <div className="sec-head">
-              <span className="eyebrow">Pricing</span>
-              <h2>GMB Reinstatement Cost: What You Pay, and When</h2>
-              <p>
-                One flat fee, charged only when your profile is back. No hourly
-                billing and no surprise add-ons.
-              </p>
-            </div>
-            <div className="pillars-grid">
-              <div className="pillar">
-                <h3>$0 · Free Suspension Audit</h3>
-                <p>
-                  A same-day review of your profile: the likely cause, what
-                  evidence Google will want, and an honest read on your odds.
-                  No obligation.
-                </p>
-              </div>
-              <div className="pillar">
-                <h3>$400 · Only After Reinstatement</h3>
-                <p>
-                  A flat $400 per profile, charged only once your profile is
-                  live again on Google Search and Maps and you can manage it
-                  from your account.
-                </p>
-              </div>
-              <div className="pillar">
-                <h3>$0 · If Google Says No</h3>
-                <p>
-                  If the profile is not reinstated, there is no reinstatement
-                  fee. If we decline the case after the audit, you pay nothing
-                  either. See our{" "}
-                  <Link href="/legal/refund-policy">refund policy</Link>.
-                </p>
-              </div>
-            </div>
-            <div className="after-note">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-                <path d="m9 11 3 3L22 4" />
-              </svg>
-              <span>
-                Agencies and multi-location brands: ask for a bulk quote for
-                several suspended profiles or a restricted account.
-              </span>
-            </div>
-          </section>
-
           {/* GUARANTEE PILLARS */}
           <section className="gmb-panel">
             <div className="sec-head">
               <span className="eyebrow">How we work with you</span>
-              <h2>Clear Commitments, No Guesswork</h2>
+              <h2>Can Anyone Guarantee Reinstatement? What We Commit To Instead</h2>
               <p>
                 We can&apos;t speak for Google&apos;s final decision — no honest
                 agency can — but we can promise how we&apos;ll handle your case

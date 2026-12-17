@@ -1019,6 +1019,28 @@
   font-weight: 600;
   color: var(--ink);
 }
+/* DIY section (17 Dec 2026) reuses the ticks; the section head already
+   spaces it, so no extra top margin. */
+.gmb-reinst-page .diy-points {
+  margin-top: 0;
+}
+
+/* Google Help sources line under the 2026 appeal cards */
+.gmb-reinst-page .gmb-sources {
+  margin-top: 20px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--text);
+}
+.gmb-reinst-page .gmb-sources a {
+  color: var(--blue-dark);
+  text-decoration: underline;
+  text-decoration-color: rgba(28, 79, 196, 0.3);
+  text-underline-offset: 3px;
+}
+.gmb-reinst-page .gmb-sources a:hover {
+  text-decoration-color: var(--blue-dark);
+}
 .gmb-reinst-page .about-area {
   margin-top: 18px;
   display: flex;
@@ -2201,8 +2223,8 @@
     background: none;
   }
   /* Scales with the viewport so the headline reads large on a normal phone
-     while "Get Reinstated Fast." (nowrap, for the underline) still fits the
-     320px floor: 26px @320, 32px @390, capped at 34px. */
+     while the nowrap accent ("GBP & GMB Profiles", for the underline) still
+     fits the 320px floor: 27px @320, 32px @390, capped at 34px. */
   .gmb-reinst-page .hero h1 {
     font-size: clamp(27px, 8.2vw, 34px);
   }
