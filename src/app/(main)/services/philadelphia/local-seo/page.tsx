@@ -315,7 +315,11 @@ const data: DelawareData = {
         and profile signals for each Philadelphia neighborhood you serve.
       </>,
       <>
-        You get a fixed monthly plan and a report showing
+        {/* 18 Dec 2026: "SEO consultant" put back (owner's OK); the 16 Dec
+            edit dropped it with the "named consultant" claim, and the page
+            gets "philadelphia seo consultant" searches. No named person. */}
+        Looking for a Philadelphia SEO consultant? You get hands-on help from
+        our team, a fixed monthly plan and a report showing
         rankings by ZIP code and the calls they bring. Add our{" "}
         <Link href="/services/philadelphia/ppc" className="phl-inline-link">
           Philadelphia PPC management
