@@ -60,7 +60,6 @@ import {
   AiMentionsUi,
   BrowserBookUi,
   ClutchMark,
-  CoverageMapUi,
   MapsListingUi,
   ReinstatementUi,
   AdsResultUi,
@@ -107,9 +106,6 @@ const CTA = "Book Your Free Strategy Call";
 
 const LINKS =
   "tw:[&_a]:font-medium tw:[&_a]:text-(--blue) tw:[&_a]:underline tw:[&_a]:decoration-(--blue)/35 tw:[&_a]:underline-offset-[3px] tw:[&_a:hover]:decoration-(--blue)";
-const LINKS_DARK =
-  "tw:[&_a]:font-medium tw:[&_a]:text-white tw:[&_a]:underline tw:[&_a]:decoration-white/40 tw:[&_a]:underline-offset-[3px] tw:[&_a:hover]:decoration-white";
-
 /* ----------------------------------------------------------------- copy */
 
 type Feature = {
@@ -789,74 +785,6 @@ export function AboutPage() {
                 );
               })}
             </ol>
-          </Wrap>
-        </Section>
-
-        {/* ======================================================= DARK CARD */}
-        <Section labelledBy="ab-where-h">
-          <Wrap flushOnPhone>
-            <div className="tw:grid tw:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] tw:items-center tw:gap-14 tw:rounded-(--r-xl) tw:bg-(--ink) tw:p-10 tw:text-white tw:max-bslg:grid-cols-1 tw:max-bslg:gap-10 tw:max-bssm:px-[18px] tw:max-bssm:pt-[22px] tw:max-bssm:pb-7">
-              <div className="tw:w-full tw:max-bslg:max-w-[520px] tw:max-bslg:justify-self-center">
-                <CoverageMapUi
-                  facts={[
-                    { strong: "In-house", label: "Team setup" },
-                    { strong: "6", label: "Main markets" },
-                    { strong: "20+", label: "Industries served" },
-                  ]}
-                />
-              </div>
-              <div>
-                <Strip id="ab-where-h" size="card" className="tw:text-white">
-                  Local Marketing by City and State
-                </Strip>
-                <p className="tw:mt-6 tw:max-w-[56ch] tw:text-lg/[1.65] tw:text-[#b7c4dd]">
-                  People search differently from one city to the next. Each
-                  market here has its own page, with a plan built around how
-                  customers in that area look for a business.
-                </p>
-                <p
-                  className={cx(
-                    LINKS_DARK,
-                    "tw:mt-6 tw:max-w-[56ch] tw:text-lg/[1.65] tw:text-[#b7c4dd]",
-                  )}
-                >
-                  Local market pages:{" "}
-                  <Link href="/services/delaware/digital-marketing">
-                    Delaware
-                  </Link>
-                  ,{" "}
-                  <Link href="/services/wilmington/digital-marketing">
-                    Wilmington
-                  </Link>
-                  ,{" "}
-                  <Link href="/services/philadelphia/digital-marketing">
-                    Philadelphia
-                  </Link>
-                  ,{" "}
-                  <Link href="/services/nyc/digital-marketing">
-                    New York City
-                  </Link>
-                  ,{" "}
-                  <Link href="/services/dallas-fort-worth/digital-marketing-agency">
-                    Dallas–Fort Worth
-                  </Link>{" "}
-                  and{" "}
-                  <Link href="/services/florida/digital-marketing">
-                    Florida
-                  </Link>
-                  .
-                </p>
-                <Pill
-                  href={SITE_CONTACT.mapHref}
-                  tone="white"
-                  arrow
-                  fullOnPhone
-                  className="tw:mt-8"
-                >
-                  Find Us on Google Maps
-                </Pill>
-              </div>
-            </div>
           </Wrap>
         </Section>
 
