@@ -16,7 +16,7 @@ export const ABOUT_FAQS: { question: string; answer: string }[] = [
   {
     question: "Where is Zonic Media located?",
     answer:
-      "Zonic Media works remote-first, so we take on small and mid-size businesses wherever they are. Our registered business address is on our contact page. We work directly inside your Google profile, website and ad accounts, so your location is never a barrier, and every task stays with our own in-house staff.",
+      "Zonic Media works remotely with small and mid-size businesses worldwide. Our registered business address is on our contact page. We work directly inside your Google profile, website and ad accounts, so your location is never a barrier, and every task stays with our own in-house staff.",
   },
   {
     question: "What marketing services does Zonic Media offer?",

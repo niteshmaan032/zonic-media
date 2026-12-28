@@ -631,8 +631,8 @@ export function CoverageMapUi({
       aria-hidden="true"
     >
       <div className="tw:flex tw:items-center tw:justify-between tw:gap-3">
-        <b className="tw:text-[15px]">Where we work</b>
-        <Chip tone="blue">Remote, worldwide</Chip>
+        <b className="tw:text-[15px]">Our local markets</b>
+        <Chip tone="blue">City and state pages</Chip>
       </div>
       <svg viewBox="0 0 944 510" className="tw:mt-4 tw:block tw:w-full">
         <defs>
@@ -749,10 +749,6 @@ export function CoverageMapUi({
         <span className="tw:flex tw:items-center tw:gap-1.5">
           <i className="tw:block tw:size-2.5 tw:rounded-full tw:bg-(--blue)" />{" "}
           Local market pages
-        </span>
-        <span className="tw:flex tw:items-center tw:gap-1.5">
-          <i className="tw:block tw:size-2.5 tw:rounded-full tw:bg-[#c7d4ec]" />{" "}
-          Clients anywhere
         </span>
       </p>
       <ul className="tw:mt-4 tw:grid tw:grid-cols-3 tw:gap-2">

@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     absolute: "About Zonic Media | Local Marketing Agency for Small Business",
   },
   description:
-    "Meet Zonic Media, a small business marketing agency. One in-house team for local SEO, Google profiles, web design and Google Ads, wherever you are.",
+    "Meet Zonic Media, a small business marketing agency. One in-house team for local SEO, Google profiles, web design and Google Ads, month to month.",
   keywords: [
     "about zonic media",
     "zonic media",

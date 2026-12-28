@@ -301,7 +301,7 @@ export const CITIES = {
       sub: "Any town or city",
     },
   ],
-  other: "Somewhere else? We work remotely with businesses wherever they are.",
+  other: "Somewhere else? Tell us your town and we'll plan around it.",
 };
 
 export const REVIEWS = {

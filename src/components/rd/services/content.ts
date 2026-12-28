@@ -176,11 +176,6 @@ export const SERVICES_FAQS: { question: string; answer: string }[] = [
       "We make you easier to recommend. AI tools draw on sources they can check: a complete Google profile, recent reviews, consistent directory listings and pages that state your services, area and credentials. Nobody can promise a mention, but we close the gaps that get businesses skipped.",
   },
   {
-    question: "Do you work with businesses in other countries?",
-    answer:
-      "Yes, we work remotely with businesses worldwide. Calls, reports and account access are all online, and the search work is built around the towns and cities you sell in.",
-  },
-  {
     question: "Is there a minimum contract length?",
     answer:
       "There is none. Plans run month to month and website builds are fixed-scope projects. If a channel stops paying its way, we pause it, and you keep every account we set up.",

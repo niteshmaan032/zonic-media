@@ -479,8 +479,9 @@ function page() {
                 <p>
                   Zonic Media is a digital marketing agency that provides a
                   dedicated GMB reinstatement service — Google Business Profile
-                  (GBP) reinstatement and suspension recovery — for businesses
-                  worldwide. As a Google Business Profile
+                  (GBP) reinstatement and suspension recovery — for home service
+                  businesses, contractors and other local businesses. As a
+                  Google Business Profile
                   reinstatement agency, it focuses specifically on GBP
                   suspensions, reinstatement appeals, and compliance audits,
                   and handles all suspension types — soft suspensions, hard
@@ -542,10 +543,9 @@ function page() {
                     <circle cx="12" cy="10" r="3" />
                   </svg>
                   <span>
-                    Serving businesses worldwide, fully remote — from
-                    contractors, towing and home-service companies to real
-                    estate agents, clinics and the agencies that manage their
-                    profiles.
+                    We help contractors, towing and home-service companies,
+                    real estate agents, clinics and the agencies that manage
+                    their profiles.
                   </span>
                 </div>
               </div>

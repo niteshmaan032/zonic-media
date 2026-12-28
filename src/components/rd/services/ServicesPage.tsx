@@ -596,7 +596,7 @@ export function ServicesPage() {
                     "Web design and Google Ads",
                     "Branding, UI/UX and automation",
                   ]}
-                  foot="Remote team, businesses worldwide"
+                  foot="You own every account"
                 />
               </div>
               <div className="tw:relative tw:h-[460px] tw:overflow-hidden tw:rounded-(--r-xl) tw:max-bsxl:h-[420px] tw:max-bssm:h-[280px]">

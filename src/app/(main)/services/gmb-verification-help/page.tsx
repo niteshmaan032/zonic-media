@@ -419,9 +419,6 @@ function page() {
                 Google Rating
               </p>
             </div>
-            <p className="gmb-verify-updated">
-              Working remotely with businesses worldwide
-            </p>
 
             {/*--gmb-reinst-mob-form--*/}
             <div className="gmb-reinst-mob-form d-block d-lg-none">

@@ -990,11 +990,6 @@
    24 Nov 2026 additions: verification methods table, video shot
    lists, business types, Google review excerpts, updated line.
    --------------------------------------------------------------- */
-.gmb-verify-page .gmb-verify-updated {
-  margin: 14px 0 0;
-  font-size: 14.5px;
-  color: var(--muted);
-}
 .gmb-verify-page .gmb-verify-table-wrap {
   overflow-x: auto;
   border: 1px solid var(--line);

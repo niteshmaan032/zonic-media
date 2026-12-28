@@ -6,7 +6,7 @@ import {
   FiAward,
   FiCheck,
   FiMail,
-  FiMapPin,
+  FiUsers,
   FiPhone,
   FiPlus,
   FiShield,
@@ -500,17 +500,17 @@ export function AboutPage() {
                       className="tw:grid tw:size-12 tw:place-items-center tw:rounded-full tw:bg-white/10 tw:text-[30px]"
                       aria-hidden="true"
                     >
-                      <InlinePin id="ab-pin-hero" />
+                      <FiUsers className="tw:size-6" />
                     </span>
                     <div>
                       <span className="tw:block tw:text-[12px] tw:font-semibold tw:tracking-[0.12em] tw:text-white/60 tw:uppercase">
-                        Where we work
+                        How we work
                       </span>
                       <b className="tw:mt-1 tw:block tw:text-[clamp(22px,2vw,28px)] tw:leading-tight tw:font-medium">
-                        Anywhere, remotely
+                        One in-house team
                       </b>
                       <p className="tw:mt-2.5 tw:text-[15px]/[1.45] tw:text-white/75">
-                        Small and mid-size businesses, wherever they are
+                        Google profile, website and ads planned together
                       </p>
                     </div>
                   </div>
@@ -558,7 +558,7 @@ export function AboutPage() {
 
             <div className="tw:relative tw:mt-[110px] tw:grid tw:grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)] tw:gap-6 tw:max-bssm:mt-[84px] tw:max-bssm:grid-cols-1">
               <RatingBadge
-                text="ABOUT ZONIC MEDIA • WORKING REMOTELY •"
+                text="ABOUT ZONIC MEDIA • IN-HOUSE TEAM •"
                 className="tw:absolute tw:-top-24 tw:left-[calc(32%-96px)] tw:z-2 tw:max-bslg:-top-[75px] tw:max-bslg:left-[calc(32%-75px)] tw:max-bssm:-top-16 tw:max-bssm:right-6 tw:max-bssm:left-auto"
               />
               <div className="tw:relative tw:h-[460px] tw:overflow-hidden tw:rounded-(--r-xl) tw:max-bsxl:h-[420px] tw:max-bssm:h-auto">
@@ -569,14 +569,14 @@ export function AboutPage() {
                       className="tw:grid tw:size-14 tw:place-items-center tw:rounded-full tw:bg-white/10 tw:text-[22px] tw:text-(--gold)"
                       aria-hidden="true"
                     >
-                      <FiMapPin />
+                      <FiUsers />
                     </span>
                   }
-                  kicker="Where we work"
-                  title="Remote-first, worldwide"
+                  kicker="Who we work with"
+                  title="Local service businesses"
                   points={[
-                    "Small and mid-size businesses",
-                    "Calls, reports and access online",
+                    "Home services and contractors",
+                    "Clinics, law firms and real estate",
                     "You own every account",
                     "Month to month, no lock-in",
                   ]}
@@ -799,19 +799,20 @@ export function AboutPage() {
               <div className="tw:w-full tw:max-bslg:max-w-[520px] tw:max-bslg:justify-self-center">
                 <CoverageMapUi
                   facts={[
-                    { strong: "Remote", label: "Team setup" },
-                    { strong: "6", label: "Local market pages" },
-                    { strong: "Any", label: "Location welcome" },
+                    { strong: "In-house", label: "Team setup" },
+                    { strong: "6", label: "Main markets" },
+                    { strong: "20+", label: "Industries served" },
                   ]}
                 />
               </div>
               <div>
                 <Strip id="ab-where-h" size="card" className="tw:text-white">
-                  Working With Businesses Wherever They Are
+                  Local Marketing by City and State
                 </Strip>
                 <p className="tw:mt-6 tw:max-w-[56ch] tw:text-lg/[1.65] tw:text-[#b7c4dd]">
-                  We work remotely with small and mid-size businesses, wherever
-                  they are. Calls, reports and account access all happen online.
+                  People search differently from one city to the next. Each
+                  market here has its own page, with a plan built around how
+                  customers in that area look for a business.
                 </p>
                 <p
                   className={cx(
@@ -1066,7 +1067,6 @@ export function AboutPage() {
                   "Free, no obligation",
                   "Month to month",
                   "In-house team",
-                  "Works with businesses worldwide",
                 ].map((t) => (
                   <li key={t} className="tw:flex tw:items-center tw:gap-2">
                     <FiCheck aria-hidden="true" className="tw:text-(--green)" />

@@ -193,7 +193,6 @@ const tickerItems = [
   </>,
   <>Free geo-grid scan of your service area</>,
   <>No long-term contracts</>,
-  <>Working remotely with businesses worldwide</>,
   <>Map Pack, &ldquo;near me&rdquo; and AI local answers</>,
 ];
 
@@ -713,9 +712,6 @@ function Page() {
               It&apos;s GMB SEO and Google Maps SEO in one monthly service. Google
               builds a different Map Pack for every searcher, so we show you
               where the green stops and work the factors that widen it.
-            </p>
-            <p className="lp-small" style={{ marginTop: 12 }}>
-              For local businesses, wherever they are
             </p>
 
             {/* Trust logos above the CTA, the same set as the GBP
@@ -1398,10 +1394,6 @@ function Page() {
             <span>
               <CheckIcon />
               Month to month, no lock-in
-            </span>
-            <span>
-              <CheckIcon />
-              Working with businesses worldwide
             </span>
           </div>
         </div>

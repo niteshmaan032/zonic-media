@@ -578,7 +578,7 @@ function LocationsPanel() {
             Serving all 50 states
           </p>
           <p className="tw:mt-1 tw:text-[22px]/[1.2] tw:font-medium tw:tracking-[-0.02em]">
-            Local growth, wherever you are
+            Local growth in your area
           </p>
           <p className="tw:mt-2 tw:text-[14px]/[1.55] tw:text-(--text)">
             City pages, Google Maps rankings and ads planned around your service
