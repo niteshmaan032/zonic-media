@@ -30,7 +30,12 @@ import type {
   DelawareExtras,
 } from "@/components/rd/delaware/types";
 import type { HubApp } from "@/components/rd/dfw-kit/hub";
-import { buildBreadcrumbJsonLd, SITE_URL } from "@/shared/seoSchemas";
+import {
+  buildBreadcrumbJsonLd,
+  buildOfferCatalog,
+  buildPlanOffers,
+  SITE_URL,
+} from "@/shared/seoSchemas";
 import {
   FiBarChart2,
   FiClock,
@@ -134,6 +139,15 @@ const serviceJsonLd = {
     "@type": "BusinessAudience",
     name: "Small and mid-size businesses in Sarasota and Manatee counties",
   },
+  offers: buildPlanOffers(PAGE_PATH),
+  hasOfferCatalog: buildOfferCatalog("Sarasota Digital Marketing Services", [
+    "PPC and Google Ads",
+    "Local SEO",
+    "Web Design",
+    "AI Search Optimization",
+    "Social Media Marketing",
+    "Review Requests and Suspension Help",
+  ]),
 };
 
 const SarasotaDmFaqs = [
@@ -145,7 +159,7 @@ const SarasotaDmFaqs = [
   {
     question: "When should a Sarasota business start preparing for season?",
     answer:
-      "In late summer. Many winter residents start looking for services weeks before they arrive, so your campaigns, Google updates and seasonal offers should be running by September. We keep budgets high through the winter, ask happy clients for reviews before they leave in spring and spend the summer on SEO.",
+      "In late summer. Many winter residents start looking for services weeks before they arrive, so your campaigns, Google updates and seasonal offers should be running by September. We keep budgets high through the winter, ask every client for an honest review before they leave in spring and spend the summer on SEO.",
   },
   {
     question: "Which towns near Sarasota do you serve?",
@@ -160,7 +174,7 @@ const SarasotaDmFaqs = [
   {
     question: "Do you offer digital marketing for Sarasota pool companies?",
     answer:
-      "Yes. Pool service, repair and construction companies are a core part of our client mix. We build a page for each community you serve, run ads on searches like pool heater repair and green pool cleanup, and push heater and startup offers in the cooler months when winter residents want warm water.",
+      "Yes, for pool service, repair and construction companies. Most pools here stay in use all year, so weekly service is marketed every month. We run ads on searches like pool heater repair and green pool cleanup, raise the heater budget when nights cool down and build pages for the communities on your route.",
   },
   {
     question: "Should I hire a Sarasota SEO company or start with PPC?",
@@ -173,14 +187,15 @@ const SarasotaDmFaqs = [
       "Yes. We design quick, mobile-first websites where visitors call with one tap or book online, with a page for every town or community you cover. Most launch two to three weeks after kickoff, and if the site you have already performs, we upgrade it instead of rebuilding.",
   },
   {
-    question: "Will AI assistants recommend my Sarasota business?",
+    question:
+      "What can a lawn company advertise during the summer fertilizer ban?",
     answer:
-      "They can, once your details are consistent and easy to confirm. We match your name, services and hours across your website, Business Profile and directories, write pages that respond to the questions Sarasota customers ask, mark them up with schema and review every month how ChatGPT, Gemini and Google’s AI Overviews mention your business.",
+      "Everything except the restricted feeding. Mowing, irrigation checks, pruning, mulch and design all sell from June through September, and you can open fall treatment bookings early. Sarasota County restricts fertilizer with nitrogen or phosphorus in those months, so check the county’s current rules before you advertise a treatment.",
   },
   {
-    question: "Can you help if Google suspends my Sarasota listing?",
+    question: "Do seasonal residents search before they arrive?",
     answer:
-      "Yes. Hold off on opening a new listing, because duplicates tend to deepen the problem. We have reinstated 900+ suspended profiles, and after yours returns we keep its details within Google’s guidelines so it stays visible.",
+      "Some do, mostly for work they want finished or booked by the time they land, such as an AC check or a house clean. We show those ads in the places they spend the summer from September, then switch to local ads once they are back in Sarasota.",
   },
 ];
 
@@ -317,11 +332,11 @@ const data: DelawareData = {
         tone: "gold",
         icon: <FiMapPin aria-hidden="true" />,
         title: "Sarasota SEO That Wins the Map Pack",
-        desc: "We fill out every part of your Business Profile, add a page for every town you serve and keep new reviews coming, lifting you into the top three on Maps where your customers live.",
+        desc: "We fill out every part of your Business Profile, add pages for the towns where you already work and keep new reviews coming, so you show higher on Maps near the people who hire you.",
         points: [
           "Weekly profile updates",
           "Rank grids for each town",
-          "Pages for every service area",
+          "Pages for your main towns",
         ],
         href: "/services/florida/local-seo",
         link: "Local SEO in Florida",
@@ -356,10 +371,10 @@ const data: DelawareData = {
         tone: "gold",
         icon: <FiMessageSquare aria-hidden="true" />,
         title: "Show Up in ChatGPT and AI Overviews",
-        desc: "Pages that answer buyers’ questions directly, structured data and identical business details on every listing, so ChatGPT and AI Overviews can recommend you.",
+        desc: "Pages that answer buyers’ questions directly and identical business details on every listing, so ChatGPT and AI Overviews can recommend you.",
         points: [
           "Question-led service pages",
-          "Schema on your key pages",
+          "Plain answers near the top",
           "AI answers checked monthly",
         ],
         href: "/services/ai-seo-services",
@@ -372,7 +387,7 @@ const data: DelawareData = {
         desc: "Facebook and Instagram posts, plus local ads that remind returning residents you’re open, tracked to the calls and messages they start.",
         points: [
           "Posts planned a month ahead",
-          "Welcome-back campaigns each fall",
+          "Fall ads for returning residents",
           "Messages traced to bookings",
         ],
         href: "#de-contact",
@@ -493,7 +508,7 @@ const data: DelawareData = {
       {
         tag: "Weeks 2–4",
         title: "Build Before the Snowbirds Land",
-        desc: "Profile fixes, ad groups for each town, community pages and a welcome-back email are prepared in order, so everything is running before October.",
+        desc: "Profile fixes, ad groups for each town, community pages and a fall Google post are prepared in order, so everything is running before October.",
       },
       {
         tag: "Weekly",
@@ -530,7 +545,7 @@ const data: DelawareData = {
     us: [
       "Budgets that rise and fall with season",
       "Ad groups for each town you serve",
-      "Welcome-back campaigns every fall",
+      "A fall plan for returning residents",
       "Every call matched to its source",
       "Month to month, leave any time",
     ],
@@ -611,7 +626,7 @@ const data: DelawareData = {
   faqs: {
     eyebrow: "",
     h2: "Before You Hire a Sarasota Marketing Agency",
-    lead: "Short, honest answers about pricing, towns, season, SEO, websites and AI search.",
+    lead: "Short, honest answers about pricing, towns, season, pools, lawn care and websites.",
     cta: "",
     items: SarasotaDmFaqs,
   },
@@ -634,6 +649,60 @@ const data: DelawareData = {
 
 const extras: DelawareExtras = {
   kind: "fl-sarasota",
+  guides: [
+    {
+      id: "summer-lawn",
+      at: "band",
+      layout: "list",
+      h2: "Summer Marketing for Sarasota Lawn and Landscape Companies",
+      lead: (
+        <>
+          From June 1 to September 30,{" "}
+          <a href="https://www.scgov.net/government/stormwater/water-quality-for-creeks-bays/fertilizer-management">
+            Sarasota County
+          </a>{" "}
+          bans fertilizer that contains nitrogen or phosphorus. That feeding
+          stops, but grass, hedges and sprinklers still need you.
+        </>
+      ),
+      more: [
+        <>
+          We pause fertilizer ads before June, move that budget to the jobs on
+          this list and open fall bookings in August. If your crews also work in
+          Manatee County, check its own rules first.
+        </>,
+      ],
+      listTitle: "What to promote from June through September",
+      points: [
+        "Mowing and edging while everything grows fastest",
+        "Irrigation checks, broken heads and leak repairs",
+        "Pruning, palm trimming and bed clean-ups",
+        "Mulch, stone and landscape design",
+        "Fall lawn treatments, booked ahead for October",
+      ],
+    },
+  ],
+  reading: {
+    title: "Reading for Sarasota outdoor and home services",
+    items: [
+      {
+        href: "/services/industry/local-seo-for-landscaping-companies",
+        label: "SEO for landscaping companies",
+      },
+      {
+        href: "/services/landscaping-website-design",
+        label: "Websites for lawn and landscape companies",
+      },
+      {
+        href: "/services/industry/local-seo-for-pool-service-companies",
+        label: "SEO for pool companies",
+      },
+      {
+        href: "/services/plumbing-marketing-agency/florida",
+        label: "Marketing for Florida plumbers",
+      },
+    ],
+  },
   heroChips: {
     label: "Towns across Sarasota and Manatee counties",
     items: ["Sarasota", "Bradenton", "Venice", "North Port", "Lakewood Ranch"],
@@ -653,7 +722,7 @@ const extras: DelawareExtras = {
     points: [
       "Google Ads raised for season",
       "Map Pack rankings town by town",
-      "Welcome-back email and social",
+      "Social posts for returning residents",
       "AI answers that name you",
     ],
     foot: "Run remotely by our in-house team",
@@ -676,7 +745,7 @@ const extras: DelawareExtras = {
         body: (
           <>
             From October to April, Sarasota fills with returning residents who
-            need AC checks, pool openings, home cleaning and appointments, and
+            need AC checks, pool care, home cleaning and appointments, and
             spring training crowds arrive in March. Many search before they
             leave home. We run{" "}
             <Link href="/services/google-ads" className="phl-inline-link">
@@ -689,7 +758,7 @@ const extras: DelawareExtras = {
         points: [
           { t: "Ads seen up north", d: "Reach residents before they land." },
           { t: "September refresh", d: "Profile, photos and offers updated." },
-          { t: "Welcome-back emails", d: "Past clients reminded in October." },
+          { t: "October Google post", d: "Season hours and open dates." },
           { t: "Spring review push", d: "Reviews asked for before they go." },
         ],
         href: "/services/florida/ppc",
@@ -715,13 +784,16 @@ const extras: DelawareExtras = {
       },
       {
         label: "New communities",
-        title: "Pages for Every New Lakewood Ranch Neighborhood",
-        body: "Lakewood Ranch keeps adding villages, and new homeowners search by the name of their community. As a marketing agency for Lakewood Ranch businesses, we build a page for each village you serve, with your services there, local FAQs and schema, so you appear when someone in Waterside or Star Farms needs help. The same plan works in Wellen Park and North Port.",
+        title: "Pages for Lakewood Ranch Villages You Work In",
+        body: "Lakewood Ranch keeps adding villages, and new homeowners search by the name of their community. As a marketing agency for Lakewood Ranch businesses, we build a page for a village once you have jobs there, with photos of that work and answers to what residents of Waterside or Star Farms ask. The same plan works in Wellen Park and North Port.",
         points: [
-          { t: "One page per village", d: "Named the way residents search." },
-          { t: "Local FAQs and schema", d: "Answers search engines can read." },
+          { t: "Pages with real jobs", d: "Named the way residents search." },
+          {
+            t: "Local questions answered",
+            d: "Gate access, HOA hours, scheduling.",
+          },
           { t: "Linked from your profile", d: "Maps and site kept in step." },
-          { t: "New villages added", d: "Pages ready as homes close." },
+          { t: "New villages added", d: "When your first job there is done." },
         ],
         href: "/services/florida/web-design",
         link: "See Florida web design",

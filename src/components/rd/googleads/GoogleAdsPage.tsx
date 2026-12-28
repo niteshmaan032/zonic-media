@@ -836,7 +836,12 @@ export function GoogleAdsPage() {
                   <Link href="/services/philadelphia/sem">
                     Philadelphia SEM
                   </Link>{" "}
-                  pages, or browse the{" "}
+                  pages. We also have local plans for{" "}
+                  <Link href="/services/delaware/ppc">Delaware PPC</Link> and{" "}
+                  <Link href="/services/florida/ppc">
+                    Google Ads in Florida
+                  </Link>
+                  , or browse the{" "}
                   <Link href="/industries">industries we work with</Link>.
                 </p>
                 <Pill
@@ -998,9 +1003,7 @@ export function GoogleAdsPage() {
                 <div>
                   <ul className="tw:grid tw:gap-3 tw:max-bslg:grid-cols-2 tw:max-bssm:grid-cols-1">
                     {CONTACT_TILES.map((t) => (
-                      <li
-                        key={t.small}
-                      >
+                      <li key={t.small}>
                         <a
                           href={t.href}
                           className="tw:flex tw:h-full tw:items-center tw:gap-3.5 tw:rounded-[20px] tw:bg-(--panel) tw:p-4 tw:transition tw:hover:-translate-y-0.5 tw:hover:bg-[#fef3c7]"

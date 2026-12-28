@@ -753,3 +753,54 @@
   margin-top: auto;
   font-size: 14.5px;
 }
+
+/* 28 Dec 2026: three-column "2026 changes" table; stacks on phones */
+.gbp-lp.lo-page .lo-changes th,
+.gbp-lp.lo-page .lo-changes td,
+.gbp-lp.lo-page .lo-changes td:last-child {
+  vertical-align: top;
+  white-space: normal;
+  font-weight: 400;
+  line-height: 1.55;
+}
+.gbp-lp.lo-page .lo-changes tbody th {
+  width: 24%;
+  color: var(--ink);
+  font-weight: 500;
+}
+.gbp-lp.lo-page .lo-changes tbody tr:last-child th {
+  border-bottom: 0;
+}
+@media (max-width: 767.98px) {
+  .gbp-lp.lo-page .lo-changes thead {
+    display: none;
+  }
+  .gbp-lp.lo-page .lo-changes tbody tr {
+    display: block;
+    padding: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .gbp-lp.lo-page .lo-changes tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .gbp-lp.lo-page .lo-changes tbody th,
+  .gbp-lp.lo-page .lo-changes tbody td {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+  }
+  .gbp-lp.lo-page .lo-changes tbody th {
+    font-size: 18px;
+  }
+  .gbp-lp.lo-page .lo-changes tbody td {
+    margin-top: 10px;
+  }
+  .gbp-lp.lo-page .lo-changes tbody td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 500;
+  }
+}

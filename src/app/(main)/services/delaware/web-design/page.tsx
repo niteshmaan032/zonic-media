@@ -20,6 +20,8 @@ import type {
 import type { HubApp } from "@/components/rd/dfw-kit/hub";
 import {
   buildBreadcrumbJsonLd,
+  buildOfferCatalog,
+  buildWebsiteOffer,
   SITE_URL,
 } from "@/shared/seoSchemas";
 import {
@@ -113,6 +115,15 @@ const serviceJsonLd = {
     "@type": "BusinessAudience",
     name: "Businesses across New Castle, Kent and Sussex County, Delaware",
   },
+  offers: buildWebsiteOffer(PAGE_PATH),
+  hasOfferCatalog: buildOfferCatalog("Delaware Web Design Services", [
+    "Custom Website Design",
+    "Website Redesign",
+    "Mobile-First Web Design",
+    "Website Speed Optimization",
+    "Online Booking and Ecommerce Websites",
+    "On-Page SEO Setup",
+  ]),
 };
 
 /* FAQ (24 Oct 2026): questions owners search before hiring a web designer;
@@ -152,6 +163,22 @@ const DelWebFaqs = [
     question: "Can a new website come bundled with a marketing plan?",
     answer:
       "Yes. Service businesses that sign up for a qualifying monthly marketing plan can get a new website with no upfront build fee. We confirm whether you qualify during your free review, along with exactly what the site and the plan include.",
+  },
+  {
+    question: "What will I pay after launch?",
+    answer:
+      "Nothing monthly to us for the website itself: no rental fee and no monthly hosting charge, and the site and domain belong to you. A marketing plan is optional. If you sell on Shopify, Shopify bills its own subscription to you directly.",
+  },
+  {
+    question:
+      "My current site was built by another agency. Can you take it over?",
+    answer:
+      "Usually. We first check who controls the domain, the hosting and the code, because those decide what can be moved. If the site can be repaired, we tell you. If it is locked to the old agency's system, we plan a rebuild that keeps your content and page addresses.",
+  },
+  {
+    question: "Does my Delaware website need a privacy policy?",
+    answer:
+      "If it collects personal information from Delaware residents, such as names and emails in a contact form, state law calls for a privacy policy that is easy to see. We put the link where visitors can find it. The policy text should come from you or your lawyer.",
   },
 ];
 
@@ -259,7 +286,11 @@ const data: DelawareData = {
         >
           Delaware digital marketing
         </Link>{" "}
-        keeps the leads coming.
+        keeps the leads coming, and{" "}
+        <Link href="/services/delaware/ppc" className="phl-inline-link">
+          Google Ads for Delaware businesses
+        </Link>{" "}
+        can send visitors while rankings build.
       </>,
     ],
     checks: [],
@@ -285,7 +316,7 @@ const data: DelawareData = {
         desc: "Designed around your services and buyers, from a focused five-page site to a full service-area build.",
         points: [
           "Your brand, not a template",
-          "A page per service and town",
+          "Pages planned around your services",
           "One clear next step per page",
         ],
         href: "/services/web-design",
@@ -321,7 +352,7 @@ const data: DelawareData = {
         tone: "gold",
         icon: <FiZap aria-hidden="true" />,
         title: "Fast Load Times and Core Web Vitals",
-        desc: "Quick pages rank higher and convert more, so every build is tuned for speed and tested against Core Web Vitals.",
+        desc: "Quick pages keep more visitors, so every build is tuned for speed and tested against Core Web Vitals.",
         points: [
           "Compressed images, lean code",
           "Mobile PageSpeed tested",
@@ -363,9 +394,9 @@ const data: DelawareData = {
     h2: "Your Website and SEO, Planned Together",
     leads: [
       <>
-        Delaware&apos;s best-ranking sites treat design and search as one job.
-        Yours launches with the search groundwork in place, and an optional
-        monthly SEO plan builds on it, from{" "}
+        Design and search work best when one team plans both. Your site launches
+        with the search groundwork in place, and an optional monthly SEO plan
+        builds on it, from{" "}
         <Link
           href="/services/wilmington/digital-marketing"
           className="phl-inline-link"
@@ -578,6 +609,104 @@ const data: DelawareData = {
 
 const extras: DelawareExtras = {
   kind: "web",
+  guides: [
+    {
+      id: "needs",
+      at: "services",
+      layout: "list",
+      h2: "What a Delaware Business Website Needs",
+      lead: "Put your phone number, the towns you serve and a short form on every main page. A small business site doesn't need many pages; it needs the right details where people look for them.",
+      more: [
+        <>
+          If a form collects names or emails from Delaware residents,{" "}
+          <a href="https://delcode.delaware.gov/title6/c012c/index.html">
+            state law
+          </a>{" "}
+          calls for a clearly visible privacy policy. Have your lawyer approve
+          the text.
+        </>,
+        <>
+          Contractors should also show their registration and link to the{" "}
+          <a href="https://contractorregistry.delaware.gov">state registry</a>,
+          so homeowners can check them before calling. Our{" "}
+          <Link href="/blog/seo-friendly-web-design-delaware">
+            guide to search-friendly web design
+          </Link>{" "}
+          covers the rest.
+        </>,
+      ],
+      listTitle: "Check your current site for these",
+      points: [
+        "A phone number that dials with one tap",
+        "The counties and towns you cover, from Newark to Milford or Georgetown",
+        "A clear page for each main service",
+        "Your own photos and recent customer reviews",
+        "A privacy link beside every form",
+      ],
+    },
+    {
+      id: "platforms",
+      at: "band",
+      layout: "table",
+      h2: "WordPress, Shopify or Custom Code?",
+      lead: "No platform is best for everyone. Choose by what you sell, who will update the site and which tools it has to connect to.",
+      head: ["Platform", "Best for", "Everyday updates", "Watch out for"],
+      rows: [
+        [
+          "WordPress",
+          "Trades, offices and clinics that add services, photos and articles over time.",
+          "Text and photos change in a visual editor.",
+          "Themes and plugins need regular updates to stay safe.",
+        ],
+        [
+          "Shopify",
+          "Shops that sell products online, or online and at a counter.",
+          "Products, prices and orders sit in one dashboard.",
+          "Shopify charges its own subscription, paid by you to Shopify.",
+        ],
+        [
+          "Custom code",
+          "Businesses that want very fast pages or features a theme can't handle.",
+          "Depends on the setup, so agree before the build who will change what.",
+          "Bigger changes later need a developer.",
+        ],
+      ],
+    },
+    {
+      id: "quote",
+      at: "faq",
+      layout: "cards",
+      h2: "What Your Website Quote Covers",
+      lead: "You get the price in writing before work starts. These are the three parts to look for, in our quote or anyone else's.",
+      cards: [
+        {
+          title: "What you pay",
+          body: "One development fee, from $950, paid once. There are no monthly or yearly rental fees and no monthly hosting charge.",
+        },
+        {
+          title: "What you own",
+          body: "The domain and the website are yours. If you ever change agencies, they go with you.",
+        },
+        {
+          title: "What is quoted separately",
+          body: "Extra service or city pages, several business locations, and booking, estimate or payment tools. You approve each price first.",
+        },
+      ],
+    },
+  ],
+  reading: {
+    title: "Website guides",
+    items: [
+      {
+        href: "/blog/seo-friendly-web-design-delaware",
+        label: "Does SEO-friendly web design matter? A Delaware guide",
+      },
+      {
+        href: "/blog/why-your-website-gets-traffic-but-no-leads-local-business-fix",
+        label: "Why your website gets traffic but no leads",
+      },
+    ],
+  },
   pricing: {
     title: "Delaware Website Design Pricing, Paid Once",
     lead: "After launch, these monthly plans keep your new site climbing in search and producing leads.",

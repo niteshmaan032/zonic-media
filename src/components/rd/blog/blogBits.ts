@@ -151,3 +151,113 @@ export function pageList(page: number, pages: number): number[] {
   );
   return Array.from({ length: size }, (_, i) => start + i);
 }
+
+/* Local service pages for posts written about one area (28 Dec 2026). The
+   article text lives in the CMS and most Delaware posts never linked to the
+   service page they support; this card under the article does. */
+export type LocalServices = {
+  title: string;
+  text: string;
+  links: { href: string; label: string }[];
+};
+
+/* Short service card near the top of a post (28 Dec 2026). Google shows these
+   two posts for reinstatement searches instead of the service page. */
+export type ServiceBox = { title: string; text: string; href: string; label: string };
+
+export const SERVICE_BOX: Record<string, ServiceBox> = {
+  "after-gbp-reinstatement-request": {
+    title: "Want us to handle the appeal?",
+    text: "The audit is free, and the $400 fee is charged only if your profile comes back.",
+    href: "/services/gbp-reinstatement-service",
+    label: "GBP reinstatement service",
+  },
+  "the-exact-step-by-step-gbp-reinstatement-process-google-doesnt-publish": {
+    title: "Rather not file it yourself?",
+    text: "We find the cause, prepare the proof and file the appeal. You pay $400 only if your profile is reinstated.",
+    href: "/services/gbp-reinstatement-service",
+    label: "Google Business Profile reinstatement service",
+  },
+};
+
+export const LOCAL_SERVICES: Record<string, LocalServices> = {
+  "coastal-delaware-seo": {
+    title: "Want help with this in Sussex County?",
+    text: "We plan SEO for beach-town businesses around the summer season, with work starting in winter.",
+    links: [
+      { href: "/services/delaware/seo", label: "Delaware SEO services" },
+      { href: "/services/delaware/ppc", label: "Google Ads for the season" },
+    ],
+  },
+  "delaware-seo-best-practices-2026": {
+    title: "Rather have it done for you?",
+    text: "Our team can do this work each month and report the calls it brings.",
+    links: [
+      { href: "/services/delaware/seo", label: "SEO company in Delaware" },
+      {
+        href: "/services/wilmington/digital-marketing",
+        label: "Marketing in Wilmington, DE",
+      },
+    ],
+  },
+  "delaware-small-business-marketing": {
+    title: "Not sure which channel comes first?",
+    text: "A free audit shows where your next customers are most likely to come from.",
+    links: [
+      {
+        href: "/services/delaware/digital-marketing",
+        label: "Delaware digital marketing agency",
+      },
+      { href: "/services/delaware/ppc", label: "Delaware PPC management" },
+    ],
+  },
+  "seo-friendly-web-design-delaware": {
+    title: "Planning a new website?",
+    text: "We build sites with the search basics in place from the first page.",
+    links: [
+      { href: "/services/delaware/web-design", label: "Delaware web design" },
+      { href: "/services/delaware/seo", label: "SEO in Delaware" },
+    ],
+  },
+  "wilmington-seo-guide-2026": {
+    title: "Need this done for your Wilmington business?",
+    text: "One plan can cover your Google profile, website, SEO and ads in New Castle County.",
+    links: [
+      {
+        href: "/services/wilmington/digital-marketing",
+        label: "Wilmington, DE digital marketing",
+      },
+      { href: "/services/delaware/seo", label: "SEO across Delaware" },
+    ],
+  },
+  "choose-philadelphia-seo-company": {
+    title: "Need more than SEO?",
+    text: "One plan can decide how much of your budget goes to SEO, ads, social and your website.",
+    links: [
+      {
+        href: "/services/philadelphia/digital-marketing",
+        label: "Philadelphia digital marketing agency",
+      },
+    ],
+  },
+  "google-ads-cost-philadelphia": {
+    title: "Splitting a budget between ads and other channels?",
+    text: "We plan paid ads, SEO, social and your website together, so each dollar has a job.",
+    links: [
+      {
+        href: "/services/philadelphia/digital-marketing",
+        label: "Digital marketing in Philadelphia",
+      },
+    ],
+  },
+  "seo-vs-ppc-philadelphia": {
+    title: "Still weighing it up?",
+    text: "A free audit compares both channels for your trade and your part of the city.",
+    links: [
+      {
+        href: "/services/philadelphia/digital-marketing",
+        label: "Philadelphia marketing on one budget",
+      },
+    ],
+  },
+};

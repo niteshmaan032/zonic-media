@@ -13,7 +13,12 @@ import {
   getPublishedBlogs,
 } from "@/backend/lib/blogs";
 import { BlogPostView } from "@/components/rd/blog/BlogPostView";
-import { addHeadingIds, readMinutes } from "@/components/rd/blog/blogBits";
+import {
+  addHeadingIds,
+  LOCAL_SERVICES,
+  readMinutes,
+  SERVICE_BOX,
+} from "@/components/rd/blog/blogBits";
 import { buildBreadcrumbJsonLd, SITE_URL } from "@/shared/seoSchemas";
 import {
   canonicalizeHostLinks,
@@ -239,6 +244,8 @@ export default async function Page({ params }: Props) {
         toc={toc}
         minutes={readMinutes(blog.descriptionHtml)}
         faqs={blog.faqs}
+        localServices={LOCAL_SERVICES[slug]}
+        serviceBox={SERVICE_BOX[slug]}
         related={related}
       />
     </>

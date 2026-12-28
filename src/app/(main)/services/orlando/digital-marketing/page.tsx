@@ -31,7 +31,12 @@ import type {
   DelawareExtras,
 } from "@/components/rd/delaware/types";
 import type { HubApp } from "@/components/rd/dfw-kit/hub";
-import { buildBreadcrumbJsonLd, SITE_URL } from "@/shared/seoSchemas";
+import {
+  buildBreadcrumbJsonLd,
+  buildOfferCatalog,
+  buildPlanOffers,
+  SITE_URL,
+} from "@/shared/seoSchemas";
 import {
   FiBarChart2,
   FiClock,
@@ -60,10 +65,10 @@ import {
 const PAGE_PATH = "/services/orlando/digital-marketing";
 const HUB_PATH = "/services/florida/digital-marketing";
 
-const TITLE = "Orlando Digital Marketing Agency | Digital Marketing Orlando FL";
+const TITLE = "Orlando SEO & Digital Marketing Agency | Zonic Media";
 
 const DESCRIPTION =
-  "Orlando digital marketing agency for local businesses: Google Maps, Google Ads, AI answers and websites, with tourist and resident searches planned apart.";
+  "Orlando SEO and digital marketing agency for contractors and local businesses: Google Maps, Google Ads and websites, with resident and visitor ads split.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -129,6 +134,18 @@ const serviceJsonLd = {
     "@type": "BusinessAudience",
     name: "Small and mid-size businesses in the Orlando area",
   },
+  offers: buildPlanOffers(PAGE_PATH),
+  hasOfferCatalog: buildOfferCatalog(
+    "Orlando SEO and Digital Marketing Services",
+    [
+      "Local SEO",
+      "PPC Management",
+      "Web Design",
+      "AI Search Optimization",
+      "Tourism Marketing",
+      "Google Business Profile Reinstatement",
+    ],
+  ),
 };
 
 const OrlDmFaqs = [
@@ -148,19 +165,19 @@ const OrlDmFaqs = [
       "We serve Orlando remotely and meet clients on video calls. Map rankings, ad accounts and websites are built through steady weekly work, not a desk on Orange Avenue, and every result shows up in your monthly report.",
   },
   {
-    question: "How do you separate tourist searches from local customers?",
+    question: "How do I stop paying for tourist clicks?",
     answer:
-      "Visitor searches around International Drive, Lake Buena Vista and the airport go into their own campaigns, with their own budget and landing pages. Resident campaigns stay locked to the ZIP codes you serve in places like Winter Park, Oviedo or Lake Nona. Trades that only work for homeowners simply exclude the tourist zones.",
+      "Target the ZIP codes where your customers live, exclude resort areas such as International Drive and Lake Buena Vista, and block words like “hotel”, “resort” and “near Disney”. Set ads to reach people who are in your area, not anyone interested in Orlando. If you serve visitors too, give them their own campaign, budget and landing page.",
   },
   {
     question: "Can you measure searches in Spanish and Portuguese?",
     answer:
-      "Yes. Orlando customers search in English, Spanish and Portuguese, and our keyword research breaks that demand down service by service. You can use it to plan bilingual staff, phone hours or review requests. If you want pages or ads in another language, ask on your audit call and we will tell you plainly what we can deliver.",
+      "Yes. Orlando customers search in English, Spanish and Portuguese, and our keyword research breaks that demand down service by service. You can use it to plan bilingual staff or phone hours. Our own copywriting is in English only.",
   },
   {
     question: "Can you build or rebuild our Orlando website?",
     answer:
-      "Yes. When a slow or dated site is losing the calls your ads and Maps listing earn, we build a phone-first replacement with tap-to-call, online booking and separate pages for every suburb you cover. Most new sites go live in two to three weeks.",
+      "Yes. When a slow or dated site is losing the calls your ads and Maps listing earn, we build a phone-first replacement with tap-to-call, online booking and pages for your services and main suburbs. Most new sites go live in two to three weeks.",
   },
   {
     question: "How long until an Orlando business sees results?",
@@ -168,9 +185,9 @@ const OrlDmFaqs = [
       "Paid search can start producing calls within days of launch. Map Pack gains take longer, usually a few months, and tend to come sooner in quieter suburbs than downtown or along I-Drive. Your monthly report shows the movement either way.",
   },
   {
-    question: "Will ChatGPT recommend my Orlando business?",
+    question: "Which Orlando suburbs should a contractor target first?",
     answer:
-      "It can, once the signals line up. AI assistants favor businesses whose details match everywhere and whose pages answer questions plainly. We align your profile, website and listings, add answer-first pages with schema, and check monthly what ChatGPT, Gemini and Google’s AI Overviews say about your service in Orlando.",
+      "Start with the two or three towns where you already have finished jobs and reviews, and where a crew can arrive without crossing I-4 at rush hour. For one company that is Winter Park and Maitland, for another it is Clermont and Winter Garden. Add the next town when the first ones keep you busy.",
   },
   {
     question: "My Orlando Google listing was suspended. Can you get it back?",
@@ -217,9 +234,9 @@ const hubRight: HubApp[] = [
 const data: DelawareData = {
   hero: {
     eyebrow: "",
-    h1Start: "Orlando Digital Marketing Agency",
+    h1Start: "Orlando SEO & Digital Marketing Agency",
     h1Highlight: "That Reaches Locals and Visitors",
-    sub: "Zonic Media plans digital marketing in Orlando, FL around how the city really searches: visitors along I-Drive, homeowners in Winter Park and Lake Nona, and customers typing in English, Spanish or Portuguese. Google Maps, Google Ads, AI answers and your website work as one plan.",
+    sub: "Zonic Media plans SEO and digital marketing in Orlando, FL around how the city really searches: visitors along I-Drive on one side, homeowners in Winter Park and Lake Nona on the other. Google Maps, Google Ads, AI answers and your website work as one plan.",
     media: { src: "", alt: "" },
     floatA: { strong: "", text: "" },
     floatB: { strong: "", text: "" },
@@ -264,9 +281,9 @@ const data: DelawareData = {
         budgets, so ads meant for homeowners never chase tourists.
       </>,
       <>
-        One in-house team runs your ads, Google Maps profile, social media, AI
-        search work and website, and the monthly report counts what matters:
-        calls and booked jobs. Orlando is one of the metros in our{" "}
+        A consultant can hand you a plan; our team also carries it out, from the
+        Maps profile and ads to social media, AI search work and the website.
+        Orlando is one of the metros in our{" "}
         <Link href={HUB_PATH} className="phl-inline-link">
           Florida digital marketing agency
         </Link>{" "}
@@ -326,11 +343,11 @@ const data: DelawareData = {
         tone: "gold",
         icon: <FiMapPin aria-hidden="true" />,
         title: "Orlando Local SEO for the Map Pack",
-        desc: "A complete Business Profile, a page for each suburb and steady new reviews, so you climb into Google’s top three map results.",
+        desc: "A complete Business Profile, pages for the suburbs where you already work and steady new reviews, aimed at the map results nearest your customers.",
         points: [
           "Rankings checked by suburb",
           "Profile updated every week",
-          "Review asks after each job",
+          "Every customer asked for a review",
         ],
         href: "/services/florida/local-seo",
         link: "Florida local SEO",
@@ -343,7 +360,7 @@ const data: DelawareData = {
         points: [
           "Phone-first layouts",
           "Call and booking buttons up top",
-          "A page per service area",
+          "Pages for your main suburbs",
         ],
         href: "/services/florida/web-design",
         link: "Florida web design",
@@ -523,7 +540,7 @@ const data: DelawareData = {
   },
   why: {
     h2: "Why Orlando Businesses Pick Zonic Media",
-    lead: "One accountable crew, judged by the calls and jobs we bring in, never by clicks.",
+    lead: "A click from a hotel room on I-Drive is worth nothing to a roofer in Oviedo, so we count calls from people you can serve.",
     cards: [
       {
         icon: <FiUsers aria-hidden="true" />,
@@ -588,7 +605,7 @@ const data: DelawareData = {
   faqs: {
     eyebrow: "",
     h2: "Straight Answers for Orlando Business Owners",
-    lead: "Pricing, suburbs, languages, AI search and listings, answered.",
+    lead: "Pricing, tourist clicks, suburbs, languages and listings, answered.",
     cta: "",
     items: OrlDmFaqs,
   },
@@ -611,6 +628,64 @@ const data: DelawareData = {
 
 const extras: DelawareExtras = {
   kind: "fl-orlando",
+  guides: [
+    {
+      id: "residents",
+      at: "services",
+      layout: "list",
+      h2: "Orlando SEO for Businesses That Serve Residents",
+      lead: (
+        <>
+          Orlando welcomed{" "}
+          <a href="https://www.visitorlando.org/media/press-releases/post/orlando-welcomed-record-767-million-visitors-in-2025-remaining-most-visited-destination-in-the-us/">
+            76.7 million visitors in 2025
+          </a>
+          . If you repair air conditioners or clean homes, almost none of them
+          will ever hire you, so your SEO has to speak to the people who live
+          here.
+        </>
+      ),
+      more: [
+        <>
+          We build service pages around what homeowners type, show jobs from the
+          neighborhoods you work in and keep your Google profile to the services
+          and areas you really cover. Contractors can see the wider approach in
+          our{" "}
+          <Link href="/services/seo-for-contractors">contractor SEO plans</Link>
+          .
+        </>,
+      ],
+      listTitle: "Keeping tourists out of a resident campaign",
+      points: [
+        "Ads limited to people in your area, not everyone interested in Orlando",
+        "Winter Park, Oviedo, Lake Nona and other home towns targeted by ZIP code",
+        "The hotel corridors along I-Drive and Lake Buena Vista left out",
+        "Vacation words such as “resort” and “theme park” blocked",
+        "Every call logged by town, so a stray visitor click is easy to spot",
+      ],
+    },
+  ],
+  reading: {
+    title: "More for Orlando home service companies",
+    items: [
+      {
+        href: "/services/local-seo-for-small-business",
+        label: "Local SEO for small businesses",
+      },
+      {
+        href: "/services/local-service-ads-agency",
+        label: "How Local Services Ads work for home services",
+      },
+      {
+        href: "/services/industry/local-seo-services-for-residential-cleaning",
+        label: "SEO for house cleaning companies",
+      },
+      {
+        href: "/services/pest-control-marketing-agency",
+        label: "Marketing for pest control companies",
+      },
+    ],
+  },
   heroChips: {
     label: "Orange County cities and towns",
     items: ["Winter Park", "Winter Garden", "Apopka", "Ocoee", "Maitland"],
@@ -680,12 +755,12 @@ const extras: DelawareExtras = {
       {
         label: "Search languages",
         title: "Orlando Searches in English, Spanish and Portuguese",
-        body: "Customers here search in all three languages, and the mix shifts by service and by suburb. Our keyword research sizes that demand service by service and lays it out side by side, so you can decide where bilingual staff, phone hours or review requests will help you win the call.",
+        body: "Customers here search in all three languages, and the mix shifts by service and by suburb. Our keyword research sizes that demand service by service and lays it out side by side, so you can decide where bilingual staff or longer phone hours will help you win the call.",
         points: [
           { t: "Demand by language", d: "Measured for each service." },
           { t: "Suburb by suburb", d: "Each area read on its own." },
           { t: "Changes over the year", d: "Tracked month by month." },
-          { t: "Clear next steps", d: "Staffing and review ideas." },
+          { t: "Clear next steps", d: "Staffing and phone hours." },
         ],
         href: "/services/florida/local-seo",
         link: "See Florida local SEO",

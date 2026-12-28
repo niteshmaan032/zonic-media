@@ -612,9 +612,10 @@ const MARKETS: [number, number][] = [
   [797.3, 196.1],
   [816.0, 180.6],
   [451.2, 341.8],
+  [684, 424], // Florida
 ];
 
-/** Head office and market pages on a US map, plus the console's facts.
+/** Registered state and market pages on a US map, plus the console's facts.
     Decorative. */
 export function CoverageMapUi({
   facts,
@@ -631,7 +632,7 @@ export function CoverageMapUi({
     >
       <div className="tw:flex tw:items-center tw:justify-between tw:gap-3">
         <b className="tw:text-[15px]">Where we work</b>
-        <Chip tone="blue">All 50 states</Chip>
+        <Chip tone="blue">Remote, worldwide</Chip>
       </div>
       <svg viewBox="0 0 944 510" className="tw:mt-4 tw:block tw:w-full">
         <defs>
@@ -743,7 +744,7 @@ export function CoverageMapUi({
       <p className="tw:flex tw:flex-wrap tw:gap-x-4 tw:gap-y-1 tw:text-[11.5px] tw:text-(--muted)">
         <span className="tw:flex tw:items-center tw:gap-1.5">
           <i className="tw:block tw:size-2.5 tw:rounded-full tw:border-2 tw:border-[#fdc115] tw:bg-(--ink)" />{" "}
-          Head office
+          Registered in Delaware
         </span>
         <span className="tw:flex tw:items-center tw:gap-1.5">
           <i className="tw:block tw:size-2.5 tw:rounded-full tw:bg-(--blue)" />{" "}
@@ -751,7 +752,7 @@ export function CoverageMapUi({
         </span>
         <span className="tw:flex tw:items-center tw:gap-1.5">
           <i className="tw:block tw:size-2.5 tw:rounded-full tw:bg-[#c7d4ec]" />{" "}
-          Clients nationwide
+          Clients anywhere
         </span>
       </p>
       <ul className="tw:mt-4 tw:grid tw:grid-cols-3 tw:gap-2">

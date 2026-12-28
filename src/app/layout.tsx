@@ -88,7 +88,7 @@ const organizationJsonLd = {
   legalName: "Zonic Media LLC",
   alternateName: ["Zonic Media LLC", "Zonic LLC", "zonicllc.com"],
   description:
-    "Full-service digital marketing agency and SEO company (internet marketing, online advertising and lead generation) for businesses of every size: local SEO, Google Business Profile reinstatement and optimization, web design, Google Ads and AI search optimization (AEO/GEO). Serving clients across the United States.",
+    "Full-service digital marketing agency and SEO company (internet marketing, online advertising and lead generation) for businesses of every size: local SEO, Google Business Profile reinstatement and optimization, web design, Google Ads and AI search optimization (AEO/GEO). Works remotely with businesses worldwide.",
   url: SITE_URL,
   logo: {
     "@type": "ImageObject",
@@ -104,7 +104,6 @@ const organizationJsonLd = {
     telephone: "+13027269736",
     contactType: "customer service",
     email: "contact@zonicllc.com",
-    areaServed: ["US", "CA", "GB", "AU", "AE", "IN"],
     availableLanguage: ["English"],
     // Phone and email hours, as in the footer. They used to sit on the
     // business node as office opening hours, which with the Dover
@@ -143,7 +142,8 @@ const localBusinessJsonLd = {
   // No openingHoursSpecification: the Dover address is a registered
   // address with no staff, so it gets no walk-in hours (16 Dec 2026).
   // Contact hours sit on the Organization's contactPoint.
-  areaServed: ["United States", "Canada", "United Kingdom", "Australia", "United Arab Emirates", "India"],
+  // No areaServed: the team works remotely with businesses worldwide and the
+  // owner wants no country list (28 Dec 2026). Location pages set their own.
   sameAs: sameAsLinks,
   knowsAbout: knowsAboutTopics,
 };

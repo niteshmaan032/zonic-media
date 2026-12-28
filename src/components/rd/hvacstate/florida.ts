@@ -172,7 +172,10 @@ export const FL_SERVICES: {
     body: "Quick mobile sites with click-to-call, a storm-service banner you can switch on, and a page for every city and service.",
     links: [
       { href: "/services/web-design", label: "Website design" },
-      { href: "/services/florida/web-design", label: "Florida web design company" },
+      {
+        href: "/services/florida/web-design",
+        label: "Florida web design company",
+      },
     ],
   },
   {
@@ -215,36 +218,86 @@ export const FL_SERVICES: {
 ];
 
 /* Regions we cover, each with what we focus on there. */
-export const FL_REGIONS: { name: string; cities: string; focus: string }[] = [
+export const FL_REGIONS: {
+  name: string;
+  cities: string;
+  focus: string;
+  /** Our own city pages in that region (28 Dec 2026). */
+  links?: { href: string; label: string }[];
+}[] = [
   {
     name: "South Florida",
     cities: "Miami · Fort Lauderdale · West Palm Beach",
     focus: "Bilingual pages and around-the-clock emergency ads",
+    links: [
+      {
+        href: "/services/miami/digital-marketing",
+        label: "Miami digital marketing",
+      },
+      {
+        href: "/services/fort-lauderdale/digital-marketing",
+        label: "Fort Lauderdale SEO and ads",
+      },
+    ],
   },
   {
     name: "Tampa Bay",
     cities: "Tampa · St. Petersburg · Clearwater",
     focus: "Coastal service areas and system-replacement offers",
+    links: [
+      {
+        href: "/services/tampa/digital-marketing",
+        label: "Tampa digital marketing",
+      },
+      {
+        href: "/services/st-petersburg/digital-marketing",
+        label: "St. Pete digital marketing",
+      },
+    ],
   },
   {
     name: "Central Florida",
     cities: "Orlando · Kissimmee · Lakeland",
     focus: "New-home installs in fast-growing suburbs",
+    links: [
+      {
+        href: "/services/orlando/digital-marketing",
+        label: "Orlando digital marketing",
+      },
+    ],
   },
   {
     name: "Southwest Florida",
     cities: "Fort Myers · Cape Coral · Naples",
     focus: "Storm-ready pages and seasonal-home tune-ups",
+    links: [
+      {
+        href: "/services/fort-myers/digital-marketing",
+        label: "Fort Myers digital marketing",
+      },
+    ],
   },
   {
     name: "Sarasota & Bradenton",
     cities: "Sarasota · Bradenton · Venice",
     focus: "Maintenance plans and indoor air quality add-ons",
+    links: [
+      {
+        href: "/services/sarasota/digital-marketing",
+        label: "Sarasota digital marketing",
+      },
+    ],
   },
   {
     name: "North Florida",
     cities: "Jacksonville · Tallahassee · Pensacola",
     focus: "Wide service areas and heat pump work",
+    links: [
+      {
+        href: "/services/jacksonville/digital-marketing",
+        label: "Jacksonville digital marketing",
+      },
+    ],
   },
 ];
 

@@ -35,10 +35,30 @@ import { GoogleRatingBadge } from "@/components/rd/dfw-kit/visuals";
    page keeps its own top bar (Meta-ads landing) but uses the site Footer.
 --------------------------------------------------------------------------- */
 
+// Title, H1 and URL deliberately unchanged on 28 Dec 2026: the page was
+// recovering from its 16 Dec fall and they carry the phrases it ranks for.
+const PAGE_TITLE = "GMB Optimization Services & GMB SEO | Google Business Profile";
+const PAGE_DESCRIPTION =
+  "GMB optimization services and Google Maps SEO for local businesses: categories, posts, reviews, citations and a monthly geo-grid report. Free scan.";
+
+const webPageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://www.zonicllc.com/local-seo-google-business-optimization",
+  url: "https://www.zonicllc.com/local-seo-google-business-optimization",
+  name: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
+  dateModified: "2026-12-28",
+  isPartOf: { "@id": "https://www.zonicllc.com/#website" },
+  about: {
+    "@id":
+      "https://www.zonicllc.com/local-seo-google-business-optimization#service",
+  },
+};
+
 export const metadata: Metadata = {
-  title: { absolute: "GMB Optimization Services & GMB SEO | Google Business Profile" },
-  description:
-    "GMB optimization services and GMB SEO for local businesses across the US: categories, posts, reviews, citations and a monthly geo-grid scan. Free scan.",
+  title: { absolute: PAGE_TITLE },
+  description: PAGE_DESCRIPTION,
   keywords: [
     "gmb optimization service",
     "gmb optimization services",
@@ -77,7 +97,7 @@ export const metadata: Metadata = {
     ],
     title: "GMB Optimization Services & GMB SEO | Zonic Media",
     description:
-      "Google Business Profile optimization and management for local businesses across the US, with a free geo-grid scan of your service area.",
+      "Google Business Profile optimization and management for local businesses, with a free geo-grid scan of your service area.",
     url: "/local-seo-google-business-optimization",
     type: "website",
   },
@@ -113,7 +133,7 @@ const serviceJsonLd = {
   ],
   serviceType: "Google Business Profile Optimization",
   description:
-    "Zonic Media optimizes and manages Google Business Profiles for local businesses across the United States: categories, services, description, photos, posts, review requests and replies, citation consistency and profile protection, with a monthly geo-grid scan showing Map Pack rankings across the whole service area.",
+    "Zonic Media optimizes and manages Google Business Profiles for local businesses: categories, services, description, photos, posts, review requests and replies, citation consistency and profile protection, with a monthly report of Map Pack rankings across the whole service area, calls and direction requests.",
   url: "https://www.zonicllc.com/local-seo-google-business-optimization",
   provider: {
     "@type": "Organization",
@@ -122,7 +142,6 @@ const serviceJsonLd = {
     telephone: "+1-302-726-9736",
     email: "contact@zonicllc.com",
   },
-  areaServed: { "@type": "Country", name: "United States" },
   audience: {
     "@type": "BusinessAudience",
     name: "Local and service-area businesses that are verified on Google but not ranking in the Map Pack",
@@ -174,7 +193,7 @@ const tickerItems = [
   </>,
   <>Free geo-grid scan of your service area</>,
   <>No long-term contracts</>,
-  <>Serving businesses in every US state</>,
+  <>Working remotely with businesses worldwide</>,
   <>Map Pack, &ldquo;near me&rdquo; and AI local answers</>,
 ];
 
@@ -202,7 +221,7 @@ const rankBand = (rank: number) => {
 
 const factors = [
   {
-    name: "Proximity",
+    name: "Distance (Proximity)",
     weight: 45,
     lever: "Mostly fixed",
     cls: "is-fixed",
@@ -372,6 +391,18 @@ const faqs = [
     a: "It is the work of making your Google Business Profile complete, accurate and active so it ranks in the Map Pack for the searches that bring you jobs: the right primary and secondary categories, a full services list, a clear description, real photos, regular posts, steady reviews with replies, and the same name, address and phone everywhere online. Our GMB optimization services do that work and then measure where the profile ranks across your whole service area with a geo-grid scan.",
   },
   {
+    q: "How much do GMB optimization services cost?",
+    a: "Our geo-grid scan is free. Google Business Profile optimization and management is $597 a month, month to month. Businesses with three or more locations pay $397 per location per month. Both plans cover categories, services, weekly posts, review requests and replies, listing cleanup and the monthly report.",
+  },
+  {
+    q: "Is GMB the same as Google Business Profile?",
+    a: "Yes. Google renamed Google My Business to Google Business Profile in 2021. It is the same free listing on Google Search and Maps, so GMB optimization, GBP optimization and Google Business Profile optimization all mean the same work.",
+  },
+  {
+    q: "What is Google Maps SEO?",
+    a: "Google Maps SEO is the work that helps a business show higher in Google Maps and in the Map Pack on Google Search. Most of it happens on the Business Profile: categories, services, reviews, photos and posts. A matching website and consistent listings support it.",
+  },
+  {
     q: "Is GBP optimization a one-time fix or monthly?",
     a: "Both parts matter. The build-out (categories, services, description, photos) happens in the first month. After that, rankings decay without fresh posts, new reviews and consistency checks, because competitors keep working on theirs. Our Map Pack Growth plan covers both at $597 a month, month to month with no lock-in, and the geo-grid scan to start is free.",
   },
@@ -384,16 +415,36 @@ const faqs = [
     a: "Always. You stay the owner, and we are added as a manager, so you can remove our access at any time. We never need your Google password.",
   },
   {
+    q: "How do I choose a Google Business Profile optimization company?",
+    a: "Ask how many profiles they have managed, what the monthly report shows, what the price is in writing, and who owns the profile. Avoid anyone who guarantees a ranking or says they work for Google. Zonic Media has optimized 1,500+ profiles, publishes its prices and is added only as a manager, so you stay the owner.",
+  },
+  {
+    q: "What do you report each month?",
+    a: "Three things: the same geo-grid scan on the same search terms, the calls your profile produced and the direction requests it received. You can see both where you rank and whether customers are acting on it.",
+  },
+  {
+    q: "Do I need an office to rank on Google Maps?",
+    a: "No. A service-area business can rank with its address hidden. Google lets you list up to 20 service areas, and the whole area should stay within about two hours' drive of your base. A virtual office or a rented mailing address isn't allowed.",
+  },
+  {
+    q: "Can Google change my Business Profile without asking me?",
+    a: "Yes. Anyone can suggest an edit to your profile. For many suggestions Google gives you 4 days to accept or reject them, and some changes go live without that step. We watch for pending edits and answer them inside the window.",
+  },
+  {
+    q: "What happened to Questions & Answers on Google Business Profiles?",
+    a: "Google removed the public questions list from Google Maps in December 2025. Customers now ask in Maps and an AI answer is built from your profile and reviews. A complete services list, correct attributes and an accurate description matter more because of it.",
+  },
+  {
     q: "Do you guarantee a #1 ranking on Google Maps?",
     a: "No honest agency can, because Google decides rankings and proximity is outside anyone's control. What we commit to is the work and the proof: the build-out, monthly maintenance and the same geo-grid re-run every month, so you can see exactly where coverage grows.",
   },
   {
     q: "Does my Google Business Profile show up in ChatGPT and Google's AI answers?",
-    a: "Often, yes. Google's AI Overviews and AI Mode pull local businesses straight from Maps and Business Profiles, and ChatGPT draws on business websites, listings and reviews. A complete, consistent profile with recent reviews is the base for both. For more, see our AI SEO services and ChatGPT business profile setup.",
+    a: "Often, yes. Google's AI Overviews and AI Mode pull local businesses straight from Maps and Business Profiles. Google Maps also has Ask Maps, an assistant that suggests places in reply to a question. ChatGPT draws on business websites, listings and reviews. A complete, consistent profile with recent reviews is the base for both. For more, see our AI SEO services and ChatGPT business profile setup.",
   },
   {
     q: "Do I need to be verified before any of this works?",
-    a: "Yes, and it is not negotiable. An unverified profile cannot rank in the Map Pack at all, and it is also missing from Google's AI-generated local answers. If your profile is unverified, suspended, or stuck in a verification loop, that has to be resolved before ranking work makes any sense — none of the levers on this page can lift a listing Google will not display.",
+    a: "Verify first. Google says verified businesses are more likely to show in local results, and you can't fully manage a profile until it is verified. If yours is unverified, suspended or stuck in a verification loop, we fix that before any ranking work starts.",
   },
   {
     q: "Does any of this help with \"near me\" searches?",
@@ -406,7 +457,7 @@ const faqs = [
   {
     q: "What does a Google Business Profile optimization service actually do each month?",
     a:
-      "It keeps every ranking signal Google reads current: the primary and secondary categories, the services list with descriptions, the business description, photos and videos, weekly posts, and a steady flow of replied-to reviews. It also checks that name, address and phone match across the citations Google cross-references, watches for unwanted suggested edits, and tracks rankings on a geo-grid so you can see how far from your address the profile still ranks. Zonic Media has optimized more than 1,500 profiles and reports the grid every month.",
+      "It keeps every ranking signal Google reads current: the primary and secondary categories, the services list with descriptions, the business description, photos and videos, weekly posts, and a steady flow of replied-to reviews. It also checks that name, address and phone match across the citations Google cross-references, watches for unwanted suggested edits, and tracks rankings on a geo-grid so you can see how far from your address the profile still ranks. Zonic Media has optimized more than 1,500 profiles and reports the grid, calls and direction requests every month.",
   },
 ];
 
@@ -443,8 +494,8 @@ const included = [
     body: "Monitoring for unwanted suggested edits, wrong category changes and spam listings that push you down the pack.",
   },
   {
-    title: "Monthly Geo-Grid Report",
-    body: "The same grid and search terms re-scanned every month, so you see coverage grow square by square across your service area.",
+    title: "Monthly Geo-Grid, Calls & Directions Report",
+    body: "The same grid and search terms re-scanned every month, with the calls and direction requests your profile produced next to it.",
   },
 ];
 
@@ -453,8 +504,69 @@ const cadence = [
   { task: "Review replies and review requests", when: "Ongoing" },
   { task: "New photos and profile details check", when: "Monthly" },
   { task: "Citation and NAP consistency cleanup", when: "Monthly" },
-  { task: "Suggested-edit and spam monitoring", when: "Ongoing" },
-  { task: "Geo-grid re-scan and report", when: "Monthly" },
+  { task: "Suggested-edit checks (inside Google's 4-day window) and spam monitoring", when: "Ongoing" },
+  { task: "Geo-grid re-scan, calls and direction requests report", when: "Monthly" },
+];
+
+/* 28 Dec 2026. Facts read on Google's help pages 17 Dec 2026 (3480441,
+   7342169, 14114287, 13682007) plus the Ask Maps launch coverage. */
+const changes2026 = [
+  {
+    what: "Ask Maps",
+    google:
+      "Customers can ask Google Maps a question and get an AI answer that names businesses.",
+    us: "We keep services, attributes and hours complete, so the answer about you is right.",
+  },
+  {
+    what: "Questions & Answers",
+    google:
+      "The public list is gone from Maps. AI answers now come from your profile and reviews.",
+    us: "We cover the common questions in your services and description.",
+  },
+  {
+    what: "Suggested edits",
+    google:
+      "You get 4 days to accept or reject many of the edits other people suggest.",
+    us: "We check for pending edits and answer them in time.",
+  },
+  {
+    what: "AI-written descriptions",
+    google: "Google can suggest a business description for you.",
+    us: "We write yours and check every fact before it goes live.",
+  },
+  {
+    what: "Fake reviews",
+    google:
+      "Google can pause new reviews on a profile, remove old ones and show a public warning.",
+    us: "We ask only your real customers and never offer anything in return.",
+  },
+];
+
+const chooseCompany = [
+  {
+    title: "Ask What They Have Managed",
+    body: "Look for a team that has worked on many profiles, including ones like yours. We have optimized 1,500+.",
+  },
+  {
+    title: "Ask to See the Monthly Report",
+    body: "It should show where you rank, and the calls and direction requests that followed. Ours does.",
+  },
+  {
+    title: "Get the Price in Writing",
+    body: "Our prices are on this page, month to month, with no lock-in.",
+  },
+  {
+    title: "Walk Away From Guarantees",
+    body: "Google decides rankings. A promised #1 spot, or a claim to work for Google, is a warning sign.",
+  },
+  {
+    title: "Stay the Owner",
+    body: "Add an agency as a manager and keep the ownership yourself. We never need your password.",
+  },
+  {
+    title: "Ask What Happens in Month One",
+    body: "You should hear a clear order of work. Ours starts with the scan, then categories, services and service area.",
+  },
 ];
 
 const optimizationQuotes = [
@@ -505,6 +617,11 @@ function Page() {
         id="lo-breadcrumb-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        id="lo-webpage-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd) }}
       />
       <script
         id="lo-service-schema"
@@ -592,12 +709,13 @@ function Page() {
             <p className="lp-lead">
               Our Google Business Profile optimization service builds out your
               categories, services, photos, posts and reviews, then measures
-              where you rank with a geo-grid scan, not one rank number. Google
+              where you rank with a geo-grid scan, not one rank number.
+              It&apos;s GMB SEO and Google Maps SEO in one monthly service. Google
               builds a different Map Pack for every searcher, so we show you
               where the green stops and work the factors that widen it.
             </p>
             <p className="lp-small" style={{ marginTop: 12 }}>
-              For local businesses in every US state
+              For local businesses, wherever they are
             </p>
 
             {/* Trust logos above the CTA, the same set as the GBP
@@ -771,11 +889,12 @@ function Page() {
             <div className="lp-head">
               <span className="lp-eyebrow">What decides the pack</span>
               <h2 className="lp-h2">
-                Three Factors, and Only Two of Them are Yours
+                Google Maps Ranking Factors: Relevance, Distance and Prominence
               </h2>
               <p className="lp-lead">
-                Google names proximity, relevance and prominence as what
-                determines local ranking. Knowing which one is holding you back
+                Google ranks local businesses on relevance, distance and
+                prominence, and only two of the three are yours to change.
+                Knowing which one is holding you back
                 is the whole diagnosis — the work for each is completely
                 different, and one of them you cannot change at all.
               </p>
@@ -810,12 +929,12 @@ function Page() {
             <div className="lp-head">
               <span className="lp-eyebrow">Diagnosis</span>
               <h2 className="lp-h2">
-                Six Reasons a Good Profile Still Doesn&apos;t Rank
+                Why Your Google Business Profile Isn&apos;t Ranking in the Map Pack
               </h2>
               <p className="lp-lead">
                 A profile can be complete, verified and well filled in and still
                 sit outside the pack. When it does, it is almost always one of
-                these — and none of them are fixed by adding more photos. (For
+                these six reasons — and none of them are fixed by adding more photos. (For
                 what photos do help, see{" "}
                 <Link
                   href="/blog/how-many-photos-should-your-google-business-profile-have"
@@ -841,7 +960,9 @@ function Page() {
           <section className="lp-panel" id="lo-levers">
             <div className="lp-head">
               <span className="lp-eyebrow">What we actually change</span>
-              <h2 className="lp-h2">The Levers, in the Order We Pull Them</h2>
+              <h2 className="lp-h2">
+                How Our Google Business Profile Optimization Service Works
+              </h2>
               <p className="lp-lead">
                 Ranking work is sequenced, not bundled. Relevance first because
                 it moves fastest, coverage next, prominence last because it
@@ -895,6 +1016,40 @@ function Page() {
             </div>
           </section>
 
+          {/* ------------------------- 2026 CHANGES ------------------------- */}
+          <section className="lp-panel" id="lo-2026">
+            <div className="lp-head">
+              <h2 className="lp-h2">
+                Google Business Profile Changes in 2026, and What We Do About
+                Them
+              </h2>
+              <p className="lp-lead">
+                Google keeps changing how profiles work. Each of these changes
+                now has a place in our monthly routine.
+              </p>
+            </div>
+            <div className="lo-cadence-wrap">
+              <table className="lo-cadence lo-changes">
+                <thead>
+                  <tr>
+                    <th scope="col">Topic</th>
+                    <th scope="col">What Google does now</th>
+                    <th scope="col">What we do</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {changes2026.map((row) => (
+                    <tr key={row.what}>
+                      <th scope="row">{row.what}</th>
+                      <td data-label="What Google does now">{row.google}</td>
+                      <td data-label="What we do">{row.us}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
           {/* --------------------------- PREREQUISITE --------------------------- */}
           <section className="lp-panel-dark">
             <div className="lp-head">
@@ -903,10 +1058,10 @@ function Page() {
                 A Listing Google Won&apos;t Show Can&apos;t be Ranked
               </h2>
               <p className="lp-lead">
-                None of the levers on this page lift a profile that is
-                unverified, suspended or disabled — it isn&apos;t in the pool
-                being ranked at all. If that&apos;s where you are, start there
-                and come back once the listing is live.
+                Google says verified businesses are more likely to show in local
+                results, and a suspended or disabled profile can disappear from
+                Maps. If that&apos;s where you are, start there and come back
+                once the listing is live.
               </p>
             </div>
             <div className="lp-grid-3">
@@ -1025,6 +1180,27 @@ function Page() {
                       ))}
                     </ul>
                   </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* ------------------------- HOW TO CHOOSE ------------------------- */}
+          <section className="lp-panel" id="lo-choose">
+            <div className="lp-head">
+              <h2 className="lp-h2">
+                How to Choose a Google Business Profile Optimization Company
+              </h2>
+              <p className="lp-lead">
+                Six checks to run on any agency before you add it to your
+                profile, including us.
+              </p>
+            </div>
+            <div className="lp-grid-2">
+              {chooseCompany.map((item) => (
+                <div className="lp-card" key={item.title}>
+                  <h3 className="lp-h3">{item.title}</h3>
+                  <p className="lp-body">{item.body}</p>
                 </div>
               ))}
             </div>
@@ -1225,7 +1401,7 @@ function Page() {
             </span>
             <span>
               <CheckIcon />
-              Serving businesses in every US state
+              Working with businesses worldwide
             </span>
           </div>
         </div>

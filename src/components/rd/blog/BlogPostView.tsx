@@ -30,7 +30,12 @@ import { GoogleG, InlinePin } from "@/components/rd/dfw-kit/visuals";
 import { SITE_CONTACT } from "@/shared/siteConfig";
 import { type BlogCardPost } from "./BlogGrid";
 import { RelatedSlider } from "./RelatedSlider";
-import { BLOG_BASE, formatShortDate } from "./blogBits";
+import {
+  BLOG_BASE,
+  formatShortDate,
+  type LocalServices,
+  type ServiceBox,
+} from "./blogBits";
 
 /* ---------------------------------------------------------------------------
    BLOG POST — redesign draft (24 Oct 2026), /blog-2/[slug] (noindex).
@@ -61,6 +66,10 @@ export type BlogPostViewProps = {
   minutes: number;
   faqs: FaqItem[];
   related: BlogCardPost[];
+  /** Local service pages this post supports (blogBits LOCAL_SERVICES). */
+  localServices?: LocalServices;
+  /** Service card above the article text (blogBits SERVICE_BOX). */
+  serviceBox?: ServiceBox;
 };
 
 /** "On this page" list (sidebar on desktop, folded panel on phones). */
@@ -133,6 +142,8 @@ export function BlogPostView({
   minutes,
   faqs,
   related,
+  localServices,
+  serviceBox,
 }: BlogPostViewProps) {
   return (
     <>
@@ -250,6 +261,25 @@ export function BlogPostView({
                     className="rd-prose"
                     dangerouslySetInnerHTML={{ __html: introHtml }}
                   />
+                  {serviceBox ? (
+                    <aside
+                      aria-label="Reinstatement service"
+                      className="tw:my-8 tw:rounded-[22px] tw:bg-(--blue-soft) tw:px-7 tw:py-6 tw:max-bssm:px-5"
+                    >
+                      <p className="tw:text-[21px]/[1.3] tw:font-medium tw:text-(--ink)">
+                        {serviceBox.title}
+                      </p>
+                      <p className="tw:mt-2 tw:text-[17px]/[1.65] tw:text-(--text)">
+                        {serviceBox.text}
+                      </p>
+                      <Link
+                        href={serviceBox.href}
+                        className="tw:mt-3 tw:inline-block tw:text-[17px] tw:font-medium tw:text-(--blue) tw:underline tw:decoration-(--blue)/35 tw:underline-offset-[3px] tw:hover:decoration-(--blue)"
+                      >
+                        {serviceBox.label}
+                      </Link>
+                    </aside>
+                  ) : null}
                   {restHtml ? (
                     <>
                       {showMidCta ? <MidCta /> : null}
@@ -304,6 +334,32 @@ export function BlogPostView({
                       className="rd-prose tw:mt-10"
                       dangerouslySetInnerHTML={{ __html: afterHtml }}
                     />
+                  ) : null}
+
+                  {localServices ? (
+                    <aside
+                      aria-label="Related services"
+                      className="tw:mt-12 tw:rounded-[22px] tw:bg-(--blue-soft) tw:px-7 tw:py-7 tw:max-bssm:px-5"
+                    >
+                      <p className="tw:text-[21px]/[1.3] tw:font-medium tw:text-(--ink)">
+                        {localServices.title}
+                      </p>
+                      <p className="tw:mt-2 tw:text-[17px]/[1.65] tw:text-(--text)">
+                        {localServices.text}
+                      </p>
+                      <ul className="tw:mt-4 tw:flex tw:flex-wrap tw:gap-x-7 tw:gap-y-2.5">
+                        {localServices.links.map((l) => (
+                          <li key={l.href}>
+                            <Link
+                              href={l.href}
+                              className="tw:text-[17px] tw:font-medium tw:text-(--blue) tw:underline tw:decoration-(--blue)/35 tw:underline-offset-[3px] tw:hover:decoration-(--blue)"
+                            >
+                              {l.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </aside>
                   ) : null}
                 </article>
               </div>

@@ -24,6 +24,11 @@
  * social media marketing nyc 320 (KD 21) · ppc agency nyc 260 (KD 22) · ppc
  * management nyc 170 (KD 4).
  *
+ * 28 Dec 2026 (approved location page plan): title, description and H1 now
+ * lead with small business and price intent ("digital marketing agency new
+ * york cost" sat at position 10); cost table, borough plan and NYC license
+ * rules added; no local-team wording, no unsourced search-time claims.
+ *
  * NYC silo: digital-marketing is the hub (broad "digital marketing agency
  * nyc" terms) and links down to local-seo and web-design; the children link
  * back with narrow anchors.
@@ -39,6 +44,8 @@ import type {
 import type { HubApp } from "@/components/rd/dfw-kit/hub";
 import {
   buildBreadcrumbJsonLd,
+  buildOfferCatalog,
+  buildPlanOffers,
   SITE_URL,
 } from "@/shared/seoSchemas";
 import {
@@ -67,11 +74,11 @@ import {
 const PAGE_PATH = "/services/nyc/digital-marketing";
 
 const DESCRIPTION =
-  "NYC digital marketing agency for local businesses: Google Maps, Google Ads, social media and websites run by one team and reported in calls and booked jobs.";
+  "NYC digital marketing for small businesses and contractors: Google Maps, ads, social and websites from one team. Clear pricing, month to month, free audit.";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Digital Marketing Agency NYC | New York Marketing Company",
+    absolute: "NYC Digital Marketing Agency for Small Business | Pricing",
   },
   description: DESCRIPTION,
   keywords: [
@@ -101,7 +108,7 @@ export const metadata: Metadata = {
         alt: "Zonic Media — Marketing Agency for Small & Mid-Size Businesses",
       },
     ],
-    title: "Digital Marketing Agency NYC | New York Marketing Company",
+    title: "NYC Digital Marketing Agency for Small Business | Pricing",
     description:
       "One team for Google Maps, Google Ads, social media and websites, planned around the boroughs New York businesses serve.",
     url: PAGE_PATH,
@@ -139,30 +146,51 @@ const serviceJsonLd = {
     "@type": "BusinessAudience",
     name: "Small and mid-size businesses across the five boroughs",
   },
+  offers: buildPlanOffers(PAGE_PATH),
+  hasOfferCatalog: buildOfferCatalog("NYC Digital Marketing Services", [
+    "Google Ads Management",
+    "Local SEO & Google Business Profile Optimization",
+    "Social Media Marketing",
+    "Web Design",
+    "AI Search Optimization",
+    "Google Reviews & Profile Protection",
+    "Lead Tracking & Reporting",
+  ]),
 };
 
 const NycDmFaqs = [
   {
     question: "What do NYC digital marketing services cost?",
     answer:
-      "We charge a flat $297, $950 or $1,500 each month, and you can stop any month. Ad spend goes straight to the ad platform with 0% markup, so every dollar you approve buys ads. The free audit shows which plan suits your competition and goals before you sign anything.",
+      "Our plans cost $297, $950 or $1,500 a month, with no yearly contract. Ad spend is not included: you pay it straight to Google or Meta from your own account, with 0% markup from us. The free audit shows which plan suits your competition and goals before you sign anything.",
+  },
+  {
+    question:
+      "What does digital marketing cost for a home improvement company in New York?",
+    answer:
+      "The same three plans apply: $297, $950 or $1,500 a month, plus any ad budget. The right one depends on your trade, the boroughs you cover and whether you need calls now or can build rankings first. A new website, if you need one, starts at $950, paid once.",
   },
   {
     question:
       "What does a digital marketing company do for a small NYC business?",
     answer:
-      "It finds the customers already searching for you and makes sure they call you first. For most New York businesses that means a top-three spot on Google Maps, Google Ads on high-intent searches, social content locals recognize and a website that books on a phone, all tracked to real leads.",
+      "It puts you in front of people who already need what you sell. For most small New York businesses that means a complete Google Maps listing, ads on ready-to-buy searches, social posts and a website that is easy to call or book from. Each lead is tracked, so you know which part is working.",
   },
   {
     question:
       "Should a New York small business start with local SEO or Google Ads?",
     answer:
-      "Ads bring calls this week and show which searches pay; local SEO builds Map Pack rankings that keep working without paying per click. Most businesses do best with both, leaning on ads early and shifting effort toward SEO as rankings grow. Your audit decides the starting mix.",
+      "Ads can bring calls soon after launch and show which searches pay; local SEO builds rankings that keep working without paying per click. Most businesses do best with both, leaning on ads early and shifting effort toward SEO as rankings grow. Your audit decides the starting mix.",
   },
   {
-    question: "Can you run campaigns for one borough or neighborhood only?",
+    question: "Can one budget cover all five boroughs?",
     answer:
-      "Yes. Ads can target specific ZIP codes or a radius around your shop, and your Google profile, service pages and reviews can focus on the neighborhoods you want work from. You can start with one borough and add the next once it books steadily.",
+      "It can, but a small budget spread over the whole city is thin. We usually start with the one or two boroughs you can reach fastest, using a radius, neighborhoods or ZIP codes. Google doesn't allow ZIP code targeting for housing, job or credit ads, so those use wider areas.",
+  },
+  {
+    question: "Do my ads need my NYC license number?",
+    answer:
+      "If you do home improvement work in the city, yes. City rules require your license number in advertising, so we put it on ads, landing pages and your website before launch. Other trades have their own rules, so confirm the wording with your lawyer or licensing agency.",
   },
   {
     question: "Do you handle social media marketing in NYC?",
@@ -187,7 +215,7 @@ const NycDmFaqs = [
   {
     question: "Does my marketing agency need an office in New York?",
     answer:
-      "No. Map Pack rankings, ads and websites depend on strategy and steady weekly work, not a Manhattan lease. Our team works with New York businesses remotely, holds strategy calls on video whenever you like and reports every result in writing.",
+      "No. Ads, websites and map rankings depend on steady weekly work, not on a Manhattan lease. Zonic Media is registered in Dover, Delaware, and serves New York businesses remotely, with strategy calls on video and every result reported in writing.",
   },
 ];
 
@@ -221,8 +249,8 @@ const data: DelawareData = {
   hero: {
     eyebrow: "",
     h1Start: "NYC Digital Marketing Agency",
-    h1Highlight: "Bringing New York Businesses More Calls",
-    sub: "Zonic Media plans your Google Maps rankings, search ads, social posts and website together for New York businesses. Each channel targets the boroughs you serve, with one digital marketing consultant as your contact and results reported in calls and jobs.",
+    h1Highlight: "for Small Businesses and Contractors",
+    sub: "Zonic Media plans your Google Maps rankings, AI search, ads, social posts and website together for New York businesses. Each channel targets the boroughs you serve, with one digital marketing consultant as your contact and results reported in calls and jobs.",
     media: {
       src: "/images/geo/nyc-digital-marketing/nyc-digital-marketing-strategy.webp",
       alt: "New York business owner and strategist reviewing a digital marketing plan",
@@ -301,7 +329,7 @@ const data: DelawareData = {
         tone: "blue",
         icon: <FiTarget aria-hidden="true" />,
         title: "PPC & Google Ads in NYC",
-        desc: "Search and Local Services Ads aimed at the ZIP codes and hours that bring calls, with junk searches blocked every week.",
+        desc: "Search and Local Services Ads aimed at the areas and hours that bring calls, with junk searches blocked every week.",
         points: [
           "Campaigns split by borough",
           "Search terms reviewed weekly",
@@ -314,11 +342,11 @@ const data: DelawareData = {
         tone: "gold",
         icon: <FiMapPin aria-hidden="true" />,
         title: "Map Pack Rankings by Neighborhood",
-        desc: "A complete Google Business Profile, local pages and steady reviews that lift you into the top three where you work.",
+        desc: "A complete Google Business Profile, useful service pages and steady reviews, so people near your address can find and trust you.",
         points: [
           "Profile updated weekly",
           "Rankings checked by ZIP",
-          "Pages for each area",
+          "Pages where you have work to show",
         ],
         href: "/services/nyc/local-seo",
         link: "Local SEO in NYC",
@@ -452,18 +480,18 @@ const data: DelawareData = {
   },
   showcase: undefined,
   compare: {
-    h2: "One NYC Team vs. a Patchwork of Vendors",
+    h2: "One Marketing Plan vs. a Patchwork of Vendors",
     lead: "Where marketing budgets leak, and how we plug the gaps.",
     themTitle: "Patchwork Vendors",
     themSub: "Why results stall",
     them: [
       "A different vendor for every channel",
       "One citywide campaign for five boroughs",
-      "Fees tied to your ad spend",
+      "Ad budget buried in the fee",
       "Reports full of clicks, no leads",
       "Long contracts signed up front",
     ],
-    usTitle: "Our NYC Program",
+    usTitle: "The Zonic Media Plan",
     usSub: "One team, reported in leads",
     us: [
       "Ads, Maps, social and web together",
@@ -531,7 +559,7 @@ const data: DelawareData = {
     coreSub: "",
     coreCta: "",
     nodes: [],
-    chipsLabel: "Industries we grow in New York",
+    chipsLabel: "Marketing for New York businesses in",
     chips: [
       "Contractors & Trades",
       "Dentists & Clinics",
@@ -573,6 +601,185 @@ const data: DelawareData = {
 
 const extras: DelawareExtras = {
   kind: "nyc-marketing",
+  guides: [
+    {
+      id: "cost",
+      at: "services",
+      layout: "table",
+      h2: "What Digital Marketing Costs in New York",
+      lead: (
+        <>
+          Before you compare New York agencies, ask each one for four numbers:
+          the monthly fee, the ad budget paid to Google or Meta, the minimum
+          term and what it costs to leave. Ours are below, and the{" "}
+          <Link href="#pricing">full plans</Link> are further down the page.
+        </>
+      ),
+      head: ["What you pay for", "What it covers", "Our terms"],
+      rows: [
+        [
+          "Monthly plan",
+          "The work itself: Google Maps, SEO, ads, social media and reporting, depending on the plan",
+          "$297, $950 or $1,500 a month. Leave any month, with no yearly contract.",
+        ],
+        [
+          "Ad budget",
+          "The clicks and views you buy on Google, Instagram or Facebook",
+          "Separate. You pay the platform from your own account.",
+        ],
+        [
+          "Website, if you need one",
+          "Design and build of a site you own",
+          <>
+            From $950, one time. See{" "}
+            <Link href="/services/nyc/web-design">
+              small business web design in NYC
+            </Link>
+            .
+          </>,
+        ],
+        [
+          "Extras",
+          "More service or borough pages, more locations, booking or payment tools",
+          "Quoted separately, so you approve the price first.",
+        ],
+      ],
+    },
+    {
+      id: "boroughs",
+      at: "band",
+      layout: "list",
+      h2: "Your Borough, Your Plan",
+      lead: "New York is one city but five markets. Pick the borough where you can reach customers fastest, get it working, then add the next one.",
+      more: [
+        <>
+          An affordable plan covers one or two boroughs properly instead of all
+          five badly. If map rankings matter most, see{" "}
+          <Link href="/services/nyc/local-seo">
+            how local SEO differs by borough
+          </Link>
+          .
+        </>,
+      ],
+      listTitle: "Where we would usually start",
+      points: [
+        <>
+          <b>Manhattan:</b> search ads in a small radius, because rivals sit
+          only blocks away
+        </>,
+        <>
+          <b>Brooklyn:</b> Instagram and reviews for shops and restaurants,
+          search ads for trades
+        </>,
+        <>
+          <b>Queens:</b> one strong page for each main service, plus reviews
+          near your base
+        </>,
+        <>
+          <b>The Bronx:</b> a complete Google profile and ads for urgent repairs
+        </>,
+        <>
+          <b>Staten Island:</b> the map and reviews first, with the whole
+          borough as one ad area
+        </>,
+      ],
+    },
+    {
+      id: "contractors",
+      at: "faq",
+      layout: "cards",
+      h2: "For NYC Contractors: What Your Ads Must Show",
+      lead: (
+        <>
+          Before you hire a digital marketing agency, NYC has rules for home
+          improvement advertising that you should know. The city lists them in
+          its{" "}
+          <a href="https://www.nyc.gov/assets/dca/downloads/pdf/businesses/DCAInspectionChecklist_HomeImprovement.pdf">
+            home improvement checklist
+          </a>
+          , and it&apos;s your license on the line.
+        </>
+      ),
+      cards: [
+        {
+          title: "Your license number",
+          body: "Home improvement contractors must show it in advertising. We add it to ads, landing pages and social profiles before anything goes live, so you don't have to fix it later.",
+          href: "/services/seo-for-contractors",
+          link: "Marketing help for contractors",
+        },
+        {
+          title: "No financing offers",
+          body: "The checklist says a home improvement contractor can't arrange financing or help a customer get it. We keep lines such as “easy monthly payments” out of your ads and off your pages.",
+        },
+        {
+          title: "Claims you can prove",
+          body: "“Licensed”, “same-day” and “free estimates” should be true every day the ad runs. We ask you for proof first. Have your lawyer confirm the final wording.",
+        },
+      ],
+    },
+    {
+      id: "ai-search",
+      at: "band",
+      layout: "table",
+      h2: "Will AI Recommend Your NYC Business?",
+      lead: (
+        <>
+          New Yorkers ask AI tools very exact questions, and a tool can only
+          name you if it finds the answer somewhere. AI search optimization puts
+          that answer in writing. See our{" "}
+          <Link href="/services/ai-seo-services">AI SEO services</Link>.
+        </>
+      ),
+      head: [
+        "What a customer may ask",
+        "What the AI tool looks for",
+        "What we add",
+      ],
+      rows: [
+        [
+          "“Which movers can give my building a certificate of insurance?”",
+          "A page that says you provide the paperwork.",
+          "A short answer on your service page, in the words customers use.",
+        ],
+        [
+          "“Who fixes boilers in Astoria on a Sunday?”",
+          "Weekend hours and the areas you cover.",
+          "Correct hours and service areas on your site and Google profile.",
+        ],
+        [
+          "“Which dentist near Grand Central is open after work?”",
+          "Evening hours and a location that match everywhere.",
+          "The same details on your site, profile and listings.",
+        ],
+        [
+          "“Who is a good painter for a prewar apartment?”",
+          "Finished jobs and reviews.",
+          "Project pages with your own photos, and replies to your reviews.",
+        ],
+      ],
+    },
+  ],
+  reading: {
+    title: "More for New York businesses",
+    items: [
+      {
+        href: "/services/hvac-marketing-agency",
+        label: "Marketing for heating and cooling companies",
+      },
+      {
+        href: "/services/plumbing-marketing-agency",
+        label: "Marketing for plumbing companies",
+      },
+      {
+        href: "/services/nyc/local-seo",
+        label: "Local SEO for Manhattan, Brooklyn, Queens and beyond",
+      },
+      {
+        href: "/services/nyc/web-design",
+        label: "Websites for NYC small businesses",
+      },
+    ],
+  },
   aboutTitle: ["Every Borough", "Searches Differently.", "We Plan for Each."],
   aboutPhoto: {
     src: "/images/nyc/nyc-digital-marketing-agency-office.webp",
@@ -592,12 +799,12 @@ const extras: DelawareExtras = {
   pillars: ["#b45309", "#fef08a", "#ccfbf1", "#111827"],
   features: {
     h2: "What Makes Digital Marketing in New York Pay Off",
-    lead: "Ads timed to how New Yorkers search, leads traced to their source and a Google profile that stays live.",
+    lead: "Ads timed to your busiest hours, leads traced to their source and a Google profile that stays live.",
     items: [
       {
         label: "Timing",
-        title: "Ads Scheduled Around the NYC Commute",
-        body: "Searches spike on the morning train, at lunch and after work. We raise bids in those windows, ease off overnight and fund each borough on its own, so your ads appear when people are ready to book.",
+        title: "Ads Timed to the Hours You Get Calls",
+        body: "Your own account shows when people call and book. We raise bids in those hours, ease off when nobody can answer and fund each borough on its own, so the money goes where it has already worked.",
         points: [
           { t: "Hour-by-hour bidding", d: "More reach at peak times." },
           { t: "Borough budgets", d: "Each area funded separately." },

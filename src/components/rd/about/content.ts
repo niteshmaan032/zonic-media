@@ -11,12 +11,12 @@ export const ABOUT_FAQS: { question: string; answer: string }[] = [
   {
     question: "What types of businesses hire Zonic Media?",
     answer:
-      "Small and mid-size US businesses that win customers through local searches. Our clients include dental and chiropractic practices, law firms, real estate agents, roofing, HVAC, plumbing and electrical contractors, and cleaning, towing and pest control companies. Across 20+ industries the aim is the same: more Map Pack visibility and a site that turns visits into calls.",
+      "Small and mid-size businesses that win customers through local searches. Our clients include dental and chiropractic practices, law firms, real estate agents, roofing, HVAC, plumbing and electrical contractors, and cleaning, towing and pest control companies. Across 20+ industries the aim is the same: more Map Pack visibility and a site that turns visits into calls.",
   },
   {
     question: "Where is Zonic Media located?",
     answer:
-      "Zonic Media works remote-first, so we take on clients in every US state and a few abroad. Our registered business address is on our contact page. We work directly inside your Google profile, website and ad accounts, so your location is never a barrier, and every task stays with our own in-house staff.",
+      "Zonic Media works remote-first, so we take on small and mid-size businesses wherever they are. Our registered business address is on our contact page. We work directly inside your Google profile, website and ad accounts, so your location is never a barrier, and every task stays with our own in-house staff.",
   },
   {
     question: "What marketing services does Zonic Media offer?",

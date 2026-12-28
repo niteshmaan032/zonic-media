@@ -17,6 +17,9 @@
  * City names appear in the copy only, never in the title or H1. No fee for
  * Google Ads is stated anywhere (owner rule): plans live in the pricing
  * section; ad spend is billed by Google or Meta with a 0% markup.
+ * 28 Dec 2026: call ads replaced by search ads with a call button (Google
+ * stops showing call-only ads in February 2027); metro, license and budget
+ * sections added.
  */
 
 import type { Metadata } from "next";
@@ -27,7 +30,12 @@ import type {
   DelawareExtras,
 } from "@/components/rd/delaware/types";
 import type { HubApp } from "@/components/rd/dfw-kit/hub";
-import { buildBreadcrumbJsonLd, SITE_URL } from "@/shared/seoSchemas";
+import {
+  buildBreadcrumbJsonLd,
+  buildOfferCatalog,
+  buildPlanOffers,
+  SITE_URL,
+} from "@/shared/seoSchemas";
 import { FaMicrosoft } from "react-icons/fa";
 import {
   FiBarChart2,
@@ -83,7 +91,7 @@ export const metadata: Metadata = {
     ],
     title: TITLE,
     description:
-      "Google Ads, call ads and Local Services Ads for Florida, targeted by county and budgeted around the state's two busy seasons.",
+      "Google Search ads and Local Services Ads for Florida, targeted by county and budgeted around the state's two busy seasons.",
     url: PAGE_PATH,
     type: "website",
   },
@@ -123,6 +131,15 @@ const serviceJsonLd = {
     "@type": "BusinessAudience",
     name: "Florida businesses advertising on Google",
   },
+  offers: buildPlanOffers(PAGE_PATH),
+  hasOfferCatalog: buildOfferCatalog("Florida PPC Services", [
+    "Google Search Ads Management",
+    "Local Services Ads Management",
+    "Search Ads With Call Buttons",
+    "Landing Page Design",
+    "Search Engine Marketing (SEM)",
+    "Call and Form Conversion Tracking",
+  ]),
 };
 
 const FlPpcFaqs = [
@@ -134,12 +151,12 @@ const FlPpcFaqs = [
   {
     question: "What is SEM, and is it different from PPC?",
     answer:
-      "SEM, or search engine marketing, means winning customers from search engines, mostly through paid search ads and often alongside SEO. PPC is the pay-per-click model those ads use, and it covers social ads too. For Florida clients we run SEM as one plan, so paid and organic search share a keyword list.",
+      "SEM, or search engine marketing, means winning customers from search engines, mostly through paid search ads and often alongside SEO. PPC is the pay-per-click model those ads use, and it covers social ads too. For Florida businesses we run SEM as one plan, so paid and organic search share a keyword list.",
   },
   {
     question: "Do Local Services Ads work for Florida businesses?",
     answer:
-      "For many home service trades, yes. Local Services Ads usually sit above regular search ads, charge per lead rather than per click and carry the Google Verified badge once your license, insurance and background checks pass. Eligible categories differ by trade and state, so we confirm yours in the audit.",
+      "For many home service trades, yes. Local Services Ads usually sit above regular search ads, charge per lead rather than per click and carry the Google Verified badge once your license, insurance and background checks pass. Google is also moving them into Google Ads in phases. Eligible categories differ by trade and state, so we confirm yours in the audit.",
   },
   {
     question: "How should Google Ads change for snowbird season?",
@@ -147,24 +164,35 @@ const FlPpcFaqs = [
       "Plan it in September. We lift budgets and add seasonal ad copy as residents return in October, stretch schedules across busy winter weekends and ease spend after April. Services that seasonal owners book from up north, such as home watch or AC checks, can reach them before they fly down.",
   },
   {
-    question: "What happens to my ads when a hurricane is coming?",
+    question: "What happens to my call-only ads in 2027?",
     answer:
-      "Storm campaigns for roofing, restoration, tree and generator work are written and approved before June, so they can go live in minutes. Ads for routine services pause in evacuation zones, and once roads reopen we raise storm budgets in the hardest-hit counties.",
+      "They stop showing in February 2027. Move them to responsive search ads with call buttons before then so your phone doesn’t go quiet. We carry over the keywords, schedule and call tracking that already work, and check the new ads bring calls before the old ones end.",
+  },
+  {
+    question: "How do I work out a starting budget?",
+    answer:
+      "Start from what a job is worth, how many you can take and how many leads you usually close. Together they show what you can pay for a lead and still profit. The free audit turns that into a test budget for your counties.",
   },
   {
     question: "Can my ads reach only the Florida counties I serve?",
     answer:
-      "Yes. We target by county, city, ZIP code or a radius around each location, exclude places your crews don’t cover and set Google to show ads to people in those areas rather than people reading about them. Each region can carry its own ads and budget.",
+      "Yes. We target by county, city, ZIP code or a radius around each location (Google blocks ZIP targeting for housing, job and credit ads), exclude places your crews don’t cover and set Google to show ads to people in those areas rather than people reading about them. Each region can carry its own ads and budget.",
   },
   {
     question: "How soon will a new Florida campaign bring calls?",
     answer:
-      "Search and call ads can ring your phone in the first week after approval. Local Services Ads take longer, because verification comes first and can last a few weeks. Results steady over the first one to three months as search terms get cleaned and bidding learns from booked jobs.",
+      "Search ads with a call button can ring your phone in the first week after approval. Local Services Ads take longer, because verification comes first and can last a few weeks. Results steady over the first one to three months as search terms get cleaned and bidding learns from booked jobs.",
   },
   {
-    question: "Do Google Ads appear in AI Overviews?",
+    question: "Must my Florida contractor license number appear in ads?",
     answer:
-      "For some commercial searches, Google now places ads inside or beside its AI Overviews. There is no separate campaign for that spot; eligible Search and Performance Max campaigns can show there. To be named in the AI answer itself, pair your ads with AI SEO work on your site and profile.",
+      "Yes. State law requires a contractor’s registration or certification number in advertisements, and the rule covers internet media. We add it to your ad copy or to the page the ad opens. Confirm the details with your licensing board.",
+  },
+  {
+    question:
+      "Should I run one campaign or separate campaigns for Miami, Tampa and Orlando?",
+    answer:
+      "Separate, in most cases. Each metro has its own competition, hours and languages, and one shared budget hides which area pays. If money is tight, start with your strongest metro and add the next once the first is booking jobs.",
   },
   {
     question: "Who owns the Google Ads account and its data?",
@@ -174,7 +202,7 @@ const FlPpcFaqs = [
   {
     question: "Can a team outside Florida manage my Florida ads?",
     answer:
-      "Yes. Good targeting comes from search data and steady testing, not a local office. Our in-house team runs Florida accounts remotely, studies the searches in each region and meets you on video whenever you want to walk through results.",
+      "Yes. Good targeting comes from search data and steady testing, not a local office. Our in-house team works on your account remotely, studies the searches in each region and meets you on video whenever you want to walk through results.",
   },
 ];
 
@@ -213,7 +241,7 @@ const data: DelawareData = {
     eyebrow: "",
     h1Start: "Florida PPC Agency",
     h1Highlight: "for Google Ads Management and SEM",
-    sub: "Zonic Media runs pay-per-click for Florida businesses: Google Search ads, call ads and Local Services Ads fenced to the counties you serve. Budgets rise for snowbird months and storm weeks, and each call is traced to the search that sent it.",
+    sub: "Zonic Media runs pay-per-click for Florida businesses: Google Search ads with call buttons and Local Services Ads, fenced to the counties you serve. Budgets rise for snowbird months and the summer rush, and each call is traced to the search that sent it.",
     media: { src: "", alt: "" },
     floatA: { strong: "", text: "" },
     floatB: { strong: "", text: "" },
@@ -288,7 +316,7 @@ const data: DelawareData = {
         points: [
           "Campaigns split by region",
           "Ads that name local areas",
-          "Out-of-area clicks excluded",
+          "Places you don’t serve excluded",
         ],
         href: "/services/google-ads",
         link: "Google Ads management",
@@ -310,12 +338,12 @@ const data: DelawareData = {
       {
         tone: "blue",
         icon: <FiPhoneCall aria-hidden="true" />,
-        title: "Call Ads for Phone-First Trades",
-        desc: "For AC, plumbing, roofing and restoration companies: ads built around a call button and scheduled for the hours someone picks up the phone.",
+        title: "Search Ads With a Call Button",
+        desc: "For AC, plumbing, roofing and restoration companies: ads that carry your number and show the button only in the hours someone picks up the phone.",
         points: [
-          "Tap-to-call on every ad",
+          "Phone number on the ad",
           "Hours matched to your office",
-          "After-hours storm lines",
+          "Old call-only campaigns rebuilt",
         ],
         href: "/services/plumbing-marketing-agency/florida",
         link: "Florida plumbing marketing",
@@ -416,7 +444,7 @@ const data: DelawareData = {
       {
         tag: "Weeks 2–3",
         title: "Build Campaigns Region by Region",
-        desc: "Campaigns, ad groups and negative keyword lists for each region you serve, plus call ads, Local Services Ads and season schedules ready to launch.",
+        desc: "Campaigns, ad groups and negative keyword lists for each region you serve, with call buttons, Local Services Ads and season schedules ready to launch.",
       },
       {
         tag: "Weekly",
@@ -428,7 +456,7 @@ const data: DelawareData = {
         tag: "Monthly",
         title: "Shift Budget Before Each Season",
         desc: "A monthly report shows leads by region and campaign, and budget moves toward what books ahead of the next busy stretch.",
-        chips: ["Leads by region", "Pacing plan", "Storm standby"],
+        chips: ["Leads by region", "Pacing plan", "Budget moved"],
       },
     ],
     visualTitle: "",
@@ -446,7 +474,7 @@ const data: DelawareData = {
       "Clicks counted, calls ignored",
       "Same budget in July and January",
       "Search terms left unread",
-      "Storm ads written mid-storm",
+      "Call-only ads left to expire",
     ],
     usTitle: "Managed Florida PPC",
     usSub: "Checked weekly, judged on jobs",
@@ -455,7 +483,7 @@ const data: DelawareData = {
       "Calls and booked jobs tracked",
       "Budgets paced to both seasons",
       "Search terms swept every week",
-      "Storm ads approved in advance",
+      "Call buttons shown in staffed hours",
     ],
     scoreTitle: "Sample Florida Ad Account Grades",
     scoreSub: "How our audit rates four account basics (example)",
@@ -516,7 +544,7 @@ const data: DelawareData = {
     coreSub: "",
     coreCta: "",
     nodes: [],
-    chipsLabel: "Industries we advertise for in Florida",
+    chipsLabel: "Florida industries our ads suit",
     chips: [
       "AC & Heating",
       "Roofing",
@@ -525,7 +553,7 @@ const data: DelawareData = {
       "Pest Control",
       "Personal Injury Law",
       "Dental Practices",
-      "Home Inspection",
+      "Home Inspectors",
     ],
   },
   marquee: [],
@@ -534,7 +562,7 @@ const data: DelawareData = {
   faqs: {
     eyebrow: "",
     h2: "What Florida Owners Ask About PPC and SEM",
-    lead: "Pricing, seasons, storms, Local Services Ads, AI Overviews and who owns the account.",
+    lead: "Pricing, starting budgets, call-only ads, license numbers, seasons and who owns the account.",
     cta: "",
     items: FlPpcFaqs,
   },
@@ -557,6 +585,167 @@ const data: DelawareData = {
 
 const extras: DelawareExtras = {
   kind: "fl-ppc",
+  guides: [
+    {
+      id: "metros",
+      at: "services",
+      layout: "table",
+      h2: "PPC by Florida Metro",
+      lead: "Bridges, visitors and drive times decide which clicks are worth paying for. This is what we set up differently in eight Florida metros.",
+      head: ["Metro", "What changes in the ads", "Full city page"],
+      rows: [
+        [
+          "Miami",
+          "People search in more than one language. We write English ads, read the search terms closely, and separate areas such as Kendall and Miami Beach so you can see which ones book.",
+          <Link key="miami" href="/services/miami/digital-marketing">
+            Marketing in Miami
+          </Link>,
+        ],
+        [
+          "Fort Lauderdale",
+          "Broward is a chain of separate cities between two larger markets. A firm line north and south stops Miami-Dade and Palm Beach clicks from using up the budget.",
+          <Link
+            key="fort-lauderdale"
+            href="/services/fort-lauderdale/digital-marketing"
+          >
+            Marketing in Fort Lauderdale
+          </Link>,
+        ],
+        [
+          "Tampa",
+          "The bay splits the market. If your crews don’t cross the bridges, Pinellas stays out of the Hillsborough campaign.",
+          <Link key="tampa" href="/services/tampa/digital-marketing">
+            Marketing in Tampa
+          </Link>,
+        ],
+        [
+          "St. Petersburg",
+          "With water on three sides, a short radius and ads that name Pinellas towns usually fit better than one Tampa Bay campaign.",
+          <Link
+            key="st-petersburg"
+            href="/services/st-petersburg/digital-marketing"
+          >
+            Marketing in St. Petersburg
+          </Link>,
+        ],
+        [
+          "Orlando",
+          "Visitors search from hotels, residents from home. For home services we exclude the resort areas and block visitor words from the start.",
+          <Link key="orlando" href="/services/orlando/digital-marketing">
+            Marketing in Orlando
+          </Link>,
+        ],
+        [
+          "Jacksonville",
+          "The St. Johns River runs through a very spread-out city, so ads are grouped by the side your crews can reach on time.",
+          <Link
+            key="jacksonville"
+            href="/services/jacksonville/digital-marketing"
+          >
+            Marketing in Jacksonville
+          </Link>,
+        ],
+        [
+          "Sarasota",
+          "Winter residents lift demand from fall to spring. Work booked ahead can be advertised to them before they travel, while urgent repairs stay local.",
+          <Link key="sarasota" href="/services/sarasota/digital-marketing">
+            Marketing in Sarasota
+          </Link>,
+        ],
+        [
+          "Fort Myers",
+          "Lee County jobs run from Cape Coral to Lehigh Acres. Separate ad groups show which side is worth the drive.",
+          <Link key="fort-myers" href="/services/fort-myers/digital-marketing">
+            Marketing in Fort Myers
+          </Link>,
+        ],
+      ],
+    },
+    {
+      id: "license",
+      at: "band",
+      layout: "list",
+      h2: "What Florida Contractors Must Show in Their Ads",
+      lead: (
+        <>
+          If the state registers or certifies you as a contractor,{" "}
+          <a href="http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0489/Sections/0489.119.html">
+            Florida law
+          </a>{" "}
+          wants that number in every advertisement, whatever the medium.{" "}
+          <a href="https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-61G4-12-011">
+            The state’s advertising rule
+          </a>{" "}
+          includes internet sites too.
+        </>
+      ),
+      more: [
+        <>
+          Roofers need extra care. An ad that encourages a roof-damage claim has
+          to carry{" "}
+          <a href="http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0489/Sections/0489.147.html">
+            set disclosures
+          </a>
+          , so we leave that wording out. This isn’t legal advice: confirm your
+          ad text with your licensing board or lawyer.
+        </>,
+      ],
+      listTitle: "What we check before an ad runs",
+      points: [
+        "License number in the ad copy, or on the page behind it",
+        "Business name written as it appears on the license",
+        "Only the trades your license covers",
+        "Only the counties your crews reach",
+        "No promises about what an insurer will pay",
+      ],
+    },
+    {
+      id: "budget",
+      at: "faq",
+      layout: "cards",
+      h2: "How to Set a Starting Budget",
+      lead: "Skip the industry averages. Four answers about your own company get you closer, and most small business owners already know them. Want a PPC consultant’s view? The free audit checks your numbers.",
+      cards: [
+        {
+          title: "What is a job worth?",
+          body: "Use the profit on a typical job, not the invoice total. A water heater swap and a full repipe need separate answers.",
+        },
+        {
+          title: "How many can you take?",
+          body: "Count the extra jobs your crew could finish next month. There’s no point paying for calls you can’t get to.",
+        },
+        {
+          title: "How many leads do you win?",
+          body: "Look back at your recent quotes. The more of them you close, the more you can afford to pay for each new lead.",
+        },
+        {
+          title: "Where will you test first?",
+          body: "The affordable way in is one service in one county. Keep the searches that book, stop the rest, then add the next area.",
+        },
+      ],
+    },
+  ],
+  reading: {
+    title: "Marketing help by trade",
+    items: [
+      {
+        href: "/services/seo-for-contractors",
+        label: "SEO for contractors who want to rely less on ads",
+      },
+      {
+        href: "/services/roofing-marketing-agency",
+        label: "Marketing for roofing companies",
+      },
+      {
+        href: "/services/pool-service-marketing-agency",
+        label: "Marketing for pool service companies",
+      },
+      {
+        href: "/services/electrician-marketing-agency",
+        label: "Marketing for electricians",
+      },
+    ],
+  },
   aboutTitle: ["Every Paid Click", "Should Come From", "Where You Work."],
   aboutPhoto: {
     src: "/images/florida/florida-ppc-agency.webp",
@@ -569,7 +758,7 @@ const extras: DelawareExtras = {
     points: [
       "Search campaigns split by region",
       "Local Services Ads and Google Verified setup",
-      "Call ads scheduled for open hours",
+      "Call buttons shown in open hours",
       "Call, form and text tracking",
     ],
     foot: "Your account team works with you over video",
@@ -580,8 +769,8 @@ const extras: DelawareExtras = {
     h2: "Google Ads Built for How Florida Searches",
     lead: (
       <>
-        A long map, two busy seasons and storms that change demand overnight.
-        This is how we set up your account for each of them.
+        A long map, two busy seasons and customers who would rather call than
+        type. This is how we set up your account for each of them.
       </>
     ),
     items: [
@@ -602,11 +791,11 @@ const extras: DelawareExtras = {
       {
         label: "Seasons",
         title: "Ad Budgets That Rise and Fall With Florida Demand",
-        body: "Spend climbs from October, when seasonal residents return, and eases after April. From June to November, storm campaigns sit on standby with ads and budgets already approved, ready to switch on the day a storm is named.",
+        body: "Spend climbs from October, when seasonal residents return, and eases after April. Cooling, pool and lawn searches carry the summer, so those budgets move the other way. If a hurricane warning closes your area, we pause routine ads and restart them when you reopen.",
         points: [
           { t: "Fall ramp-up", d: "Budgets lifted before arrivals." },
           { t: "Spring wind-down", d: "Spend eased as residents leave." },
-          { t: "Storm standby", d: "Approved ads ready to run." },
+          { t: "Summer rush", d: "Cooling and pool ads lead." },
           { t: "Weekly pacing checks", d: "No budget gone by mid-month." },
         ],
         href: "/services/florida/digital-marketing",
@@ -615,8 +804,8 @@ const extras: DelawareExtras = {
       },
       {
         label: "Calls",
-        title: "Built for Trades Where the Phone Rings First",
-        body: "Homeowners with a leak or a dead AC rarely fill in forms; they call. We run Local Services Ads and call ads side by side, schedule both around staffed hours and count only real conversations as leads.",
+        title: "Calls From Google Ads After Call-Only Ads End",
+        body: "Google removed the option to create call-only ads in February 2026 and stops showing the existing ones in February 2027. The replacement is a normal search ad with a call button attached. We rebuild old call-only campaigns that way, show the button when someone can answer, and count only real conversations as leads.",
         points: [
           { t: "Google Verified badge", d: "Trust shown before the call." },
           { t: "Pay-per-lead option", d: "Local Services Ads bill per lead." },

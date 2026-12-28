@@ -44,15 +44,15 @@ const SUBURBS: { name: string; l: number; t: number; on: boolean }[] = [
   { name: "Bear", l: 50, t: 88, on: false },
 ];
 
-/** Reach by suburb: rings around downtown, each suburb turning green as it
-    reaches the top three. */
+/** Search position by suburb: rings around downtown, each suburb turning
+    green as its page reaches page one of the normal results. */
 export function SuburbsUi() {
   let k = 0;
   return (
     <div className={CARD}>
       <UiHead
         icon={<FiMapPin />}
-        title="Top 3 reach by suburb"
+        title="Page one by suburb"
         right={
           <Flip
             n={3}
@@ -332,7 +332,7 @@ export function wilmStepUis(process: DelawareData["process"]): ReactNode[] {
               ))
             ) : c === 1 ? (
               <span className="tw:rounded-[8px] tw:bg-white tw:px-1.5 tw:py-1 tw:font-medium">
-                Suburb pages
+                Service pages
               </span>
             ) : (
               <span className="tw:rounded-[8px] tw:bg-white tw:px-1.5 tw:py-1 tw:font-medium">

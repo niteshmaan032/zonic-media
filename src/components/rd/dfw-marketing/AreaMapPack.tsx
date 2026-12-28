@@ -27,11 +27,24 @@ const ROADS = [
 
 export function AreaMapPack({ pins }: { pins: MapPin[] }) {
   return (
-    <div className="tw:absolute tw:inset-0 tw:overflow-hidden tw:rounded-[inherit]" aria-hidden="true">
-      <svg viewBox="0 0 400 400" preserveAspectRatio="none" className="tw:absolute tw:inset-0 tw:size-full">
+    <div
+      className="tw:absolute tw:inset-0 tw:overflow-hidden tw:rounded-[inherit]"
+      aria-hidden="true"
+    >
+      <svg
+        viewBox="0 0 400 400"
+        preserveAspectRatio="none"
+        className="tw:absolute tw:inset-0 tw:size-full"
+      >
         <rect width="400" height="400" fill="#eaf0fa" />
-        <path d="M120 40 C 150 30 175 50 168 70 C 160 92 132 92 122 76 C 112 62 104 48 120 40 Z" fill="#c9dcf6" />
-        <path d="M330 150 C 348 146 356 168 350 190 C 344 208 326 206 322 188 C 318 172 316 154 330 150 Z" fill="#c9dcf6" />
+        <path
+          d="M120 40 C 150 30 175 50 168 70 C 160 92 132 92 122 76 C 112 62 104 48 120 40 Z"
+          fill="#c9dcf6"
+        />
+        <path
+          d="M330 150 C 348 146 356 168 350 190 C 344 208 326 206 322 188 C 318 172 316 154 330 150 Z"
+          fill="#c9dcf6"
+        />
         <path
           d="M0 160 H400 M200 0 V400"
           fill="none"
@@ -61,7 +74,11 @@ export function AreaMapPack({ pins }: { pins: MapPin[] }) {
           <span
             key={pin.name}
             className={`tw:absolute tw:z-1 tw:aspect-square tw:w-[36%] tw:-translate-1/2 tw:rounded-full tw:border-2 tw:border-(--blue)/35 tw:bg-(--blue)/10 tw:animate-[dm-amap-ring_9s_ease-out_infinite_both] ${k === 0 ? "" : "tw:opacity-0"}`}
-            style={{ left: `${pin.x}%`, top: `${pin.y}%`, animationDelay: `${k * STEP}s` }}
+            style={{
+              left: `${pin.x}%`,
+              top: `${pin.y}%`,
+              animationDelay: `${k * STEP}s`,
+            }}
           />
         );
       })}
@@ -110,7 +127,10 @@ export function AreaMapPack({ pins }: { pins: MapPin[] }) {
                 <span className="tw:flex tw:items-center tw:gap-px tw:text-[11px] tw:leading-none tw:text-(--muted)">
                   <span className="tw:mr-1">5.0</span>
                   {[0, 1, 2, 3, 4].map((n) => (
-                    <FiStar key={n} className="tw:size-2.5 tw:fill-(--gold) tw:text-(--gold)" />
+                    <FiStar
+                      key={n}
+                      className="tw:size-2.5 tw:fill-(--gold) tw:text-(--gold)"
+                    />
                   ))}
                 </span>
               </span>

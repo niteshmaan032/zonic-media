@@ -36,6 +36,7 @@ import { LsaUi, ReviewsUi, SuburbsUi, wilmStepUis } from "./wilmingtonUi";
 import {
   FunnelUi,
   NeighborhoodHeatUi,
+  PhlAiAnswerUi,
   SocialCalendarUi,
   phlMarketingStepUis,
 } from "./phlMarketingUi";
@@ -126,7 +127,7 @@ const TOWNS: [number, number][] = [
   [22.2, 89.1], // Seaford
 ];
 
-/** Narrow about-section card: the three counties, the Dover HQ pin and
+/** Narrow about-section card: the three counties, the Dover pin (registered address only) and
     the page's two hero facts. Real text (not aria-hidden). */
 export function DelawareHqCard({
   kind,
@@ -144,7 +145,7 @@ export function DelawareHqCard({
     },
     {
       name: "Kent County",
-      towns: "Dover HQ · Smyrna · Milford",
+      towns: "Dover · Smyrna · Milford",
       fill: ncc ? "rgba(255,255,255,0.16)" : "var(--blue)",
     },
     {
@@ -162,7 +163,9 @@ export function DelawareHqCard({
           className="tw:block tw:size-2.5 tw:rounded-full tw:bg-(--gold)"
           aria-hidden="true"
         />
-        {ncc ? "Wilmington · HQ in Dover" : "Statewide · HQ in Dover"}
+        {ncc
+          ? "Wilmington · Registered in Dover"
+          : "Statewide · Registered in Dover"}
       </p>
 
       <div className="tw:grid tw:grow tw:grid-cols-[104px_minmax(0,1fr)] tw:items-center tw:gap-6 tw:max-bslg:grid-cols-[58px_minmax(0,1fr)] tw:max-bslg:gap-4 tw:max-bssm:grid-cols-[84px_minmax(0,1fr)]">
@@ -219,7 +222,7 @@ export function DelawareHqCard({
               style={{ left: `${x}%`, top: `${y}%` }}
             />
           ))}
-          {/* Dover HQ */}
+          {/* Dover: registered address */}
           <span className="tw:absolute tw:top-[49%] tw:left-[31.5%]">
             <i
               className="tw:absolute tw:top-0 tw:left-0 tw:block tw:size-6 tw:rounded-full tw:bg-(--gold)"
@@ -1586,6 +1589,7 @@ export function FeaturePanel({
     lsa: <LsaUi />,
     reviews: <ReviewsUi />,
     social: <SocialCalendarUi />,
+    "phl-ai": <PhlAiAnswerUi />,
     hoods: <NeighborhoodHeatUi />,
     funnel: <FunnelUi />,
     pages: <NeighborhoodPagesUi />,

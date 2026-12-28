@@ -19,6 +19,7 @@
  * the title and H1 (the city pages will own them). Fresh wording only;
  * company-wide verified numbers only; no Florida office is implied (we serve
  * Florida remotely). About photo: the owner's SEO office image.
+ * 28 Dec 2026: small-business, hidden-address and town-vs-metro sections.
  */
 
 import type { Metadata } from "next";
@@ -29,7 +30,12 @@ import type {
   DelawareExtras,
 } from "@/components/rd/delaware/types";
 import type { HubApp } from "@/components/rd/dfw-kit/hub";
-import { buildBreadcrumbJsonLd, SITE_URL } from "@/shared/seoSchemas";
+import {
+  buildBreadcrumbJsonLd,
+  buildOfferCatalog,
+  buildPlanOffers,
+  SITE_URL,
+} from "@/shared/seoSchemas";
 import { FaMicrosoft } from "react-icons/fa";
 import {
   FiClock,
@@ -127,6 +133,15 @@ const serviceJsonLd = {
     "@type": "BusinessAudience",
     name: "Local businesses across Florida",
   },
+  offers: buildPlanOffers(PAGE_PATH),
+  hasOfferCatalog: buildOfferCatalog("Florida Local SEO Services", [
+    "Google Business Profile Optimization",
+    "Citation Building and Listing Cleanup",
+    "Service and Area Pages",
+    "Review Requests and Replies",
+    "AI Search Optimization",
+    "Google Business Profile Reinstatement",
+  ]),
 };
 
 const FlSeoFaqs = [
@@ -141,14 +156,14 @@ const FlSeoFaqs = [
       "Profile and listing fixes can move positions within a few weeks. Steady Map Pack gains usually take three to six months, longer in crowded markets such as Miami, Orlando or Tampa than in smaller towns like Ocala or Port St. Lucie. Monthly rank grids let you watch progress instead of guessing.",
   },
   {
-    question: "Can my business rank in more than one Florida city?",
+    question: "Can my business rank in a Florida city where I have no address?",
     answer:
-      "Yes, within limits. Map Pack results lean heavily on how close you are to the searcher, so one address won’t top the map statewide. We widen your reach with service-area settings, a useful page for each area, reviews that name the towns you work in and organic rankings that don’t depend on distance. We never set up fake addresses, because Google suspends them.",
+      "Expect less on the map there, because Google favors businesses close to the searcher. A page about your real work in that city can still rank in the normal results, and ads can reach it sooner. We never set up fake addresses, because Google suspends them.",
   },
   {
     question: "Should I change my Google hours during a hurricane?",
     answer:
-      "Yes. For a closure of a few days, set special hours so your profile shows you closed on those dates. For a longer or open-ended closure, mark the business temporarily closed and switch it back the day you reopen. We make these updates for clients, post your emergency line and add storm-repair services once the weather clears.",
+      "Yes. For a closure of a few days, set special hours so your profile shows you closed on those dates. For a longer or open-ended closure, mark the business temporarily closed and switch it back the day you reopen. We make these changes for clients and check that your website and other listings say the same.",
   },
   {
     question: "How does snowbird season affect local SEO?",
@@ -159,7 +174,7 @@ const FlSeoFaqs = [
     question:
       "Do you offer SEO in South Florida, Central Florida and Tampa Bay?",
     answer:
-      "Yes. Clients come to us from Miami-Dade, Broward and Palm Beach counties, from Orlando, Kissimmee and Lakeland, from Tampa, St. Petersburg and Clearwater, and from Naples, Jacksonville and Pensacola too. Each region gets its own rank grid and keyword list, because SEO in Miami for a landscaper plays out very differently from SEO in Gainesville for a dentist.",
+      "Yes. Our SEO is available to businesses in Miami-Dade, Broward and Palm Beach counties, around Orlando, Kissimmee and Lakeland, across Tampa, St. Petersburg, Clearwater, Plant City and Pasco County, and from Naples to Jacksonville and Pensacola. Each region gets its own rank grid and keyword list, because SEO in Miami for a landscaper plays out very differently from SEO in Gainesville for a dentist.",
   },
   {
     question: "Can an AI SEO agency in Florida get me mentioned by ChatGPT?",
@@ -167,14 +182,29 @@ const FlSeoFaqs = [
       "Nobody can promise a mention, but you can make one far more likely. Assistants favor businesses whose details agree everywhere and whose website answers questions clearly. We align your profile, site and listings, add schema and answer-first content, and check every month which assistants name you and which sources they use.",
   },
   {
-    question: "What happens if my Google listing gets suspended?",
+    question: "Is SEO still useful now that people ask ChatGPT?",
     answer:
-      "Don’t create a replacement listing, because duplicates make the appeal harder. Our reinstatement record stands at 900+ profiles, and we file each appeal with the proof Google asks for. During your local SEO work, every edit stays inside Google’s guidelines to keep that risk low.",
+      "Yes. Assistants lean on the same web pages, listings and reviews that Google reads, so one set of work supports both. Plenty of people also still open Maps when they need someone nearby today.",
+  },
+  {
+    question: "Is local SEO worth it for a small Florida business?",
+    answer:
+      "Usually, if customers search for your service by town and you can handle more calls. The results build over months, so it suits owners planning ahead. If you only need work for the next few weeks, ads are faster.",
+  },
+  {
+    question: "Do you guarantee rankings?",
+    answer:
+      "No, and nobody honestly can, because Google decides the order. We commit to the work, a report of what was done and what changed, and month-to-month terms, so you can stop if it isn’t paying off.",
+  },
+  {
+    question: "How should I reply to a bad review?",
+    answer:
+      "Reply once, calmly, with the facts and a way to reach you, and write it for the next customer who reads it. Report the review only if it breaks Google’s rules. Then keep asking every customer for an honest one, so a single bad day doesn’t define you.",
   },
   {
     question: "Do you have an office in Florida?",
     answer:
-      "No. The same in-house staff serve every Florida client remotely, with video calls and a written report each month. Map Pack positions depend on your business’s location and signals, not on where your SEO team sits.",
+      "No. We work with Florida businesses remotely, over video calls, and send a written report each month. Map Pack positions depend on your business’s location and signals, not on where your SEO team sits.",
   },
 ];
 
@@ -258,8 +288,10 @@ const data: DelawareData = {
       </>,
       <>
         Next we fix what holds you back: a half-finished profile, old addresses
-        on directories, thin service pages, too few recent reviews. Want ads and
-        social planned alongside? Our{" "}
+        on directories, thin service pages, too few recent reviews. If you want
+        a Florida SEO consultant but have nobody to carry out the advice, we
+        handle both the plan and the work. Want ads and social planned
+        alongside? Our{" "}
         <Link
           href="/services/florida/digital-marketing"
           className="phl-inline-link"
@@ -312,10 +344,10 @@ const data: DelawareData = {
       {
         tone: "blue",
         icon: <FiFileText aria-hidden="true" />,
-        title: "Service Pages for Each Area You Cover",
-        desc: "One genuinely useful page per service and area, written for how people search in places like Sarasota or Ocala, never a template with the town swapped.",
+        title: "Service Pages and Useful Area Pages",
+        desc: "A strong page for each main service, plus an area page wherever you have local jobs or photos to show, whether that’s Sarasota or Ocala.",
         points: [
-          "Pages by service and area",
+          "One page per main service",
           "Local business schema",
           "Sensible internal links",
         ],
@@ -326,9 +358,9 @@ const data: DelawareData = {
         tone: "gold",
         icon: <FiStar aria-hidden="true" />,
         title: "Review Growth in Each Town",
-        desc: "A text request after every finished job, so new reviews describe the work and the town it was done in, and every reply sounds like you.",
+        desc: "Every customer gets a text asking for an honest review in their own words, and every reply sounds like you.",
         points: [
-          "Request texts after each job",
+          "Every customer asked",
           "Owner replies in days",
           "Review themes reported",
         ],
@@ -453,7 +485,7 @@ const data: DelawareData = {
       "One keyword report for the whole state",
       "Profile set up once, then left alone",
       "Listings with old details left live",
-      "No plan for storms or seasonal hours",
+      "No plan for holidays or winter hours",
       "Rankings shown without any calls",
     ],
     usTitle: "Our Florida Local SEO",
@@ -525,7 +557,7 @@ const data: DelawareData = {
     coreSub: "",
     coreCta: "",
     nodes: [],
-    chipsLabel: "Florida industries we rank on Maps",
+    chipsLabel: "Florida industries local SEO suits",
     chips: [
       "HVAC & AC Repair",
       "Roofing",
@@ -543,7 +575,7 @@ const data: DelawareData = {
   faqs: {
     eyebrow: "",
     h2: "Local SEO in Florida: What Owners Ask",
-    lead: "Costs, timelines, multiple cities, storm hours and AI answers, in plain terms.",
+    lead: "Costs, timelines, other cities, bad reviews and AI answers, in plain terms.",
     cta: "",
     items: FlSeoFaqs,
   },
@@ -566,6 +598,109 @@ const data: DelawareData = {
 
 const extras: DelawareExtras = {
   kind: "fl-seo",
+  guides: [
+    {
+      id: "small-business",
+      at: "services",
+      layout: "list",
+      h2: "SEO for Small Businesses in Florida",
+      lead: "Start with the work closest to the phone call. Complete your Google Business Profile, fix wrong listings, ask every customer for a review, and build one strong page per main service.",
+      more: [
+        "Add town pages only where you have jobs, photos or reviews to show. Paid ads can cover the gap while rankings grow.",
+        <>
+          An affordable plan does these few jobs well every month. Leave long
+          keyword lists and bulk links alone until the basics bring calls. In
+          the trades? See the order we follow in{" "}
+          <Link href="/services/seo-for-contractors">SEO for contractors</Link>.
+        </>,
+      ],
+      listTitle: "First steps on a small budget",
+      points: [
+        "Pick the one service that earns you the most",
+        "Verify your Google profile and fill in every field",
+        "Correct your phone number and address wherever they differ",
+        "Reply to the reviews you already have",
+        "Put real job photos and a phone number on your main page",
+      ],
+    },
+    {
+      id: "hidden-address",
+      at: "band",
+      layout: "cards",
+      h2: "Local SEO When You Hide Your Address",
+      lead: "Most contractors work at the customer’s home, so Google lets them hide the address and list service areas instead. That’s allowed, but it changes what to expect on the map.",
+      cards: [
+        {
+          title: "Where you’ll show up",
+          body: "Google still weighs how near you are to the searcher, and it knows the address you verified even though customers can’t see it. Expect your best map positions around that address and weaker ones the farther out you go.",
+        },
+        {
+          title: "What service areas do",
+          body: "They show customers where you work. You can list up to 20, within about two hours’ drive of your base. Adding more of them doesn’t push you up the map.",
+        },
+        {
+          title: "How to reach other towns",
+          body: "Write a page for a town where you have finished jobs to show, because it can rank in the normal results. Use ads where you have no proof yet. Don’t rent a mailbox as an address: Google can suspend the profile.",
+        },
+      ],
+    },
+    {
+      id: "towns",
+      at: "faq",
+      layout: "table",
+      h2: "Ranking in Small Florida Towns vs. Big Metros",
+      lead: "A plumber in Lake City or Belle Glade shouldn’t buy the same plan as a plumber in Miami. This is how the work usually differs.",
+      head: ["What to plan for", "Small town", "Big metro"],
+      rows: [
+        [
+          "Competition",
+          "A handful of businesses, often with half-finished profiles.",
+          "Dozens of active profiles within a few miles.",
+        ],
+        [
+          "First target",
+          "The whole town, then the next one along the road.",
+          "The neighborhoods closest to your address.",
+        ],
+        [
+          "Pages",
+          "One page per service that names the towns you cover.",
+          "One page per service, then areas where you can show work.",
+        ],
+        [
+          "Reviews",
+          "A steady few each month can stand out.",
+          "Recent ones matter all year, because rivals keep adding them.",
+        ],
+        [
+          "Paid ads",
+          "Handy for filling a slow week.",
+          "Often needed while rankings build.",
+        ],
+      ],
+    },
+  ],
+  reading: {
+    title: "More help with local SEO",
+    items: [
+      {
+        href: "/services/local-seo-for-small-business",
+        label: "Local SEO for small businesses",
+      },
+      {
+        href: "/services/local-seo-packages",
+        label: "What each local SEO package includes",
+      },
+      {
+        href: "/services/gmb-verification-help",
+        label: "Help with Google Business Profile verification",
+      },
+      {
+        href: "/services/local-seo-for-home-services",
+        label: "Local SEO for home service companies",
+      },
+    ],
+  },
   aboutTitle: ["Google Ranks You", "One Florida Town", "at a Time."],
   aboutPhoto: {
     src: "/images/florida/florida-seo-company.webp",
@@ -598,7 +733,7 @@ const extras: DelawareExtras = {
       {
         label: "Rank grids",
         title: "Rank Grids Show Exactly Where You Appear",
-        body: "A single ranking number hides the truth. We check your Map Pack position at dozens of points around your location in each metro, from Tampa Bay to Miami-Dade, and watch the weak spots turn green as your profile, reviews and pages improve.",
+        body: "A single ranking number hides the truth. We check your Map Pack position at dozens of points around your location, from Tampa Bay to Miami-Dade, so you know which streets already see you and where distance works against you. Profile, review and page work then goes where a gain is realistic.",
         points: [
           { t: "Grid scans each week", d: "Positions mapped point by point." },
           { t: "A grid for every metro", d: "Each area you serve, measured." },
@@ -610,12 +745,12 @@ const extras: DelawareExtras = {
         ui: "fl-seo-1",
       },
       {
-        label: "Seasons & storms",
+        label: "Seasons & hours",
         title: "A Business Profile That Keeps Pace With Florida",
-        body: "Seasonal residents arriving in October expect accurate hours, and a named storm can close you for days. We schedule winter hours, post hurricane-prep updates, set special hours for storm closures and announce your reopening, so the listing never sends customers to a locked door.",
+        body: "Seasonal residents arriving in October expect accurate hours, and a holiday or an unplanned closure can change your week. We schedule winter hours, set special hours when you close and post when you’re open again, so the listing never sends customers to a locked door.",
         points: [
           { t: "Winter hours on time", d: "Ready before snowbirds arrive." },
-          { t: "Storm-closure hours", d: "Set the moment you close." },
+          { t: "Special hours", d: "Set the moment you close." },
           { t: "Reopening updates", d: "Posts and services refreshed." },
           { t: "Guideline-safe edits", d: "No flags from frequent changes." },
         ],

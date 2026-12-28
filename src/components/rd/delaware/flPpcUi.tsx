@@ -29,8 +29,8 @@ import "./flPpc.css";
 
 /* UI for the Florida PPC page only (18 Nov 2026); none of it appears on
    another page. Feature panels (county targeting cartogram, season budget
-   pacing curve, phone-first lead desk with Local Services Ads and call
-   ads), the four process steps (account audit, campaign lineup,
+   pacing curve, phone-first lead desk with Local Services Ads and a search
+   ad with a call button), the four process steps (account audit, campaign lineup,
    search-term sweep, next month's split), the sponsored Maps pin phone,
    the lead source log on the dark card and the ad-strength style
    scorecard. Palette: burnt orange, indigo, sky and lemon (the page's
@@ -197,7 +197,7 @@ export function FlPpcFeature1() {
 
 /* Relative budget level per month, Jan → Dec (0 = floor, 1 = peak). */
 const PACE = [
-  0.84, 0.9, 0.86, 0.62, 0.34, 0.44, 0.5, 0.6, 0.95, 0.76, 0.8, 0.83,
+  0.84, 0.9, 0.86, 0.62, 0.44, 0.56, 0.66, 0.66, 0.52, 0.8, 0.86, 0.88,
 ];
 const PX0 = 44;
 const PX1 = 352;
@@ -225,12 +225,12 @@ const TICKS: [number, string][] = [
 
 const PACE_NOTES: { when: string; what: string; bg: string; dot: string }[] = [
   { when: "Oct–Apr", what: "Snowbird lift", bg: LEMON, dot: "#ca8a04" },
-  { when: "Jun–Nov", what: "Storm standby", bg: SKY, dot: SEA },
+  { when: "Jun–Sep", what: "Summer cooling", bg: SKY, dot: SEA },
   { when: "Weekly", what: "Pacing check", bg: "#ffedd5", dot: ORANGE },
 ];
 
 /** A year of budget pacing: the line climbs through snowbird months, dips
-    in late spring and spikes when a storm is named. Relative levels only. */
+    in late spring and rises again for summer cooling work. Relative levels only. */
 export function FlPpcFeature2() {
   return (
     <div className={CARD}>
@@ -267,7 +267,7 @@ export function FlPpcFeature2() {
           height={PY_BASE - PY_TOP + 8}
           fill={SKY}
           opacity={0.75}
-          {...span(6, 11)}
+          {...span(6, 9)}
         />
         {(
           [
@@ -315,26 +315,26 @@ export function FlPpcFeature2() {
         />
         <g style={run("de-late")}>
           <rect
-            x={px(8) - 66}
-            y={py(0.95) - 9}
-            width={58}
+            x={px(9) - 74}
+            y={py(0.8) - 9}
+            width={66}
             height={18}
             rx={9}
             fill={INDIGO}
           />
           <text
-            x={px(8) - 37}
-            y={py(0.95) + 3.5}
+            x={px(9) - 41}
+            y={py(0.8) + 3.5}
             fontSize={9}
             fontWeight={600}
             fill="#fff"
             textAnchor="middle"
           >
-            Storm named
+            Fall ramp-up
           </text>
           <circle
-            cx={px(8)}
-            cy={py(0.95)}
+            cx={px(9)}
+            cy={py(0.8)}
             r={5}
             fill={ORANGE}
             stroke="#fff"
@@ -406,9 +406,9 @@ const DESK: {
   },
   {
     who: "Dev",
-    job: "Roof leak after a storm",
+    job: "Roof leak over the garage",
     area: "Cape Coral",
-    via: "Call ad",
+    via: "Search ad",
     tint: INDIGO,
     status: <Chip tone="green">Booked</Chip>,
   },
@@ -423,7 +423,8 @@ const DESK: {
 ];
 
 /** The phone-first lead desk: a Local Services Ad with the Google
-    Verified badge and a call ad side by side, then the calls they bring. */
+    Verified badge and a search ad with a call button side by side, then the
+    calls they bring. */
 export function FlPpcFeature3() {
   return (
     <div className={CARD}>
@@ -451,10 +452,10 @@ export function FlPpcFeature3() {
           style={{ background: SKY }}
         >
           <span className="tw:block tw:text-[9.5px] tw:font-semibold tw:tracking-[0.08em] tw:text-[#075985] tw:uppercase">
-            Call ad
+            Search ad
           </span>
           <b className="tw:mt-1 tw:flex tw:items-center tw:gap-1 tw:text-[12.5px]">
-            <FiPhone className="tw:size-3 tw:flex-none" /> Tap to call
+            <FiPhone className="tw:size-3 tw:flex-none" /> Call button
           </b>
           <span className="tw:mt-1 tw:block tw:text-[10.5px] tw:text-(--ink-2)">
             Runs while the office answers
@@ -521,9 +522,9 @@ const LINEUP: {
   },
   { name: "Installs", region: "Central FL", on: [[3, 9]], color: SEA },
   {
-    name: "Storm response",
-    region: "Gulf coast",
-    on: [[6, 11]],
+    name: "New service test",
+    region: "Panhandle",
+    on: [[8, 10]],
     color: "#b45309",
     standby: true,
   },

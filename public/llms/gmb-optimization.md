@@ -1,10 +1,10 @@
 # GMB Optimization Service — Zonic Media
 
-> Zonic Media optimizes Google Business Profiles (GMB/GBP) to rank in the local 3-Pack on Google Maps and to be cited in Google's AI Overviews for local searches. 1,500+ profiles optimized, 5.0 rating on Google. Serving local businesses in every US state.
+> Zonic Media optimizes Google Business Profiles (GMB/GBP) to rank in the local 3-Pack on Google Maps and to be cited in Google's AI Overviews for local searches. 1,500+ profiles optimized, 5.0 rating on Google. Works remotely with local businesses worldwide.
 
 Pricing: free geo-grid scan; Map Pack Growth $597/month (month to month); Multi-Location $397 per location per month (3+ locations).
 
-Last updated: 2026-11-24
+Last updated: 2026-12-28
 
 Service page: https://www.zonicllc.com/local-seo-google-business-optimization
 DIY checklist: https://www.zonicllc.com/blog/google-business-profile-optimization-checklist-30-steps-for-2026
@@ -19,17 +19,17 @@ Having a Google Business Profile is the baseline; ranking with it is the work. M
 - **Google Posts** — treating the profile as an active content channel with weekly activity
 - **Citations and NAP consistency** — name, address and phone matched across the sources Google cross-checks
 - **Profile protection** — monitoring for unwanted suggested edits and spam listings
-- **Monthly geo-grid report** — the same grid and search terms re-scanned every month
+- **Monthly report** — the same geo-grid and search terms re-scanned every month, plus calls and direction requests from the profile
 - **Review generation strategy** — consistent 5-star review flow, one of Google's top local ranking factors
 - **Service area setup, attribute optimization, and competitor analysis**
 
 ## GMB optimization and AI search (2026)
 
-Google's AI Overviews now appear above the Local Pack for queries like "best plumber near me." AI answers cite businesses with complete, verified, active profiles: strong categories, recent reviews above 4.3 stars, fresh posts, and accurate service data. Zonic Media's optimization targets exactly those signals, so profiles are eligible for the Map Pack and AI-generated results.
+Google Maps now has Ask Maps, an AI assistant that names businesses in reply to a question. The public Questions & Answers list was removed in December 2025, so answers come from the profile and its reviews. Owners get 4 days to accept or reject many suggested edits. Zonic Media keeps categories, services, attributes, posts and review replies current and checks pending edits inside that window.
 
 ## Why businesses choose Zonic Media
 
-- 1,500+ profiles optimized; measurable improvements typically within 2–4 weeks
+- 1,500+ profiles optimized; category and service fixes often show within 2–4 weeks, prominence builds over 3–6 months
 - Free optimization audit first — see exactly which ranking signals the profile is missing
 - Strategy tailored per industry: restaurants, medical, legal, home services, retail, and more
 - Multi-location, bulk, and white-label options for agencies
@@ -39,10 +39,16 @@ Google's AI Overviews now appear above the Local Pack for queries like "best plu
 ## Frequently asked questions
 
 **How fast are results?**
-Most clients see improved profile views and rankings within 2–4 weeks; local SEO compounds over time.
+Category and service fixes often show within 2–4 weeks. Reviews, links and other prominence work builds over 3–6 months.
 
 **GMB optimization vs local SEO — what's the difference?**
 GMB optimization focuses on the profile itself (categories, photos, posts, reviews). Local SEO is broader: website, citations, backlinks. They work together, and Zonic Media offers both.
+
+**Is GMB the same as Google Business Profile?**
+Yes. Google renamed Google My Business to Google Business Profile in 2021.
+
+**How do you choose a Google Business Profile optimization company?**
+Ask how many profiles they have managed, what the monthly report shows and what the price is in writing. Avoid ranking guarantees, and stay the owner of the profile.
 
 ## Contact
 

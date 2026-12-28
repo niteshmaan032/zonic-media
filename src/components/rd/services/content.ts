@@ -176,9 +176,9 @@ export const SERVICES_FAQS: { question: string; answer: string }[] = [
       "We make you easier to recommend. AI tools draw on sources they can check: a complete Google profile, recent reviews, consistent directory listings and pages that state your services, area and credentials. Nobody can promise a mention, but we close the gaps that get businesses skipped.",
   },
   {
-    question: "Are your marketing services available outside the US?",
+    question: "Do you work with businesses in other countries?",
     answer:
-      "Yes. Most clients are in the United States, and we also take on businesses in the UK, Canada, the UAE and Australia, with search work built for the towns you sell in.",
+      "Yes, we work remotely with businesses worldwide. Calls, reports and account access are all online, and the search work is built around the towns and cities you sell in.",
   },
   {
     question: "Is there a minimum contract length?",

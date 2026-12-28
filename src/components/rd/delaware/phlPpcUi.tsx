@@ -19,8 +19,8 @@ import { CARD, Flip, Slot, inAt, run } from "./uiBits";
 
 /* UI for the Philadelphia PPC draft only (23 Oct 2026); none of it appears
    on another page. Feature panels (account structure, search terms being
-   blocked, landing page A/B test), the four process steps, the call-ad
-   phone, the spend-vs-revenue board on the dark card and the bullet
+   blocked, landing page A/B test), the four process steps, the phone with
+   a call-button ad, the spend-vs-revenue board on the dark card and the bullet
    scorecard. Illustrations: "Your Business"; figures are examples. */
 
 /* ------------------------------------------------------ feature panels */
@@ -265,7 +265,7 @@ export function phlPpcStepUis(process: DelawareData["process"]): ReactNode[] {
             Wasted on wrong searches
           </li>
           <li className="tw:mt-1 tw:text-[10.5px] tw:text-(--muted)">
-            Example account before we took over
+            Example figures for illustration
           </li>
         </ul>
       </div>
@@ -303,7 +303,7 @@ export function phlPpcStepUis(process: DelawareData["process"]): ReactNode[] {
         ))}
       </ul>
       <p className="tw:text-[10.5px] tw:text-(--muted)">
-        Max CPC · example bids
+        Match type and intent · example keywords
       </p>
     </Slot>,
 
@@ -398,7 +398,7 @@ export function phlPpcStepUis(process: DelawareData["process"]): ReactNode[] {
 
 /* ---------------------------------------------------------- journey */
 
-/** A call ad on a phone search, then the incoming call it produces.
+/** A search ad with a call button, then the incoming call it produces.
     Decorative (the frame is aria-hidden). */
 export function CallAdPhone() {
   return (

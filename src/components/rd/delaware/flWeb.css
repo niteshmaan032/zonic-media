@@ -1,6 +1,6 @@
 /* Florida web design page (18 Nov 2026), flWebUi.tsx only.
-   - flw-ph1/2/3: the homepage mode switcher (everyday → storm watch →
-     snowbird), 12s loop; resting state = storm watch.
+   - flw-ph1/2/3: the license placement tabs (footer → contact page →
+     estimate form), 12s loop; resting state = contact page.
    - flw-seg: scorecard segments lighting up in turn (staggered by
      animation-delay); resting = lit.
    - flw-lift: the dragged homepage section bobbing.

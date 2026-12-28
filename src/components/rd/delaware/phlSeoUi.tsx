@@ -63,7 +63,7 @@ export function NeighborhoodPagesUi() {
         ))}
       </ul>
       <p className="tw:mt-3 tw:text-[11.5px] tw:text-(--muted)">
-        One page per service and neighborhood, each with its own target search.
+        Each page has its own target search and its own local detail.
       </p>
     </div>
   );

@@ -32,7 +32,12 @@ import type {
   DelawareExtras,
 } from "@/components/rd/delaware/types";
 import type { HubApp } from "@/components/rd/dfw-kit/hub";
-import { buildBreadcrumbJsonLd, SITE_URL } from "@/shared/seoSchemas";
+import {
+  buildBreadcrumbJsonLd,
+  buildOfferCatalog,
+  buildPlanOffers,
+  SITE_URL,
+} from "@/shared/seoSchemas";
 import {
   FiBarChart2,
   FiCalendar,
@@ -62,11 +67,10 @@ import {
 const PAGE_PATH = "/services/fort-lauderdale/digital-marketing";
 const HUB_PATH = "/services/florida/digital-marketing";
 
-const TITLE =
-  "Digital Marketing Agency Fort Lauderdale | Broward SEO & Ads";
+const TITLE = "Fort Lauderdale SEO & Digital Marketing Agency | Broward";
 
 const DESCRIPTION =
-  "Digital marketing agency in Fort Lauderdale: Map Pack rankings, Google Ads, AI answers and websites for Broward businesses, from Las Olas to Coral Springs.";
+  "Fort Lauderdale SEO and digital marketing agency for Broward contractors and local businesses: Google Maps, Google Ads, websites and AI search. Free audit.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -133,6 +137,18 @@ const serviceJsonLd = {
     "@type": "BusinessAudience",
     name: "Small and mid-size businesses in Fort Lauderdale and Broward County",
   },
+  offers: buildPlanOffers(PAGE_PATH),
+  hasOfferCatalog: buildOfferCatalog(
+    "Fort Lauderdale SEO and Digital Marketing Services",
+    [
+      "Local SEO and Map Pack Rankings",
+      "PPC and Google Ads Management",
+      "Web Design",
+      "Social Media Marketing",
+      "AI Search Optimization",
+      "Review Requests and Listing Reinstatement",
+    ],
+  ),
 };
 
 const FtlDmFaqs = [
@@ -169,22 +185,22 @@ const FtlDmFaqs = [
   {
     question: "When is the busy season for Fort Lauderdale businesses?",
     answer:
-      "For many it starts in late October, when the boat show fills the city and seasonal residents come back, and it runs through April. Summer brings hurricane season and a jump in searches for AC, roofing, generators and shutters. We raise budgets before your peak and use slower weeks to build rankings and pages.",
+      "For many it starts in late October, when the boat show fills the city and seasonal residents come back, and it runs through April. Summer brings more searches for AC repair, roofing and pool work. We raise budgets before your peak and use slower weeks to build rankings and pages.",
   },
   {
-    question: "How do AI assistants decide which local business to recommend?",
+    question: "When should marine businesses prepare for the boat show?",
     answer:
-      "They favor businesses whose facts line up across several sources: your website, Google Business Profile, reviews and directories. We make those details match, publish pages that answer the questions customers actually ask, add schema and review each month how ChatGPT, Gemini and AI Overviews describe you.",
+      "Have your pages and profile updates live by late summer. The next Fort Lauderdale International Boat Show runs October 27 to 31, 2027, and new pages need time to be found by Google. Use September to test ads and phone handling, so show week is spent on customers instead of fixes.",
+  },
+  {
+    question: "Can one address rank across all of Broward?",
+    answer:
+      "Not evenly. Map results weaken with distance, so a shop in Fort Lauderdale will usually show lower in Miramar or Parkland. Choose two or three priority cities, build pages there only if you have jobs to show, and use ads for the cities further out.",
   },
   {
     question: "What does social media marketing in Fort Lauderdale include?",
     answer:
       "Facebook and Instagram posts planned around your services, your seasons and the Broward cities you serve, plus local ads shown to people nearby. We track the calls and messages each post starts, so social is measured by the enquiries it brings.",
-  },
-  {
-    question: "Can you get a suspended Google listing back online?",
-    answer:
-      "Usually, yes. Reinstating suspended profiles is our specialty, with 900+ brought back so far. Avoid creating a replacement listing while you wait; a duplicate tends to make the review harder. Once yours is live again, we keep each field compliant with Google’s rules so it stays up.",
   },
 ];
 
@@ -221,11 +237,10 @@ const hubRight: HubApp[] = [
 const data: DelawareData = {
   hero: {
     eyebrow: "",
-    // Split before "Agency" so both halves fit one line each at 1200–1600
-    // (the city name is long); the H1 text still reads "Fort Lauderdale
-    // Digital Marketing Agency …".
-    h1Start: "Fort Lauderdale Digital Marketing",
-    h1Highlight: "Agency for Broward Businesses",
+    // The city name is long, so the H1 is split before "Marketing"; it reads
+    // "Fort Lauderdale SEO & Digital Marketing Agency for Broward Businesses".
+    h1Start: "Fort Lauderdale SEO & Digital",
+    h1Highlight: "Marketing Agency for Broward Businesses",
     sub: "Get found, chosen and called across Broward County. We manage your Maps listing, Google Ads, AI answers and website as a single plan, aimed at the cities you serve, from Las Olas and Victoria Park to Plantation, Coral Springs and Weston.",
     media: { src: "", alt: "" },
     floatA: { strong: "", text: "" },
@@ -268,8 +283,8 @@ const data: DelawareData = {
         A personal injury firm near the Broward County courthouse, a dental
         office in Plantation and an AC company in Coral Springs each win
         customers differently. First we learn where your buyers look, on Google,
-        Maps or an AI assistant and in English or Spanish, and then the budget
-        follows the searches most likely to become a call.
+        on Maps or in an AI assistant, and then the budget follows the searches
+        most likely to become a call.
       </>,
       <>
         Ads, rankings, AI visibility and your site sit with a single in-house
@@ -337,7 +352,7 @@ const data: DelawareData = {
         points: [
           "Rank grids for each city",
           "Profile posts every week",
-          "A page for every service area",
+          "Pages where you have jobs to show",
         ],
         href: "/services/florida/local-seo",
         link: "Local SEO across Florida",
@@ -414,10 +429,10 @@ const data: DelawareData = {
     h2: "See Which Broward Cities Fill Your Calendar",
     leads: [
       <>
-        Calls from Plantation might turn into jobs more often than clicks from
-        Hollywood. Your report lists leads, calls and Map Pack positions for
-        every city you serve, and next month’s budget moves toward the places
-        that become paid work.
+        A seawall crew may earn most along the canals off Las Olas, while an AC
+        company lives on calls from Coral Springs and Weston. Your report lists
+        leads, calls and Map Pack positions for every city you serve, and next
+        month’s budget moves toward the places that become paid work.
       </>,
       <>
         Your trade has its own playbook too. We run{" "}
@@ -537,7 +552,7 @@ const data: DelawareData = {
   },
   why: {
     h2: "What a Fort Lauderdale Marketing Agency Should Deliver",
-    lead: "An agency should be judged by the calls it brings in, so that is exactly how we report.",
+    lead: "Broward has 31 cities and towns. Ask any agency which of yours it would work on first, and why.",
     cards: [
       {
         icon: <FiUsers aria-hidden="true" />,
@@ -603,7 +618,7 @@ const data: DelawareData = {
   faqs: {
     eyebrow: "",
     h2: "Fort Lauderdale Digital Marketing Questions",
-    lead: "Plain answers on cost, coverage, choosing an agency, seasons and AI search.",
+    lead: "Plain answers on cost, Broward coverage, the boat show, SEO and choosing an agency.",
     cta: "",
     items: FtlDmFaqs,
   },
@@ -626,9 +641,82 @@ const data: DelawareData = {
 
 const extras: DelawareExtras = {
   kind: "fl-fort-lauderdale",
+  guides: [
+    {
+      id: "marine-trades",
+      at: "band",
+      layout: "table",
+      h2: "Marketing for Fort Lauderdale Marine and Waterfront Trades",
+      lead: (
+        <>
+          Dock builders, seawall crews and yacht service yards have one date
+          everybody plans around. The next{" "}
+          <a href="https://www.flibs.com/en/home.html">
+            Fort Lauderdale International Boat Show
+          </a>{" "}
+          is October 27–31, 2027, and the marketing for it starts in spring.
+        </>
+      ),
+      head: ["When", "What goes live", "Why then"],
+      rows: [
+        [
+          "March to May",
+          "One page per service: docks, lifts, seawalls, hull cleaning, engine work",
+          "A new page can take months to climb in Google",
+        ],
+        [
+          "June to August",
+          "Photos of finished docks and refits, and a review request to every owner or captain",
+          "Out-of-town owners judge a yard by its pictures before they call",
+        ],
+        [
+          "September",
+          "Google profile services, hours and service area checked, ads tested on a small budget",
+          "Mistakes cost less before the city fills up",
+        ],
+        [
+          "Show week",
+          "Search ads with a call button in staffed hours, and a Google post saying where to find you",
+          "Owners look up a yard between meetings and call whoever answers",
+        ],
+        [
+          "November to April",
+          "Budget moved to repair, upkeep and haul-out searches",
+          "Boats and docks are in use all winter",
+        ],
+      ],
+    },
+  ],
+  reading: {
+    title: "Guides for Broward contractors and owners",
+    items: [
+      {
+        href: "/services/seo-for-contractors",
+        label: "How SEO works for contractors",
+      },
+      {
+        href: "/services/general-contractor-marketing-agency",
+        label: "Marketing for general contractors",
+      },
+      {
+        href: "/services/plumbing-marketing-agency/florida",
+        label: "Plumbing company marketing in Florida",
+      },
+      {
+        href: "/blog/google-ads-for-local-businesses-more-calls",
+        label: "Getting more calls from Google Ads",
+      },
+    ],
+  },
   heroChips: {
     label: "Broward County municipalities",
-    items: ["Hollywood", "Pompano Beach", "Coral Springs", "Weston", "Plantation"],
+    items: [
+      "Hollywood",
+      "Pompano Beach",
+      "Coral Springs",
+      "Weston",
+      "Plantation",
+    ],
     more: true,
   },
   aboutTitle: [
@@ -674,8 +762,8 @@ const extras: DelawareExtras = {
           <>
             Ranking first for “ac repair” in Fort Lauderdale says little about
             Pompano Beach or Weston. We track your Map Pack position for each
-            service in each city you cover, then add city pages, profile updates
-            and reviews wherever the grid shows a gap. It is the core of our{" "}
+            service in each city you cover, then fix the gaps closest to the
+            jobs you already do. It is the core of our{" "}
             <Link
               href="/services/florida/local-seo"
               className="phl-inline-link"
@@ -715,7 +803,7 @@ const extras: DelawareExtras = {
         points: [
           { t: "Facts that match", d: "Same name, hours and services." },
           { t: "Answer-ready pages", d: "Questions answered up front." },
-          { t: "Reviews that describe work", d: "Detail AI can quote." },
+          { t: "Honest reviews", d: "Every customer asked." },
           { t: "Monthly AI audit", d: "Who names you, and where." },
         ],
         href: "/services/law-firm-marketing-agency",

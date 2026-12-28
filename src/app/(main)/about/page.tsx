@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     absolute: "About Zonic Media | Local Marketing Agency for Small Business",
   },
   description:
-    "Meet Zonic Media, a small business marketing agency. One in-house team for local SEO, Google profiles, web design and Google Ads, for businesses US-wide.",
+    "Meet Zonic Media, a small business marketing agency. One in-house team for local SEO, Google profiles, web design and Google Ads, wherever you are.",
   keywords: [
     "about zonic media",
     "zonic media",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     ],
     title: "About Zonic Media | Local Marketing Agency for Small Business",
     description:
-      "Who we are: a senior, in-house marketing team growing small and mid-size US businesses with local SEO, Google profiles, websites and ads.",
+      "Who we are: a senior, in-house marketing team growing small and mid-size businesses with local SEO, Google profiles, websites and ads.",
     url: "/about",
     type: "website",
   },
@@ -69,7 +69,7 @@ const aboutPageJsonLd = {
   url: `${SITE_URL}/about`,
   name: "About Zonic Media",
   description:
-    "Zonic Media is a small business marketing agency. Its in-house team grows small and mid-size US businesses with local SEO, Google Business Profile management, AI search optimization, website design and Google Ads.",
+    "Zonic Media is a small business marketing agency. Its in-house team grows small and mid-size businesses with local SEO, Google Business Profile management, AI search optimization, website design and Google Ads.",
   inLanguage: "en-US",
   mainEntity: { "@id": `${SITE_URL}/#organization` },
   about: { "@id": `${SITE_URL}/#organization` },

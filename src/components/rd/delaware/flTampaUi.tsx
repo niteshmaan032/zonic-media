@@ -186,11 +186,11 @@ const LANES: {
     blocks: [{ a: 3, b: 5, t: "Tune-ups", bg: "#fde68a", ink: "#78350f" }],
   },
   {
-    name: "Hurricane",
-    when: "Jun–Nov",
+    name: "Summer",
+    when: "Jun–Sep",
     blocks: [
-      { a: 6, b: 7, t: "Prep", bg: "#c7d2fe", ink: "#312e81" },
-      { a: 8, b: 11, t: "Repair ads", bg: INDIGO, ink: "#fff" },
+      { a: 6, b: 6, bg: "#c7d2fe", ink: "#312e81" },
+      { a: 7, b: 9, t: "AC and pools", bg: INDIGO, ink: "#fff" },
     ],
   },
   {
@@ -293,7 +293,7 @@ export function TampaSeasonLanes() {
       <div className="tw:mt-4 tw:grid tw:grid-cols-2 tw:gap-2">
         {[
           ["Drafting now", "Gasparilla posts and hours"],
-          ["Before June 1", "Storm pages and ads checked"],
+          ["Before June 1", "Summer AC and pool ads checked"],
         ].map(([k, t], i) => (
           <span
             key={k}

@@ -27,7 +27,7 @@ export const CONTACT_FAQS: { question: string; answer: string }[] = [
   {
     question: "Can you work with my business if I'm not in Delaware?",
     answer:
-      "Yes. Our registered address is in Dover, Delaware, and we work remotely with small and mid-size businesses across the US, from New York and Philadelphia to Dallas–Fort Worth.",
+      "Yes. Our registered address is in Dover, Delaware, and we work remotely with small and mid-size businesses wherever they are.",
   },
   {
     question: "Is there a long-term contract or minimum term?",

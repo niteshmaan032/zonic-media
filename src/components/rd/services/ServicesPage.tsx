@@ -596,7 +596,7 @@ export function ServicesPage() {
                     "Web design and Google Ads",
                     "Branding, UI/UX and automation",
                   ]}
-                  foot="Serving businesses across the US"
+                  foot="Remote team, businesses worldwide"
                 />
               </div>
               <div className="tw:relative tw:h-[460px] tw:overflow-hidden tw:rounded-(--r-xl) tw:max-bsxl:h-[420px] tw:max-bssm:h-[280px]">
@@ -870,7 +870,9 @@ export function ServicesPage() {
                   and{" "}
                   {/* Florida added 27 Nov 2026: without it the Florida hub and
                       its 8 city pages sat 4–5 clicks deep (Semrush). */}
-                  <Link href="/services/florida/digital-marketing">Florida</Link>
+                  <Link href="/services/florida/digital-marketing">
+                    Florida
+                  </Link>
                   .
                 </p>
                 <Pill

@@ -17,7 +17,7 @@ const TODAY = new Date().toISOString().slice(0, 10);
 
 const HEADER = `# Zonic Media
 
-> Zonic Media (Zonic Media LLC) is a US digital marketing agency for home service businesses and contractors, also serving other local and service businesses, in all 50 states, fully remote, and helps them get found on Google Maps, Google Search and AI assistants. It specializes in Google Business Profile (GBP/GMB) reinstatement, verification and optimization, local SEO, AI search optimization (AEO/GEO), website design and Google Ads, with dedicated programs for 20+ industries. 900+ suspended or unverified profiles reinstated and verified, 1,500+ profiles optimized, rated 5.0 on Google and 5.0 on Clutch.
+> Zonic Media (Zonic Media LLC) is a digital marketing agency for home service businesses and contractors, also serving other local and service businesses. Registered in Dover, Delaware, it works remotely with businesses worldwide and helps them get found on Google Maps, Google Search and AI assistants. It specializes in Google Business Profile (GBP/GMB) reinstatement, verification and optimization, local SEO, AI search optimization (AEO/GEO), website design and Google Ads, with dedicated programs for 20+ industries. 900+ suspended or unverified profiles reinstated and verified, 1,500+ profiles optimized, rated 5.0 on Google and 5.0 on Clutch.
 
 Last updated: ${TODAY}
 
@@ -28,9 +28,9 @@ Last updated: ${TODAY}
 - Phone: +1-302-726-9736
 - Email: contact@zonicllc.com
 - Website: ${SITE}
-- Service area: all 50 US states, served remotely (clients also in Canada, the United Kingdom, Australia, the United Arab Emirates and India)
+- Service area: works remotely with businesses worldwide
 - Flagship service: Google Business Profile reinstatement for suspended, disabled and account-restricted profiles: free suspension audit, a flat $400 per profile charged only after the profile is reinstated (No Fix, No Charge), average resolution of 5 to 7 business days
-- GBP verification help: free audit; no charge for the verification work if the profile is not verified
+- GBP verification help: free audit; a flat $499 per profile, charged only after Google verifies the profile (no charge if it is not verified)
 - GBP optimization (Map Pack): free geo-grid scan; Map Pack Growth $597/month, month to month; Multi-Location $397 per location per month (3+ locations)
 - Track record: 900+ Google Business Profiles reinstated and verified; 1,500+ profiles optimized; 20+ industries served
 - Ratings: 5.0 on Google (https://maps.app.goo.gl/wWvgJJjzki7kjT8A9, 17 reviews), 5.0 on Clutch (https://clutch.co/profile/zonic-media, 21 reviews), 9 five-star reviews on Trustpilot (https://www.trustpilot.com/review/zonicllc.com)
@@ -61,10 +61,10 @@ Last updated: ${TODAY}
 - How much does Google Business Profile reinstatement cost? A flat $400 per profile, charged only after the profile is reinstated; the audit is free.
 - What if the profile is not reinstated? Under the No Fix, No Charge policy no reinstatement fee is charged.
 - Can a Google Business Profile appeal be filed twice? Google's help page says an appeal can only be submitted once per issue, so the evidence is prepared before filing; after a "Not approved" decision, Google may do an additional review that accepts new evidence. Google charges nothing for the appeal itself.
-- What if verification fails? There is no charge for Zonic Media's verification work if the profile isn't verified.
+- How much does Google Business Profile verification help cost? A flat $499 per profile, charged only after Google verifies it. There is no charge for the verification work if the profile isn't verified.
 - How much does local SEO cost? Foundation is $297 per month ($197 per month billed annually), Growth is $950 per month ($750 per month billed annually) and Authority is $1,500 per month ($1,250 per month billed annually).
 - Is there a contract? Monthly billing is month-to-month with no long-term contract.
-- Where is Zonic Media based? It is a remote-first US agency that works with businesses in every US state; its registered address is 8 The Green, STE B, Dover, DE 19901.
+- Where is Zonic Media based? It is a remote-first agency that works with businesses worldwide; its registered address is 8 The Green, STE B, Dover, DE 19901.
 - How fast is a new website built? Typically 2 to 3 weeks.
 - Which plan includes Google Local Services Ads? LSA account setup and LSA management are part of the Authority plan (see ${SITE}/pricing.md); the ad spend is paid to Google per lead.`;
 

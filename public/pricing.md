@@ -1,6 +1,6 @@
 # Pricing: Zonic Media (zonicllc.com)
 
-Last updated: 2026-11-24
+Last updated: 2026-12-28
 
 All prices are in US dollars, per month unless noted. Plans can be billed monthly or annually; annual billing lowers the monthly price on every plan. There is no long-term contract on monthly billing. Google Ads and Meta Ads spend is paid to the ad platform directly and is not part of the plan price. Human-readable version: https://www.zonicllc.com/pricing
 
@@ -62,12 +62,13 @@ All prices are in US dollars, per month unless noted. Plans can be billed monthl
 
 ## Google Business Profile verification help
 - Free verification audit
+- $499 flat per profile, charged only after Google verifies the profile
 - No charge for the verification work if the profile is not verified
 - Details: https://www.zonicllc.com/services/gmb-verification-help
 
 ## Google Business Profile optimization (Map Pack)
 - Grid Scan & Diagnosis: free, one per business
-- Map Pack Growth: $597/month, month to month, no lock-in (profile build-out, weekly posts, review requests and replies, citation cleanup, monthly geo-grid re-scan and report)
+- Map Pack Growth: $597/month, month to month, no lock-in (profile build-out, weekly posts, review requests and replies, citation cleanup, monthly geo-grid re-scan and report with calls and direction requests)
 - Multi-Location: $397 per location per month (minimum 3 locations)
 - Details: https://www.zonicllc.com/local-seo-google-business-optimization
 

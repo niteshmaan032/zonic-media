@@ -122,3 +122,44 @@ export function buildServiceJsonLd({
     },
   };
 }
+
+/** The services a page sells, for `hasOfferCatalog` on its Service schema.
+    List only services the page itself describes. */
+export function buildOfferCatalog(name: string, services: string[]) {
+  return {
+    "@type": "OfferCatalog",
+    name,
+    itemListElement: services.map((service) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: service },
+    })),
+  };
+}
+
+/** `offers` for pages that show the monthly plans (same prices as
+    PricingPlans: billed monthly, no contract). */
+export function buildPlanOffers(path: string) {
+  return ([297, 950, 1500] as const).map((price) => ({
+    "@type": "Offer",
+    url: `${SITE_URL}${path}#pricing`,
+    priceCurrency: "USD",
+    price,
+    priceSpecification: {
+      "@type": "UnitPriceSpecification",
+      price,
+      priceCurrency: "USD",
+      unitText: "month",
+    },
+  }));
+}
+
+/** `offers` for web design pages: the one-time website price they show. */
+export function buildWebsiteOffer(path: string) {
+  return {
+    "@type": "Offer",
+    url: `${SITE_URL}${path}#pricing`,
+    priceCurrency: "USD",
+    price: 950,
+    description: "One-time website development fee",
+  };
+}

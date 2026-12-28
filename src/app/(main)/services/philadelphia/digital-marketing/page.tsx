@@ -22,6 +22,17 @@
  * philadelphia 260 · digital marketing services philadelphia 260 · internet
  * marketing philadelphia 170 · online marketing philadelphia 110.
  *
+ * 28 Dec 2026 (approved location page plan): the page answers "I have one
+ * budget, where should it go?" (channel table, city or suburbs, storefront
+ * launch list), which keeps it apart from the local SEO page. Email removed
+ * everywhere: Zonic does not offer it.
+ *
+ * 28 Dec 2026 (owner: AI search is a growing service and was only in one
+ * FAQ): AI search service card, "AI search" feature row with its own UI,
+ * hero, description, schema and FAQ. The plan list has no AI line, so the
+ * FAQ no longer says it is part of every plan. The SEM link moved from its
+ * card to the services lead.
+ *
  * Hub structure kept from the live pages: digital-marketing owns the broad
  * "digital marketing agency philadelphia" terms and links down to local-seo,
  * ppc and sem; those link back with narrow anchors only.
@@ -37,6 +48,7 @@ import type {
 import type { HubApp } from "@/components/rd/dfw-kit/hub";
 import {
   buildBreadcrumbJsonLd,
+  buildPlanOffers,
   SITE_URL,
 } from "@/shared/seoSchemas";
 import {
@@ -50,10 +62,11 @@ import {
   FiUsers,
   FiZap,
 } from "react-icons/fi";
+import { RiRobot2Line } from "react-icons/ri";
 import {
+  SiFacebook,
   SiInstagram,
   SiLinkedin,
-  SiMailchimp,
   SiPinterest,
   SiThreads,
   SiTiktok,
@@ -68,7 +81,7 @@ export const metadata: Metadata = {
     absolute: "Digital Marketing Agency Philadelphia | SEO, Ads & Social",
   },
   description:
-    "Philadelphia digital marketing agency for local businesses: Google Maps, SEO, Google Ads, social media and websites run as one plan, month to month. Free audit.",
+    "Philadelphia digital marketing agency for local businesses: social media, Google Ads, SEO, AI search and websites on one budget, month to month.",
   keywords: [
     "digital marketing agency philadelphia",
     "philadelphia digital marketing agency",
@@ -82,6 +95,7 @@ export const metadata: Metadata = {
     "internet marketing philadelphia",
     "online marketing philadelphia",
     "small business marketing philadelphia",
+    "ai search optimization philadelphia",
   ],
   alternates: { canonical: PAGE_PATH },
   // Redesign draft: keep it out of the index until it replaces the live page.
@@ -96,7 +110,7 @@ export const metadata: Metadata = {
     ],
     title: "Philadelphia Digital Marketing Agency | Zonic Media",
     description:
-      "One in-house team for Philadelphia businesses: Google Maps, local SEO, Google Ads, social media and websites, reported in calls and booked jobs.",
+      "One in-house team for Philadelphia businesses: Google Maps, local SEO, AI search, Google Ads, social media and websites, reported in calls and booked jobs.",
     url: PAGE_PATH,
     type: "website",
   },
@@ -116,7 +130,7 @@ const serviceJsonLd = {
   serviceType: "Digital Marketing",
   url: `${SITE_URL}${PAGE_PATH}`,
   description:
-    "Full-service digital marketing for Philadelphia businesses — local SEO and Google Business Profile optimization, Google Ads and paid search, social media, email, content and AI search visibility, and conversion-focused web design, all measured against calls and booked revenue.",
+    "Full-service digital marketing for Philadelphia businesses: social media, Google Ads and paid search, local SEO and Google Business Profile optimization, content and AI search visibility, and conversion-focused web design, all measured against calls and booked jobs.",
   provider: {
     "@type": "Organization",
     "@id": "https://www.zonicllc.com/#organization",
@@ -144,6 +158,7 @@ const serviceJsonLd = {
     "@type": "BusinessAudience",
     name: "Small and mid-size businesses in Philadelphia and the Delaware Valley",
   },
+  offers: buildPlanOffers(PAGE_PATH),
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Philadelphia Digital Marketing Services",
@@ -170,14 +185,14 @@ const serviceJsonLd = {
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
-          name: "Content & AI Search Visibility",
+          name: "AI Search Optimization (GEO and AEO)",
         },
       },
       {
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
-          name: "Email & Lifecycle Marketing",
+          name: "Google Reviews & Reputation",
         },
       },
       {
@@ -196,7 +211,7 @@ const PhilaDigitalFaqs = [
     question:
       "What services does a Philadelphia digital marketing agency offer?",
     answer:
-      "A full-service agency covers every way customers find and choose you: Google Maps and local SEO, Google Ads, social media, your website and reviews. At Zonic Media one in-house team runs those together, so the channels share data and every call or form is traced back to the source that produced it.",
+      "A full-service agency covers every way customers find and choose you: Google Maps and local SEO, AI search, Google Ads, social media, your website and reviews. At Zonic Media one in-house team runs those together, so the channels share data and every call or form is traced back to the source that produced it.",
   },
   {
     question: "What do your Philadelphia marketing plans cost?",
@@ -207,12 +222,12 @@ const PhilaDigitalFaqs = [
     question:
       "Where should a small Philadelphia business start: SEO, ads or social?",
     answer:
-      "Start where your customers already look. If you need calls this month, Google Ads and your Maps profile come first, because they reach people ready to hire. If work is steady and you want cheaper leads over time, lead with local SEO and reviews. Social keeps you remembered between purchases.",
+      "It depends on what you sell. If people call in a hurry, start with Google Ads and reviews. If they choose with their eyes, as with food or a salon, start with Instagram and your Google profile. If they compare for weeks, start with SEO. Prove one channel, then add the next.",
   },
   {
-    question: "Do you work with businesses outside Philadelphia city limits?",
+    question: "Do I need separate marketing for the city and the suburbs?",
     answer:
-      "Yes. Much of our work is in the suburbs: Bucks, Chester, Delaware and Montgomery counties in Pennsylvania, plus Cherry Hill and Camden County in South Jersey. When you serve both city and suburbs, we set up pages and profile service areas so your locations never compete with each other.",
+      "Separate pages and ad areas, yes. A separate brand or website, usually not. We can plan for the city, for Bucks, Chester, Montgomery and Delaware counties in Pennsylvania, and for Cherry Hill and Camden County in South Jersey, with leads from each area counted on their own line.",
   },
   {
     question: "Do you offer social media marketing in Philadelphia?",
@@ -220,25 +235,30 @@ const PhilaDigitalFaqs = [
       "Yes. We plan and post content for Instagram, Facebook, TikTok and LinkedIn, edit short videos from your own footage, answer comments and messages, and run paid social that retargets people who visited your site. Social is reported next to search and ads, so you can see which posts lead to calls.",
   },
   {
-    question: "Do I need a marketing agency located in Philadelphia?",
+    question: "Are you based in Philadelphia?",
     answer:
-      "No. What matters is a plan built around Philadelphia's neighborhoods, suburbs and search habits, and a team you can reach when you need it. We work with Philadelphia clients by phone, email and video, and one monthly report shows the calls and jobs each channel brings in.",
+      "No. Zonic Media is registered in Dover, Delaware, and works remotely with Philadelphia businesses by phone and video. You don't need a marketing agency located in Philadelphia; you need a plan for your part of the city and clear numbers. One monthly report shows the calls and jobs each channel brings in.",
   },
   {
-    question: "Which Philadelphia businesses do you build marketing plans for?",
+    question: "How is this different from hiring you for SEO only?",
     answer:
-      "Service businesses that win work from local searches: home service contractors in the Northeast and the suburbs, dental and medical practices near University City, law firms in Center City, restaurants and shops in Fishtown and East Passyunk, and real estate teams on the Main Line.",
+      "SEO is one channel. This plan decides how much of your budget goes to SEO, ads, social media and your website, then shifts it as results come in. If you already know that Google rankings are what you want, our Philadelphia local SEO service is the simpler choice.",
   },
   {
     question: "What should I ask a marketing firm before hiring it?",
     answer:
-      "Ask who does the work, what the report measures and what you keep if you leave. Good answers are an in-house team, reports built on calls and booked jobs, and you owning your Google Business Profile, website and ad accounts outright. We put all three in writing before any work starts.",
+      "Ask any agency or consultant who does the work, what the report measures and what you keep if you leave. Good answers are an in-house team, reports built on calls and booked jobs, and you owning your Google Business Profile, website and ad accounts outright. We put all three in writing before any work starts.",
   },
   {
     question:
       "Can you help my business show up in ChatGPT and Google AI answers?",
     answer:
-      "Yes, it is part of every plan. AI assistants pull from clear service pages, schema markup, matching business details and review text. We build those so tools like ChatGPT, Gemini and Google AI Overviews can describe and recommend your business when Philadelphians ask for options.",
+      "Yes. AI assistants pull from clear service pages, schema markup, matching business details and review text. We build those so tools like ChatGPT, Gemini and Google AI Overviews can describe and recommend your business when Philadelphians ask for options. Our AI SEO service also tests the questions your buyers ask every month. No agency can promise a mention.",
+  },
+  {
+    question: "Can the city help pay for a new storefront sign?",
+    answer:
+      "Possibly. Philadelphia's Storefront Improvement Program repays up to half of approved costs, including signs and awnings, for businesses on eligible corridors. Apply first and get written approval before any work starts, because work done earlier isn't covered. Check the current rules on the city's website.",
   },
   {
     question: "How will I know the marketing is working?",
@@ -263,7 +283,7 @@ const philaDigitalFaqJsonLd = {
 
 /* ---------------------------------------------------------------- content */
 
-const CHIPS_LABEL = "Growing Philadelphia businesses in";
+const CHIPS_LABEL = "Marketing for Philadelphia businesses in";
 
 const hubLeft: HubApp[] = [
   { icon: SiInstagram, name: "Instagram", tone: "instagram" },
@@ -275,7 +295,7 @@ const hubRight: HubApp[] = [
   { icon: SiLinkedin, name: "LinkedIn", tone: "linkedin" },
   { icon: SiThreads, name: "Threads", tone: "threads" },
   { icon: SiX, name: "X", tone: "tiktok" },
-  { icon: SiMailchimp, name: "Email marketing", tone: "mailchimp" },
+  { icon: SiFacebook, name: "Facebook", tone: "facebook" },
 ];
 
 const data: DelawareData = {
@@ -283,7 +303,9 @@ const data: DelawareData = {
     eyebrow: "",
     h1Start: "Philadelphia Digital Marketing Agency",
     h1Highlight: "Turning Searches and Scrolls Into Customers",
-    sub: "Zonic Media is a digital marketing agency for Philadelphia businesses, from Center City storefronts to Main Line service companies. One in-house team runs your Google Maps profile, SEO, ads, social media and website, and reports every call and booked job.",
+    // Two lines on tablet and desktop (owner, 28 Dec 2026).
+    h1TwoLines: true,
+    sub: "Zonic Media is a digital marketing agency for Philadelphia businesses, from Center City storefronts to Main Line service companies. One in-house team runs your Google Maps profile, SEO, AI search visibility, ads, social media and website, and reports every call and booked job.",
     media: {
       src: "/images/philadelphia/phila-digital/philadelphia-digital-marketing-strategy.webp",
       alt: "Zonic Media strategists planning a Philadelphia digital marketing campaign",
@@ -363,15 +385,25 @@ const data: DelawareData = {
   services: {
     eyebrow: "",
     h2: "Digital Marketing Services for Philadelphia Businesses",
-    lead: "Search, social and your website on one plan, with each Philadelphia lead traced to where it came from.",
+    lead: (
+      <>
+        Search, AI answers, social and your website from one team, with each
+        Philadelphia lead traced to where it came from. Want SEO and paid search
+        planned from one keyword list? See our{" "}
+        <Link href="/services/philadelphia/sem">
+          search engine marketing agency
+        </Link>{" "}
+        page.
+      </>
+    ),
     cards: [
       {
         tone: "blue",
         icon: <FiMapPin aria-hidden="true" />,
         title: "Google Maps & Local SEO",
-        desc: "Rank in the Map Pack and local results across Philly neighborhoods with a strong profile, local pages and steady reviews.",
+        desc: "Show up on the map near your address and in local results, with a complete profile, useful service pages and steady reviews.",
         points: [
-          "Neighborhood and service pages",
+          "Service and area pages",
           "Business Profile worked weekly",
           "Rankings checked by ZIP code",
         ],
@@ -406,16 +438,16 @@ const data: DelawareData = {
       },
       {
         tone: "gold",
-        icon: <FiLayers aria-hidden="true" />,
-        title: "SEO and Ads on One Plan",
-        desc: "Search engine marketing that plans SEO and paid search from one keyword list, so you hold more of page one.",
+        icon: <RiRobot2Line aria-hidden="true" />,
+        title: "AI Search and ChatGPT Visibility",
+        desc: "Help ChatGPT, Gemini and Google AI Overviews understand your business, so they can name it when Philadelphians ask who to call.",
         points: [
-          "Shared keyword plan",
-          "Budget sent to what returns",
-          "Both channels reported together",
+          "Pages that answer real questions",
+          "Schema and matching details",
+          "Buyer questions tested monthly",
         ],
-        href: "/services/philadelphia/sem",
-        link: "Search engine marketing agency",
+        href: "/services/ai-seo-services",
+        link: "AI SEO services",
       },
       {
         tone: "blue",
@@ -450,9 +482,9 @@ const data: DelawareData = {
     h2: "One Report for Search, Ads and Social",
     leads: [
       <>
-        Most agencies report each channel alone, so nobody can say which one
-        booked the job. Our report puts them together: leads by channel, month
-        by month, and what each one cost.
+        When every channel has its own report, nobody can say which one booked
+        the job. Ours puts them together: leads by channel, month by month, and
+        what each one cost.
       </>,
       <>
         Should your Google listing ever be suspended, our{" "}
@@ -521,7 +553,7 @@ const data: DelawareData = {
   },
   showcase: undefined,
   compare: {
-    h2: "Many Vendors vs. One Philly Marketing Partner",
+    h2: "Many Vendors vs. One Marketing Partner",
     lead: "The same budget, spent two different ways.",
     themTitle: "A Patchwork of Vendors",
     themSub: "Why marketing split across agencies stalls",
@@ -535,7 +567,7 @@ const data: DelawareData = {
     usTitle: "Zonic Media Digital Marketing",
     usSub: "One plan, one team, one report",
     us: [
-      "A strategist who knows Philly",
+      "A plan for your part of Philly",
       "Reports tied to calls and jobs",
       "Ad spend paid straight to Google",
       "Work done by our in-house team",
@@ -573,6 +605,8 @@ const data: DelawareData = {
     banner: {
       eyebrow: "",
       h3: "See What Philly Customers See When They Search",
+      // Two lines from 768px (owner, 28 Dec 2026).
+      h3Break: "Customers See",
       p: "We audit your Google profile, website, ads and social against the businesses winning your customers, then send a 90-day plan. No charge and no strings attached.",
       checks: [
         "Visibility gaps across Philly",
@@ -642,6 +676,131 @@ const data: DelawareData = {
 
 const extras: DelawareExtras = {
   kind: "phl-marketing",
+  guides: [
+    {
+      id: "channel",
+      at: "services",
+      layout: "table",
+      h2: "Which Channel Should You Pay for First in Philadelphia?",
+      lead: (
+        <>
+          A plumber in the Northeast needs calls today, so search ads and
+          reviews come first and social can wait. A restaurant on East Passyunk
+          sells with photos, so it starts with Instagram. Pick one main channel,
+          prove it, then add the next. Stuck between two? Read{" "}
+          <Link href="/blog/seo-vs-ppc-philadelphia">
+            SEO or PPC in Philadelphia
+          </Link>
+          .
+        </>
+      ),
+      head: ["Your business", "Pay for this first", "Add this next", "Why"],
+      rows: [
+        [
+          "Home services and contractors",
+          "Search ads and Google reviews",
+          <>
+            Service pages and{" "}
+            <Link href="/services/seo-for-contractors">contractor SEO</Link>
+          </>,
+          "Someone with a leak calls the first company that looks trustworthy.",
+        ],
+        [
+          "Restaurant, café or shop",
+          "Instagram and a complete Google profile",
+          "Local ads for events and offers",
+          "Photos, hours and reviews decide where people go tonight.",
+        ],
+        [
+          "Dental or medical practice",
+          "Google profile and reviews",
+          "Search ads for the treatments you want more of",
+          "New patients read reviews, and good care brings them back.",
+        ],
+        [
+          "Law or accounting firm",
+          "One strong page for each practice area",
+          "Search ads for your best type of case",
+          "People compare a few firms before they pick up the phone.",
+        ],
+        [
+          "New small business",
+          "Google profile and a small search campaign",
+          "SEO, once you know which services sell",
+          "The searches people use show you what to build next.",
+        ],
+      ],
+    },
+    {
+      id: "city-suburbs",
+      at: "band",
+      layout: "cards",
+      h2: "City Customers or Suburban Customers?",
+      lead: "They are two different jobs, so we plan them apart and count them apart. If your budget is small, choose one to start with.",
+      cards: [
+        {
+          title: "Philadelphia itself",
+          body: "City customers often choose a place they can walk to or reach quickly. Your profile, photos, opening hours and reviews do most of the selling, so keep the ads in a tight circle around your door.",
+        },
+        {
+          title: "The Pennsylvania counties",
+          body: "In Bucks, Chester, Montgomery and Delaware County, PA, one company may serve a dozen towns. Pick two or three first, such as Media, Havertown or Upper Darby, and give them their own ads and landing page.",
+        },
+        {
+          title: "South Jersey",
+          body: "Cherry Hill and Camden County are close, but they sit in another state. Keep that budget on its own line in the report. An affordable test is one town, one service and one landing page.",
+        },
+      ],
+    },
+    {
+      id: "storefront",
+      at: "faq",
+      layout: "list",
+      h2: "Marketing a Philly Storefront",
+      lead: (
+        <>
+          A new sign or awning is marketing too. The city&apos;s{" "}
+          <a href="https://www.phila.gov/programs/storefront-improvement-program/">
+            Storefront Improvement Program
+          </a>{" "}
+          repays up to half of approved costs on eligible business corridors, as
+          long as you have written approval before the work begins.
+        </>
+      ),
+      more: [
+        "Once the front looks right, show it everywhere people check before they visit. We line up the photos, posts and profile changes so they all go live in the same week.",
+      ],
+      listTitle: "The week your new front is finished",
+      points: [
+        "New outside and inside photos on your Google profile",
+        "Hours, phone number and entrance details checked",
+        "Before-and-after posts on Instagram and Facebook",
+        "The same photos on your website's home page",
+        "A card at the counter asking every customer for an honest review",
+      ],
+    },
+  ],
+  reading: {
+    title: "Planning a Philadelphia marketing budget",
+    items: [
+      {
+        href: "/blog/seo-vs-ppc-philadelphia",
+        label: "SEO vs PPC: which one your Philly business needs now",
+      },
+      {
+        href: "/blog/google-ads-cost-philadelphia",
+        label: "What Google Ads cost in Philadelphia, by industry",
+      },
+      {
+        href: "/blog/seo-cost-philadelphia",
+        label: "What to expect to pay for SEO in Philadelphia",
+      },
+      {
+        href: "/blog/choose-philadelphia-seo-company",
+        label: "12 questions to ask before you hire an SEO company",
+      },
+    ],
+  },
   aboutTitle: ["Marketing Built", "Around How Philly", "Actually Searches."],
   aboutPhoto: {
     src: "/images/philadelphia/phila-digital/philadelphia-digital-marketing-agency-office.webp",
@@ -663,12 +822,12 @@ const extras: DelawareExtras = {
   pillars: ["#a21caf", "#cffafe", "#fce7f3", "#1e1b4b"],
   features: {
     h2: "Where Philadelphia Customers Find You",
-    lead: "Social, neighborhood search and tracking that follows every lead to a booked job.",
+    lead: "Social, AI answers, neighborhood search and tracking that follows every lead to a booked job.",
     items: [
       {
         label: "Social media",
-        title: "Posts and Reels That Keep You Top of Mind",
-        body: "Most people look a business up on Instagram or Facebook before they call. We plan and publish a steady calendar of posts, reels and offers, then retarget the people who engaged with them.",
+        title: "Social Media, Month by Month",
+        body: "Each month starts with a short plan: what to post, which offer to push and what to film. You send photos and clips from your phone. We edit, write and publish them, answer comments, then report which posts led to messages, calls and visits.",
         points: [
           {
             t: "A monthly calendar",
@@ -689,21 +848,55 @@ const extras: DelawareExtras = {
         ui: "social",
       },
       {
+        label: "AI search",
+        title: "AI Search Optimization for Philadelphia Businesses",
+        body: (
+          <>
+            More people now ask ChatGPT, Gemini or Google&apos;s AI which
+            company to call. This work, also called{" "}
+            <Link href="/services/generative-engine-optimization">
+              generative engine optimization (GEO)
+            </Link>{" "}
+            or answer engine optimization (AEO), gives those tools clear facts
+            to repeat: what you do, which neighborhoods you serve and what
+            customers say about you.
+          </>
+        ),
+        points: [
+          {
+            t: "Answer-first pages",
+            d: "Each service explained in the first lines.",
+          },
+          {
+            t: "Matching details",
+            d: "The same facts on your site, profile and listings.",
+          },
+          { t: "Fresh reviews", d: "Recent proof that AI tools can read." },
+          {
+            t: "Monthly tests",
+            d: "Your buyers' questions, asked again each month.",
+          },
+        ],
+        href: "/services/ai-seo-services",
+        link: "See our AI SEO services",
+        ui: "phl-ai",
+      },
+      {
         label: "Neighborhoods",
         title: "Marketing Aimed at Your Best Neighborhoods",
         body: "A customer in Fishtown and one in Northeast Philly search differently. We find where your best jobs come from, then point pages, ads and profile updates at those areas first.",
         points: [
           {
             t: "Area pages",
-            d: "Written for each neighborhood you serve.",
+            d: "Built where you have real work to show.",
           },
           {
             t: "Weighted ads",
-            d: "More budget on your best ZIP codes.",
+            d: "More budget where your best jobs are.",
           },
           {
             t: "Local reviews",
-            d: "Requests that mention the job and area.",
+            d: "Every customer asked, in their own words.",
           },
           { t: "Leads by area", d: "See which neighborhoods send work." },
         ],
@@ -729,11 +922,11 @@ const extras: DelawareExtras = {
   },
   platforms: {
     h2: "Social Channels Where Philly Customers Spend Time",
-    lead: "Your customers move between Instagram, TikTok, YouTube and LinkedIn all day. We keep your business active and consistent on the apps that suit it, with posts that send people back to book.",
+    lead: "You don't need every app. We pick the two or three that suit your trade, such as Instagram for food and shops or LinkedIn for professional firms, and keep each one active with posts that lead people to book.",
     left: hubLeft,
     right: hubRight,
     leftLabel: "Social and video",
-    rightLabel: "Professional, news and email",
+    rightLabel: "Community, professional and news",
     centerIcon: <FiUsers aria-hidden="true" />,
     centerTitle: "Your brand",
     centerSub: "one voice everywhere",
@@ -758,7 +951,7 @@ const extras: DelawareExtras = {
   darkUi: "channels",
   scoreStyle: "delta",
   noGrow: true,
-  reviewsTitle: "Trusted by Philly Business Owners",
+  reviewsTitle: "Reviews From Business Owners",
   contact: {
     before: "Ready to Grow",
     after: "Across Philadelphia?",

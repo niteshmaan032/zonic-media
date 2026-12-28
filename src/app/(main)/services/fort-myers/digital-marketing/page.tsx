@@ -19,8 +19,8 @@
  * electrician SEO queries for Fort Myers and Cape Coral.
  *
  * Rules: the hub owns the Florida-wide terms; no other city's terms here
- * (Naples is saved for its own page and isn't mentioned). Storm recovery
- * is written about plainly, with no figures. Fresh wording only;
+ * (Naples is saved for its own page and isn't mentioned). 28 Dec 2026:
+ * storm theme removed, contractor section and local FAQs added. Fresh wording only;
  * company-wide verified numbers only; no Fort Myers office is implied (we
  * serve Lee County remotely).
  */
@@ -33,7 +33,12 @@ import type {
   DelawareExtras,
 } from "@/components/rd/delaware/types";
 import type { HubApp } from "@/components/rd/dfw-kit/hub";
-import { buildBreadcrumbJsonLd, SITE_URL } from "@/shared/seoSchemas";
+import {
+  buildBreadcrumbJsonLd,
+  buildOfferCatalog,
+  buildPlanOffers,
+  SITE_URL,
+} from "@/shared/seoSchemas";
 import {
   FiBarChart2,
   FiKey,
@@ -63,11 +68,10 @@ import {
 const PAGE_PATH = "/services/fort-myers/digital-marketing";
 const HUB_PATH = "/services/florida/digital-marketing";
 
-const TITLE =
-  "Digital Marketing Fort Myers | Lee County Marketing Agency";
+const TITLE = "Digital Marketing Fort Myers | Lee County Marketing Agency";
 
 const DESCRIPTION =
-  "Fort Myers digital marketing agency for Lee County businesses: local SEO, Google Ads, web design and AI search, timed to season and storm repairs.";
+  "Fort Myers digital marketing agency for Lee County businesses: local SEO, Google Ads, web design and AI search, planned around winter season.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -101,7 +105,7 @@ export const metadata: Metadata = {
     ],
     title: TITLE,
     description:
-      "Maps, SEO, ads, websites and AI search for Fort Myers and Cape Coral companies, planned city by city and around the repair work storms leave.",
+      "Maps, SEO, ads, websites and AI search for Fort Myers and Cape Coral companies, planned city by city and around the winter season.",
     url: PAGE_PATH,
     type: "website",
   },
@@ -138,6 +142,15 @@ const serviceJsonLd = {
     "@type": "BusinessAudience",
     name: "Small and mid-size businesses in Fort Myers and Lee County",
   },
+  offers: buildPlanOffers(PAGE_PATH),
+  hasOfferCatalog: buildOfferCatalog("Fort Myers Digital Marketing Services", [
+    "Local SEO and Google Maps",
+    "Google Ads and Local Services Ads",
+    "Web Design",
+    "Social Media Marketing",
+    "AI Search Optimization",
+    "Google Business Profile Reinstatement",
+  ]),
 };
 
 const FmDmFaqs = [
@@ -154,7 +167,7 @@ const FmDmFaqs = [
   {
     question: "Which Lee County communities do you serve?",
     answer:
-      "Fort Myers, Cape Coral, Estero, Bonita Springs, Lehigh Acres, North Fort Myers, Fort Myers Beach, Sanibel, Pine Island and the rest of the county. Every city you serve gets its own targeting, its own page on your site and its own line in the report.",
+      "Fort Myers, Cape Coral, Estero, Bonita Springs, Lehigh Acres, North Fort Myers, Fort Myers Beach, Sanibel, Pine Island and the rest of the county. Each one gets its own targeting and its own line in the report, and a page on your site once you have work there to show.",
   },
   {
     question: "Will you handle Fort Myers SEO as well as ads?",
@@ -162,19 +175,24 @@ const FmDmFaqs = [
       "Yes. Plenty of owners first look for an SEO company in Fort Myers, and we do that work in full: Business Profile fixes, local SEO, page edits and citations. Ads, reviews and your website sit in the same plan, so paid clicks and rankings help each other.",
   },
   {
-    question: "How should contractors market during storm recovery?",
+    question: "Should a Cape Coral contractor target Fort Myers too?",
     answer:
-      "Calmly and honestly. Homeowners rebuilding after a storm want a licensed crew that answers the phone, explains the work and keeps appointments. We keep your hours and services current, publish clear repair pages, ask finished customers for reviews and steer ads toward the repairs people are searching for, with no pressure-sales copy.",
+      "Yes, if your crews already go there. Give Fort Myers its own page and its own tracking, because map results change with distance and a Cape Coral address will not show as high across the river. Compare booked jobs from each side after a few months, then decide where the next dollar goes.",
+  },
+  {
+    question: "How do I win Lee County jobs without the lowest price?",
+    answer:
+      "Make it easy to trust you before the estimate. Show your license number, recent photos from Cape Coral, Estero or Bonita Springs, and honest reviews that customers write in their own words. Say who does the work and when you can start. Owners comparing quotes often choose the crew that answered their questions first.",
   },
   {
     question: "When should a Fort Myers business get ready for season?",
     answer:
-      "Before October. Winter residents return through the fall and spring training fills February and March with visitors, so offers, ads and Google posts need to be running ahead of them. We raise budgets through the winter and use the quieter summer for SEO and site work.",
+      "Before October. Winter residents return through the fall and spring training fills February and March with visitors, so offers, ads and Google posts need to be running ahead of them. We raise budgets through the winter and use the quieter summer for SEO and site work. If a storm brings repair work, we move budget toward it for those weeks, then move it back.",
   },
   {
     question: "Do you offer web design for Fort Myers businesses?",
     answer:
-      "Yes. Our builds put the call button and an estimate form with photo upload on every phone screen, add a page for each Lee County city you serve and include a storm notice you can switch on in minutes. A typical build goes live within two to three weeks.",
+      "Yes. Our builds put the call button and an estimate form with photo upload on every phone screen, keep your license number easy to find and give your main Lee County cities their own pages. A typical build goes live within two to three weeks.",
   },
   {
     question: "Can you help pool and electrical companies in Cape Coral?",
@@ -182,9 +200,10 @@ const FmDmFaqs = [
       "Yes. Cape Coral is full of backyard pools and newer homes, so pool and electrical contractors have plenty to compete for. We build Cape Coral pages, set the right profile categories and run ads on the jobs you want more of, from heater installs to panel upgrades.",
   },
   {
-    question: "How do I get my Fort Myers business named in ChatGPT answers?",
+    question:
+      "Is there an affordable plan for a one-truck business in Lee County?",
     answer:
-      "Give AI assistants consistent facts and clear answers to quote. We match your name, address, phone and services everywhere, put direct answers near the top of your pages, add schema and ask for reviews that name the work and the town, then check ChatGPT, Gemini and Google’s AI Overviews each month.",
+      "Yes. The $297 plan suits a small business that needs the basics done well: the Google profile, listings and reviews. Pick one city and one service to start with, such as pool heaters in Cape Coral, and add ads or more pages when the calendar has room for more jobs.",
   },
 ];
 
@@ -223,7 +242,7 @@ const data: DelawareData = {
     eyebrow: "",
     h1Start: "Fort Myers Digital Marketing Agency",
     h1Highlight: "for Lee County Businesses",
-    sub: "From canal homes in Cape Coral to new builds in Lehigh Acres, Lee County customers search before they call. Zonic Media puts your business first on Google Maps, in Google Ads and in AI answers, with campaigns timed to season and to storm repairs.",
+    sub: "From canal homes in Cape Coral to new builds in Lehigh Acres, Lee County customers search before they call. Zonic Media helps them find you on Google Maps, in Google Ads and in AI answers, with campaigns timed to season.",
     media: { src: "", alt: "" },
     floatA: { strong: "", text: "" },
     floatB: { strong: "", text: "" },
@@ -257,7 +276,7 @@ const data: DelawareData = {
   },
   about: {
     eyebrow: "Digital marketing in Fort Myers",
-    h2Start: "Snowbirds, Storms and Canal Homes.",
+    h2Start: "Snowbirds, New Builds and Canal Homes.",
     h2Highlight: "One Lee County Plan.",
     leads: [
       <>
@@ -309,7 +328,7 @@ const data: DelawareData = {
         tone: "blue",
         icon: <FiMapPin aria-hidden="true" />,
         title: "Fort Myers SEO and Google Maps Visibility",
-        desc: "Every Business Profile field filled in, a page per city and new reviews each week, so you climb into the top three from McGregor Boulevard to Del Prado.",
+        desc: "Every Business Profile field filled in, pages for the cities where you have finished work and a steady flow of reviews, from McGregor Boulevard to Del Prado.",
         points: [
           "Categories and services set right",
           "Map positions checked by city",
@@ -322,10 +341,10 @@ const data: DelawareData = {
         tone: "gold",
         icon: <FiTarget aria-hidden="true" />,
         title: "PPC in Fort Myers, Aimed at Your ZIP Codes",
-        desc: "Paid search, call-only ads and Local Services Ads shown only in the Lee County areas you serve, and paused when nobody can pick up.",
+        desc: "Search ads with a call button and Local Services Ads, shown only in the Lee County areas you serve and paused when nobody can pick up.",
         points: [
           "Ads split by city and ZIP",
-          "Call ads for trade crews",
+          "A call button for trade crews",
           "No markup on what you spend",
         ],
         href: "/services/florida/ppc",
@@ -348,7 +367,7 @@ const data: DelawareData = {
         points: [
           "Estimate forms with photos",
           "A page for each city",
-          "Storm notice ready to switch on",
+          "License number easy to find",
         ],
         href: "/services/florida/web-design",
         link: "Florida website builds",
@@ -383,7 +402,7 @@ const data: DelawareData = {
         tone: "gold",
         icon: <MdOutlineVerifiedUser aria-hidden="true" />,
         title: "Reviews, Listings and Suspension Help",
-        desc: "Texts that ask happy customers for a Google review, replies written in your voice and help getting a suspended listing back, with 900+ reinstated so far.",
+        desc: "A text asking every customer for an honest Google review, replies written in your voice and help getting a suspended listing back, with 900+ reinstated so far.",
         points: [
           "Review texts after each job",
           "Replies ready for approval",
@@ -399,9 +418,10 @@ const data: DelawareData = {
     h2: "Find Out Which Lee County Cities Bring Jobs",
     leads: [
       <>
-        Cape Coral might fill your schedule while Lehigh Acres clicks rarely
-        turn into work. Your report sorts every call, form and message by city
-        and stage, so spending follows the towns that hire you.
+        A dock builder may live on Cape Coral calls while an electrician earns
+        more from the new homes in Lehigh Acres. Your report sorts every call,
+        form and message by city and stage, so next month’s spending follows the
+        towns that hire you.
       </>,
       <>
         Run a specialist crew? See our{" "}
@@ -455,7 +475,7 @@ const data: DelawareData = {
       {
         tag: "Weeks 2–4",
         title: "Match Services to Cities and Seasons",
-        desc: "Each service gets the Lee County cities where it sells best, with budgets set for season and the storm months.",
+        desc: "Each service gets the Lee County cities where it sells best, with more budget for the winter months and less for the quiet part of summer.",
       },
       {
         tag: "Weekly",
@@ -497,7 +517,7 @@ const data: DelawareData = {
       "Targeting city by city",
       "Missed calls get a text back",
       "Reminders on every open estimate",
-      "Budgets that follow season and storms",
+      "Budgets that follow season",
       "Month to month, leave anytime",
     ],
     scoreTitle: "Sample Fort Myers Scorecard",
@@ -505,7 +525,7 @@ const data: DelawareData = {
     scoreRows: [
       { label: "City page coverage", before: 20, after: 86 },
       { label: "Estimate follow-up", before: 26, after: 92 },
-      { label: "Storm-season readiness", before: 34, after: 84 },
+      { label: "Ready for season", before: 34, after: 84 },
       { label: "AI answer mentions", before: 10, after: 66 },
     ],
   },
@@ -537,7 +557,7 @@ const data: DelawareData = {
         "Missed calls spotted",
         "Local rivals compared",
         "City page gaps listed",
-        "A season and storm plan",
+        "A plan for season",
       ],
       cta: "Request My Fort Myers Audit",
       audit: {
@@ -577,7 +597,7 @@ const data: DelawareData = {
   faqs: {
     eyebrow: "",
     h2: "Fort Myers Digital Marketing, Answered",
-    lead: "Pricing, coverage, season, storm recovery and AI search, in plain words.",
+    lead: "Pricing, Cape Coral, contractor jobs and season, in plain words.",
     cta: "",
     items: FmDmFaqs,
   },
@@ -600,11 +620,90 @@ const data: DelawareData = {
 
 const extras: DelawareExtras = {
   kind: "fl-fort-myers",
+  guides: [
+    {
+      id: "lee-contractors",
+      at: "services",
+      layout: "table",
+      h2: "Marketing for Cape Coral and Lee County Contractors",
+      lead: (
+        <>
+          Owners of canal homes and new builds have a short list of questions
+          for every crew. Answer them on the page and the call gets easier. Put
+          your license number there too:{" "}
+          <a href="http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0489/Sections/0489.119.html">
+            Florida law
+          </a>{" "}
+          requires it in a contractor’s advertising. Your licensing board can
+          confirm the wording.
+        </>
+      ),
+      head: [
+        "Trade",
+        "What the owner checks first",
+        "What we put in front of them",
+      ],
+      rows: [
+        [
+          "Pool companies",
+          "Do you do weekly service, leaks and heaters, or only one of them?",
+          "A page for each job, with photos of pools you look after and the areas your route covers",
+        ],
+        [
+          "Dock and boat lift builders",
+          "Have you built on a canal before, and who handles the permit?",
+          "Finished docks, the permit steps in plain words and an estimate form that takes photos",
+        ],
+        [
+          "Lanai screen crews",
+          "Can you replace a few panels, or does the whole cage have to go?",
+          "Re-screening and new enclosures on separate pages, with separate ads",
+        ],
+        [
+          "Electricians",
+          "Are you licensed for a panel upgrade, dock power or a car charger?",
+          "License number beside the call button and one page per type of job",
+        ],
+      ],
+    },
+  ],
+  reading: {
+    title: "Useful pages for Lee County trades",
+    items: [
+      {
+        href: "/services/seo-for-contractors",
+        label: "SEO for contractors: what we work on first",
+      },
+      {
+        href: "/services/industry/local-seo-for-pool-service-companies",
+        label: "Local SEO for pool service companies",
+      },
+      {
+        href: "/services/electrical-website-design",
+        label: "Website design for electricians",
+      },
+      {
+        href: "/services/window-and-door-website-design",
+        label: "Websites for window and door installers",
+      },
+    ],
+  },
   heroChips: {
     label: "Lee County municipalities",
-    items: ["Fort Myers", "Cape Coral", "Bonita Springs", "Estero", "Sanibel", "Fort Myers Beach"],
+    items: [
+      "Fort Myers",
+      "Cape Coral",
+      "Bonita Springs",
+      "Estero",
+      "Sanibel",
+      "Fort Myers Beach",
+    ],
   },
-  aboutTitle: ["Snowbirds, Storms", "and Canal Homes.", "One Lee County Plan."],
+  aboutTitle: [
+    "Snowbirds, New Builds",
+    "and Canal Homes.",
+    "One Lee County Plan.",
+  ],
   // Owner photo (19 Nov 2026); the crop keeps the wall sign in view on
   // phones, where the box is narrower than the photo.
   aboutPhoto: {
@@ -630,23 +729,23 @@ const extras: DelawareExtras = {
     h2: "Built for How Fort Myers Hires",
     lead: (
       <>
-        Repairs that run for months, estimates that need chasing and five cities
-        with their own searches. Here’s what we do about each one.
+        Home projects done one step at a time, estimates that need chasing and
+        five cities with their own searches. Here’s what we do about each one.
       </>
     ),
     items: [
       {
-        label: "Storm recovery",
-        title: "Storm Recovery Demand, Tracked Month by Month",
+        label: "Repair demand",
+        title: "Roofs, Lanai Screens and Pools, Tracked by Month",
         body: (
           <>
-            Since Hurricane Ian, many Lee County homeowners have repaired in
-            stages: roofs first, then lanai screens, pools and yards. We follow
-            which repairs are rising near you, move your{" "}
+            A Lee County homeowner who starts with the roof often moves on to
+            the lanai screens, the pool and then the yard. We follow which of
+            those searches is rising near you, move your{" "}
             <Link href="/services/google-ads" className="phl-inline-link">
               Google Ads management
             </Link>{" "}
-            and Google posts toward them, and ease off as the work winds down.
+            and Google posts toward it, and ease off as the work winds down.
           </>
         ),
         points: [
@@ -665,8 +764,8 @@ const extras: DelawareExtras = {
         body: (
           <>
             Contractor digital marketing in Fort Myers only pays off when leads
-            become signed jobs. Every inquiry moves from inspection to estimate
-            to booked, with reminder texts and photo recaps before a quote goes
+            become signed jobs. Every inquiry moves from visit to estimate to
+            booked, with reminder texts and photo recaps before a quote goes
             cold. It suits{" "}
             <Link
               href="/services/window-and-door-marketing-agency"
@@ -685,7 +784,7 @@ const extras: DelawareExtras = {
           </>
         ),
         points: [
-          { t: "Three-stage pipeline", d: "Inspection, estimate, booked." },
+          { t: "Three-stage pipeline", d: "Visit, estimate, booked." },
           { t: "Reminder texts", d: "Sent before quotes go cold." },
           { t: "Missed-call text-back", d: "Every caller hears back." },
           { t: "Source on every job", d: "See which ads sign work." },
@@ -701,8 +800,9 @@ const extras: DelawareExtras = {
           <>
             Cape Coral owners ask about canal-front pools and docks, Estero and
             Bonita Springs residents look for help near their communities, and
-            Lehigh Acres has streets of newer homes. Each city gets its own page
-            with local photos, reviews and answers, tied to your{" "}
+            Lehigh Acres has streets of newer homes. Each city where you have
+            jobs to show gets its own page with local photos, reviews and
+            answers, tied to your{" "}
             <Link
               href="/local-seo-google-business-optimization"
               className="phl-inline-link"
@@ -742,7 +842,7 @@ const extras: DelawareExtras = {
     compareLead: "Every feature, side by side.",
     addOnsTitle: "Add-Ons for Busy Lee County Seasons",
     addOnsLead:
-      "Add cities, landing pages or storm-season campaigns when you need them.",
+      "Add cities, landing pages or winter campaigns when you need them.",
     customTitle: "Crews in several Lee County cities?",
     customText: "We’ll plan each location and the cities it covers.",
   },

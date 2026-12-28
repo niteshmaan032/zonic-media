@@ -195,7 +195,7 @@ export function LoadWaterfallUi() {
 const BRIEF: [string, string][] = [
   ["Goal", "More booked consultations"],
   ["Customers", "Brooklyn and Queens homeowners"],
-  ["Must-haves", "Booking and Spanish pages"],
+  ["Must-haves", "Booking and service pages"],
   ["Measured by", "Calls, forms and bookings"],
 ];
 

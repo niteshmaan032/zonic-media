@@ -1,14 +1,12 @@
 import type { CSSProperties, ReactNode } from "react";
 import {
   FiBarChart2,
-  FiCalendar,
   FiCheck,
-  FiChevronLeft,
   FiDroplet,
   FiFlag,
   FiLayout,
-  FiMoreHorizontal,
   FiNavigation,
+  FiPhone,
   FiPlus,
   FiRepeat,
   FiSearch,
@@ -28,7 +26,7 @@ import "./flSarasota.css";
    service requests as water levels across Sarasota and Manatee, a page
    builder for Lakewood Ranch villages), the four process steps (Map Pack
    stops along US 41, the season runway, the week's log, leads by town),
-   the welcome-back email phone, stacked monthly lead bars with the season
+   the season Google post phone, stacked monthly lead bars with the season
    band on the dark card and the sun-arc scorecard. Illustrations: "Your
    Company", first names, relative values, positions and statuses only; no
    prices or client figures. Palette: the page's pillars (Gulf gold, Gulf
@@ -94,7 +92,7 @@ const ARRIVE_LINE = smooth([
 const SNOW_PLAYS: { m: number; t: string; when: string }[] = [
   { m: 0, t: "Profile and offers refreshed", when: "Late Aug" },
   { m: 1, t: "Ads for searchers still up north", when: "Sep" },
-  { m: 2, t: "Welcome-back email to past clients", when: "Oct" },
+  { m: 2, t: "Google post: season dates open", when: "Oct" },
   { m: 7, t: "Review asks before they fly home", when: "Mar" },
 ];
 
@@ -427,7 +425,7 @@ function VillagePagesUi() {
         </div>
       </div>
       <ul className="tw:mt-3 tw:flex tw:flex-wrap tw:gap-x-3 tw:gap-y-1.5 tw:text-[11px] tw:font-medium">
-        {["FAQ schema", "Map embed", "Linked from profile"].map((c, i) => (
+        {["Clear answers", "Map embed", "Linked from profile"].map((c, i) => (
           <li key={c} className="tw:flex tw:items-center tw:gap-1.5">
             <i
               className="tw:grid tw:size-4 tw:place-items-center tw:rounded-full tw:text-white"
@@ -460,7 +458,7 @@ const RUNWAY: string[] = [
   "Profile fixed",
   "Town ad groups",
   "Village pages",
-  "Email list ready",
+  "Fall post ready",
 ];
 
 const WEEK_LOG: { d: string; t: string }[] = [
@@ -627,45 +625,38 @@ function sarasotaStepUis(process: DelawareData["process"]): ReactNode[] {
 
 /* ---------------------------------------------------------- journey */
 
-const SLOTS_OCT = ["Tue Oct 7", "Thu Oct 9", "Mon Oct 13"];
+const SEASON_JOBS = ["Heater check", "Weekly care", "Leak check"];
 
-/** A welcome-back email from a pool company to a returning winter
-    resident: a sunset header, three startup visits to pick from and the
-    booking it brings in. Decorative (the frame is aria-hidden). */
-function WelcomeBackPhone() {
+/** A pool company's Google Business Profile on a phone, open at its
+    season post: a sunset header, the jobs with open dates and the call the
+    post brings in. Decorative (the frame is aria-hidden). */
+function SeasonPostPhone() {
   return (
     <PhoneFrame>
       <div className="tw:absolute tw:inset-0 tw:flex tw:flex-col tw:bg-white tw:pt-[38px] tw:text-(--ink)">
-        <div className="tw:flex tw:items-center tw:justify-between tw:px-3 tw:pt-1 tw:pb-2 tw:text-[12px]">
+        <div className="tw:mx-3 tw:mt-1 tw:flex tw:items-center tw:gap-2 tw:rounded-full tw:bg-(--panel) tw:px-3 tw:py-1.5 tw:text-[11px] tw:font-medium">
+          <span className="tw:truncate">pool service lakewood ranch</span>
+          <FiSearch className="tw:ml-auto tw:flex-none tw:text-(--muted)" />
+        </div>
+        <div className="tw:mt-2.5 tw:flex tw:items-center tw:gap-2 tw:px-3.5">
           <span
-            className="tw:flex tw:items-center tw:gap-0.5 tw:font-semibold"
-            style={{ color: GULF }}
+            className="tw:grid tw:size-8 tw:flex-none tw:place-items-center tw:rounded-full tw:text-[12px] tw:font-bold tw:text-white"
+            style={{ background: GOLD }}
           >
-            <FiChevronLeft className="tw:size-4" /> Inbox
+            Y
           </span>
-          <FiMoreHorizontal className="tw:size-4 tw:text-(--muted)" />
-        </div>
-        <div className="tw:px-3.5">
-          <b className="tw:block tw:text-[15px]/[1.25] tw:tracking-[-0.01em]">
-            Welcome back to Sarasota, Linda
-          </b>
-          <span className="tw:mt-2 tw:flex tw:items-center tw:gap-2">
-            <span
-              className="tw:grid tw:size-7 tw:flex-none tw:place-items-center tw:rounded-full tw:text-[11px] tw:font-bold tw:text-white"
-              style={{ background: GOLD }}
-            >
-              Y
-            </span>
-            <span className="tw:min-w-0 tw:leading-tight">
-              <b className="tw:block tw:text-[11.5px]">Your Company</b>
-              <span className="tw:text-[10px] tw:text-(--muted)">
-                to Linda · Oct 1
-              </span>
+          <span className="tw:min-w-0 tw:leading-tight">
+            <b className="tw:block tw:text-[13px]">Your Company</b>
+            <span className="tw:text-[10px] tw:text-(--muted)">
+              Pool cleaning service · Open now
             </span>
           </span>
         </div>
+        <span className="tw:mx-3.5 tw:mt-3 tw:text-[11px] tw:font-semibold">
+          Update from the owner · Oct 1
+        </span>
         <span
-          className="tw:relative tw:mx-3.5 tw:mt-3 tw:block tw:h-[96px] tw:flex-none tw:overflow-hidden tw:rounded-[14px]"
+          className="tw:relative tw:mx-3.5 tw:mt-2 tw:block tw:h-[96px] tw:flex-none tw:overflow-hidden tw:rounded-[14px]"
           style={{
             background: `linear-gradient(180deg, #fde68a 0%, #fbcfe8 52%, #7dd3fc 53%, ${GULF} 100%)`,
           }}
@@ -700,48 +691,27 @@ function WelcomeBackPhone() {
             />
           </svg>
           <span className="tw:absolute tw:bottom-2 tw:left-2.5 tw:rounded-full tw:bg-white/90 tw:px-2 tw:py-0.5 tw:text-[10px] tw:font-semibold">
-            Season visits are open
+            Season dates are open
           </span>
         </span>
         <p className="tw:mx-3.5 tw:mt-3 tw:text-[11.5px]/[1.4]">
-          Hi Linda, we can open and balance your pool the week you get in. Pick
-          a startup visit:
+          Back in Sarasota for the winter? We have open dates this month for:
         </p>
-        <span className="tw:mx-3.5 tw:mt-2 tw:grid tw:grid-cols-3 tw:gap-1.5 tw:text-center tw:text-[10.5px] tw:font-semibold">
-          {SLOTS_OCT.map((s, i) =>
-            i === 1 ? (
-              <span key={s} className="tw:grid">
-                <span
-                  className="tw:col-start-1 tw:row-start-1 tw:rounded-[10px] tw:border tw:border-(--line) tw:py-1.5"
-                  style={run("de-swap-a2")}
-                >
-                  {s}
-                </span>
-                <span
-                  className="tw:col-start-1 tw:row-start-1 tw:rounded-[10px] tw:border tw:border-transparent tw:py-1.5 tw:text-white"
-                  style={{ background: BANYAN, ...run("de-swap-b2") }}
-                >
-                  {s}
-                </span>
-              </span>
-            ) : (
-              <span
-                key={s}
-                className="tw:rounded-[10px] tw:border tw:border-(--line) tw:py-1.5"
-              >
-                {s}
-              </span>
-            ),
-          )}
+        <span className="tw:mx-3.5 tw:mt-2 tw:grid tw:grid-cols-3 tw:gap-1.5 tw:text-center tw:text-[10px] tw:font-semibold">
+          {SEASON_JOBS.map((t) => (
+            <span
+              key={t}
+              className="tw:rounded-[10px] tw:border tw:border-(--line) tw:py-1.5"
+            >
+              {t}
+            </span>
+          ))}
         </span>
         <span
           className="tw:mx-3.5 tw:mt-2.5 tw:flex tw:items-center tw:justify-center tw:gap-1.5 tw:rounded-full tw:py-2 tw:text-[11.5px] tw:font-semibold tw:text-white"
           style={{ background: GOLD }}
         >
-          <FiCalendar className="tw:size-3.5" /> Book my startup visit
-        </span>
-        <span className="tw:mx-3.5 tw:mt-2.5 tw:text-[11px] tw:text-(--muted)">
-          See you this season, Maria
+          <FiPhone className="tw:size-3.5" /> Call now
         </span>
         <div
           className="tw:absolute tw:inset-x-3 tw:bottom-4 tw:z-2 tw:flex tw:items-center tw:gap-2.5 tw:rounded-[14px] tw:bg-white tw:px-3 tw:py-2.5 tw:[box-shadow:var(--lift)]"
@@ -751,8 +721,8 @@ function WelcomeBackPhone() {
             <FiCheck className="tw:size-4 tw:[stroke-width:3]" />
           </span>
           <span className="tw:min-w-0 tw:text-[11px]/[1.3]">
-            <b className="tw:block">Booked from the email</b>
-            Thu Oct 9 · Lakewood Ranch
+            <b className="tw:block">Heater check booked</b>
+            Call from Google · Lakewood Ranch
           </span>
         </div>
       </div>
@@ -1050,7 +1020,7 @@ export const sarasotaUi: FlCityUi = {
   Feature1: SnowbirdPlannerUi,
   Feature2: PoolRequestsUi,
   Feature3: VillagePagesUi,
-  Phone: WelcomeBackPhone,
+  Phone: SeasonPostPhone,
   DarkUi: SeasonLeadsUi,
   Score: SunArcScore,
   stepUis: sarasotaStepUis,

@@ -288,7 +288,7 @@ const FEED: {
   {
     src: "fb",
     kind: "Post",
-    post: "Pre-storm palm trimming",
+    post: "Palm trimming before summer",
     msg: "Could you come out this week?",
     done: "Trim scheduled",
     n: 2,

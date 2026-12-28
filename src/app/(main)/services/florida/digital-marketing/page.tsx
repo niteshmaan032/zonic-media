@@ -19,7 +19,8 @@
  * the city pages as each goes live (owner builds them one at a time). City
  * names appear in the copy, never in the title or H1, so the city pages own
  * them. Fresh wording only; company-wide verified numbers only; no Florida
- * office is implied (we serve Florida remotely).
+ * office is implied (we serve Florida remotely). 28 Dec 2026: storm themes
+ * removed; agency checklist, region table and first-90-days sections added.
  */
 
 import type { Metadata } from "next";
@@ -30,7 +31,12 @@ import type {
   DelawareExtras,
 } from "@/components/rd/delaware/types";
 import type { HubApp } from "@/components/rd/dfw-kit/hub";
-import { buildBreadcrumbJsonLd, SITE_URL } from "@/shared/seoSchemas";
+import {
+  buildBreadcrumbJsonLd,
+  buildOfferCatalog,
+  buildPlanOffers,
+  SITE_URL,
+} from "@/shared/seoSchemas";
 import {
   FiBarChart2,
   FiCalendar,
@@ -62,7 +68,7 @@ const PAGE_PATH = "/services/florida/digital-marketing";
 const TITLE = "Florida Digital Marketing Agency | Digital Marketing in Florida";
 
 const DESCRIPTION =
-  "Florida digital marketing agency for local businesses: Google Maps, Google Ads, AI search and websites planned around Florida's regions, seasons and storms.";
+  "Florida digital marketing agency for local businesses: Google Maps, Google Ads, AI search and websites planned around Florida's regions and seasons.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -126,6 +132,15 @@ const serviceJsonLd = {
     "@type": "BusinessAudience",
     name: "Small and mid-size businesses across Florida",
   },
+  offers: buildPlanOffers(PAGE_PATH),
+  hasOfferCatalog: buildOfferCatalog("Florida Digital Marketing Services", [
+    "Google Ads Management",
+    "Local SEO and Google Maps Rankings",
+    "AI Search Optimization",
+    "Website Design",
+    "Review and Listing Management",
+    "Lead Tracking and Reporting",
+  ]),
 };
 
 const FlDmFaqs = [
@@ -138,7 +153,7 @@ const FlDmFaqs = [
     question:
       "What does a Florida digital marketing agency do for a local business?",
     answer:
-      "It puts you in front of people already searching for what you sell and makes calling you the easy choice. In practice that means a top-three Google Maps spot where you work, Google Ads on high-intent searches, visibility in AI answers and a website that books, all tracked to real leads.",
+      "It puts you in front of people already searching for what you sell and makes calling you the easy choice. In practice that means better Google Maps rankings near your address, Google Ads on high-intent searches, clear facts for AI answers and a website that books, all tracked to real leads.",
   },
   {
     question: "Which parts of Florida do you work in?",
@@ -151,9 +166,19 @@ const FlDmFaqs = [
       "By September. Seasonal residents start searching for services and appointments as they arrive in October, so ads, Google posts and offers should already be live. We raise budgets through the winter months and use the quieter summer to build SEO.",
   },
   {
-    question: "Can you run storm-response ads during hurricane season?",
+    question: "Who owns my ad account, website and Google profile if I leave?",
     answer:
-      "Yes, for roofing, restoration, tree, HVAC and generator companies. We prepare emergency ads, landing pages and Google profile updates before June, switch them on when a storm is named and return to everyday campaigns once cleanup winds down.",
+      "You do. We work as managers on accounts in your business’s name, so access, history and content stay with you. If you leave, you remove our access and everything keeps running where it is.",
+  },
+  {
+    question: "What will you need from me each month?",
+    answer:
+      "Photos of recent work, quick approvals and honest feedback on which leads became jobs. That feedback matters most, because it shows us which searches deserve more of the budget. We handle the rest.",
+  },
+  {
+    question: "Can one campaign cover Miami and the Panhandle?",
+    answer:
+      "It can, but it usually wastes budget. The two ends of the state have different busy months, competitors and drive times, so one average hides both. We split regions so each has its own searches, ads and report.",
   },
   {
     question: "Is SEO or Google Ads the better first step in Florida?",
@@ -212,7 +237,7 @@ const data: DelawareData = {
     eyebrow: "",
     h1Start: "Florida Digital Marketing Agency",
     h1Highlight: "for Businesses Statewide",
-    sub: "Zonic Media runs digital marketing in Florida as one plan: Google Maps rankings, Google Ads, social, AI search and a website that books. Every region gets its own targeting, and campaigns are timed to snowbird season and hurricane season.",
+    sub: "Zonic Media runs digital marketing in Florida as one plan: Google Maps rankings, Google Ads, social, AI search and a website that books. Every region gets its own targeting, and campaigns are timed to snowbird season and the long summer.",
     media: { src: "", alt: "" },
     floatA: { strong: "", text: "" },
     floatB: { strong: "", text: "" },
@@ -295,12 +320,12 @@ const data: DelawareData = {
       {
         tone: "gold",
         icon: <FiMapPin aria-hidden="true" />,
-        title: "Top-Three Map Spots in Your Region",
-        desc: "A fully built Business Profile, service-area pages and fresh reviews that lift you toward the top three results in your area.",
+        title: "Google Maps Rankings Near You",
+        desc: "A fully built Business Profile, clear service pages and a steady flow of honest reviews, aimed at the top three map results around your address.",
         points: [
           "Profile tuned every week",
           "Rankings tracked by city",
-          "Pages for each service area",
+          "A strong page per service",
         ],
         href: "/services/florida/local-seo",
         link: "Florida local SEO",
@@ -322,10 +347,10 @@ const data: DelawareData = {
         tone: "gold",
         icon: <FiLayout aria-hidden="true" />,
         title: "Websites That Turn Visits Into Calls",
-        desc: "Fast, phone-first sites with click-to-call, online booking and storm-season pages, so ad and Maps traffic becomes work.",
+        desc: "Fast, phone-first sites with click-to-call, estimate requests and pages for each busy season, so ad and Maps traffic becomes work.",
         points: [
           "Mobile-first layouts",
-          "Tap-to-call and online booking",
+          "Tap-to-call and quote forms",
           "Live in two to three weeks",
         ],
         href: "/services/florida/web-design",
@@ -520,7 +545,7 @@ const data: DelawareData = {
     coreSub: "",
     coreCta: "",
     nodes: [],
-    chipsLabel: "Industries we grow in Florida",
+    chipsLabel: "Florida industries our plans suit",
     chips: [
       "HVAC & Plumbing",
       "Roofing & Restoration",
@@ -538,7 +563,7 @@ const data: DelawareData = {
   faqs: {
     eyebrow: "",
     h2: "Florida Digital Marketing Questions, Answered",
-    lead: "Costs, regions, seasons, storms and AI search, explained plainly.",
+    lead: "Costs, account ownership, regions, seasons and AI search, explained plainly.",
     cta: "",
     items: FlDmFaqs,
   },
@@ -561,6 +586,124 @@ const data: DelawareData = {
 
 const extras: DelawareExtras = {
   kind: "fl-marketing",
+  guides: [
+    {
+      id: "choose",
+      at: "services",
+      layout: "list",
+      h2: "How to Choose a Florida Marketing Agency",
+      lead: "Ask who does the work, who owns the ad account and website, how leads are counted, how you leave, and what happens in the first 90 days. Clear answers tell you more than a Florida address does.",
+      more: [
+        "With Zonic Media the work stays with one team, you own every account, reports count calls and forms, and plans run month to month.",
+        "A small business rarely needs every channel at once. If you mainly want a marketing consultant’s opinion, start with the free audit and decide later.",
+      ],
+      listTitle: "Five questions for any agency",
+      points: [
+        "Who will work on my account each week?",
+        "Is the ad account in my business’s name from day one?",
+        "Do you report calls and forms, or only clicks?",
+        "How much notice do I give if I want to stop?",
+        "Can I see the plan for my first 90 days?",
+      ],
+    },
+    {
+      id: "markets",
+      at: "band",
+      layout: "table",
+      h2: "How Florida’s Markets Differ",
+      lead: "Treat these as starting points, not rules. We check the searches around your own address before setting a budget.",
+      head: [
+        "Region",
+        "What people often search for",
+        "Busier months",
+        "Where we’d usually start",
+      ],
+      rows: [
+        [
+          "South Florida",
+          "Home repair, condo work and professional services, often in more than one language.",
+          "All year, with more part-time residents in winter.",
+          "Maps near your address, then ads split by county.",
+        ],
+        [
+          "Tampa Bay",
+          "Cooling, roofing, remodeling and clinics on both sides of the bay.",
+          "Summer for cooling, winter for seasonal residents.",
+          "Ads kept to the side your crews work on.",
+        ],
+        [
+          "Central Florida",
+          "Residents’ home services mixed in with visitor searches.",
+          "All year, plus school holidays for visitor trade.",
+          "Ads that keep residents and tourists apart.",
+        ],
+        [
+          "Southwest Florida",
+          "Pools, docks, home watch and health care.",
+          "October to April.",
+          "Pages and reviews over summer, ads from fall.",
+        ],
+        [
+          "North Florida",
+          "Heating as well as cooling, moving and everyday repairs.",
+          "Summer, with short cold spells in winter.",
+          "Maps and service pages, then ads by drive time.",
+        ],
+        [
+          "The Panhandle",
+          "Beach rentals, property care and trades in smaller towns.",
+          "Spring and summer near the coast.",
+          "Your Google profile and reviews first.",
+        ],
+      ],
+    },
+    {
+      id: "first-90-days",
+      at: "faq",
+      layout: "cards",
+      h2: "What Happens in Your First 90 Days",
+      lead: "You’ll know what we’re doing and what we need from you at each stage. Lasting gains on Google Maps can take longer than this, and we’ll say so up front.",
+      cards: [
+        {
+          title: "Before we start",
+          body: "You give us access to your Google profile, website and ad account, plus recent job photos and the areas you cover.",
+        },
+        {
+          title: "Days 1 to 30",
+          body: "Tracking comes first, so each call has a source. Then we clear profile errors, wrong listings and wasted ad searches. You approve the plan.",
+        },
+        {
+          title: "Days 31 to 60",
+          body: "Ads run on your best service, your main pages improve and every customer is asked for a review. You tell us which leads became jobs.",
+        },
+        {
+          title: "Days 61 to 90",
+          body: "We compare regions and channels, stop what isn’t booking and agree the next three months with you. Staying is your choice each month.",
+        },
+      ],
+    },
+  ],
+  reading: {
+    title: "Marketing help by type of business",
+    items: [
+      {
+        href: "/services/seo-for-contractors",
+        label: "SEO for contractors and home service trades",
+      },
+      {
+        href: "/services/roofing-marketing-agency",
+        label: "Roofing company marketing",
+      },
+      {
+        href: "/services/pool-service-marketing-agency",
+        label: "Pool service marketing",
+      },
+      {
+        href: "/services/local-seo-for-small-business",
+        label: "Local SEO for small business owners",
+      },
+    ],
+  },
   heroChips: {
     label: "Florida counties",
     items: ["Miami-Dade", "Broward", "Hillsborough", "Orange", "Duval"],
@@ -589,15 +732,15 @@ const extras: DelawareExtras = {
     h2: "Built Around How Florida Buys",
     lead: (
       <>
-        Two seasons that move demand, storms that move it overnight and more
-        customers asking AI first. Here is how we plan for each.
+        Two seasons that move demand, slow weeks in between and more customers
+        asking AI first. Here is how we plan for each.
       </>
     ),
     items: [
       {
         label: "Seasons",
         title: "Campaigns Timed to Florida’s Two Seasons",
-        body: "Snowbird months from October to April bring extra residents and searches, while hurricane season from June to November shifts demand toward repairs and prep. We set budgets, offers and posts on a yearly calendar, so you are visible before each wave arrives.",
+        body: "Snowbird months from October to April bring extra residents and searches, while the long summer shifts demand toward cooling, pools and yards. We set budgets, offers and posts on a yearly calendar, so you are visible before each wave arrives.",
         points: [
           { t: "Yearly demand calendar", d: "Budgets set month by month." },
           { t: "Snowbird-season ads", d: "Reach seasonal residents early." },
@@ -609,14 +752,14 @@ const extras: DelawareExtras = {
         ui: "seasons",
       },
       {
-        label: "Storms",
-        title: "Storm-Ready Campaigns That Switch On Fast",
-        body: "When a storm is named, searches change within hours. For contractors we keep emergency ads, landing pages and Google posts ready to switch on, then return to everyday campaigns once cleanup ends.",
+        label: "Slow weeks",
+        title: "Fill Quiet Weeks With Booked-Ahead Work",
+        body: "Repair calls come and go. Between busy months, contractors can offer the work customers plan for: tune-ups, checks and seasonal cleanings. We keep those ads, pages and Google posts ready, switch them on when the calendar thins out, then go back to repair ads when demand returns.",
         points: [
-          { t: "Prebuilt storm ads", d: "Written before the season." },
-          { t: "Emergency landing pages", d: "Clear 24/7 call buttons." },
+          { t: "Maintenance offers", d: "Written before you need them." },
+          { t: "A page per offer", d: "One service, one call button." },
           { t: "Profile updates", d: "Hours and services kept current." },
-          { t: "Quick switch-back", d: "Everyday ads resume after." },
+          { t: "Easy switch-back", d: "Repair ads return when it’s busy." },
         ],
         href: "/services/hvac-marketing-agency/florida",
         link: "See Florida HVAC marketing",
@@ -629,7 +772,7 @@ const extras: DelawareExtras = {
         points: [
           { t: "Answer-first pages", d: "Questions answered up top." },
           { t: "Matching business facts", d: "Same details everywhere." },
-          { t: "Reviews that name the work", d: "Proof assistants trust." },
+          { t: "Recent, honest reviews", d: "In your customers’ own words." },
           { t: "Monthly AI checks", d: "See where you’re mentioned." },
         ],
         href: "/services/ai-seo-services",

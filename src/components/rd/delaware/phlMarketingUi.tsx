@@ -94,6 +94,61 @@ export function SocialCalendarUi() {
   );
 }
 
+const AI_REASONS: [string, string][] = [
+  ["Works in Fishtown and Northern Liberties", "Area page"],
+  ["Shows finished row house kitchens", "Your website"],
+  ["Recent reviews praise clean, on-time work", "Google reviews"],
+];
+
+/** A Fishtown question answered by an AI assistant, with each reason tied to
+    the source it was read from. */
+export function PhlAiAnswerUi() {
+  return (
+    <div className={CARD}>
+      <UiHead
+        icon={<FiMessageCircle />}
+        title="AI assistant"
+        right={<Chip tone="muted">Example</Chip>}
+      />
+      <p
+        className="tw:mt-4 tw:ml-auto tw:w-fit tw:max-w-[86%] tw:rounded-[16px] tw:rounded-br-[4px] tw:bg-(--ink) tw:px-3.5 tw:py-2.5 tw:text-[13px]/[1.45] tw:text-white"
+        style={inAt(1)}
+      >
+        Who remodels row house kitchens in Fishtown?
+      </p>
+      <p
+        className="tw:mt-3.5 tw:text-[13.5px]/[1.5] tw:text-(--ink)"
+        style={inAt(2)}
+      >
+        <b className="tw:font-semibold">Your Business</b> looks like a good fit:
+      </p>
+      <ul className="tw:mt-2.5 tw:grid tw:gap-2">
+        {AI_REASONS.map(([reason, source], i) => (
+          <li
+            key={source}
+            className="tw:flex tw:items-center tw:justify-between tw:gap-3 tw:rounded-[12px] tw:bg-(--panel) tw:px-3 tw:py-2.5"
+            style={inAt(i + 3)}
+          >
+            <span className="tw:flex tw:items-start tw:gap-2 tw:text-[12.5px]/[1.4] tw:text-(--ink)">
+              <FiCheck
+                aria-hidden="true"
+                className="tw:mt-0.5 tw:size-3.5 tw:flex-none tw:text-(--blue)"
+              />
+              {reason}
+            </span>
+            <Chip tone="blue" className="tw:flex-none">
+              {source}
+            </Chip>
+          </li>
+        ))}
+      </ul>
+      <p className="tw:mt-3 tw:text-[11.5px] tw:text-(--muted)" style={inAt(6)}>
+        AI tools repeat what they can read about you.
+      </p>
+    </div>
+  );
+}
+
 const HOODS: [string, number][] = [
   ["Fishtown", 0.75],
   ["Northern Liberties", 0.55],
@@ -185,7 +240,7 @@ export function FunnelUi() {
 const GRADES: [string, string, "red" | "amber" | "green"][] = [
   ["Website", "C", "amber"],
   ["Google profile", "D", "red"],
-  ["Google Ads", "—", "red"],
+  ["Google Ads", "None", "red"],
   ["Social media", "B", "green"],
 ];
 
@@ -193,7 +248,7 @@ const SPLIT: [string, number, string][] = [
   ["Local SEO", 35, "var(--blue)"],
   ["Google Ads", 40, "var(--gold)"],
   ["Social", 15, "#ee2a7b"],
-  ["Email", 10, "var(--green)"],
+  ["Website", 10, "var(--green)"],
 ];
 
 const MILESTONES: [string, string][] = [

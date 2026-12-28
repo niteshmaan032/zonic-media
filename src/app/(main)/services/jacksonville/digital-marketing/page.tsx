@@ -29,7 +29,12 @@ import type {
   DelawareExtras,
 } from "@/components/rd/delaware/types";
 import type { HubApp } from "@/components/rd/dfw-kit/hub";
-import { buildBreadcrumbJsonLd, SITE_URL } from "@/shared/seoSchemas";
+import {
+  buildBreadcrumbJsonLd,
+  buildOfferCatalog,
+  buildPlanOffers,
+  SITE_URL,
+} from "@/shared/seoSchemas";
 import {
   FiAnchor,
   FiBarChart2,
@@ -60,8 +65,7 @@ import {
 const PAGE_PATH = "/services/jacksonville/digital-marketing";
 const HUB_PATH = "/services/florida/digital-marketing";
 
-const TITLE =
-  "Jacksonville Digital Marketing Agency | SEO, Ads & Web Design";
+const TITLE = "Jacksonville Digital Marketing Agency | SEO, Ads & Web Design";
 
 const DESCRIPTION =
   "Jacksonville digital marketing agency for local businesses: Google Maps, SEO, Google Ads, AI search and websites planned for each side of the St. Johns River.";
@@ -135,6 +139,18 @@ const serviceJsonLd = {
     "@type": "BusinessAudience",
     name: "Small and mid-size businesses in Jacksonville and Northeast Florida",
   },
+  offers: buildPlanOffers(PAGE_PATH),
+  hasOfferCatalog: buildOfferCatalog(
+    "Jacksonville Digital Marketing Services",
+    [
+      "Local SEO",
+      "PPC and Google Ads",
+      "Web Design",
+      "Social Media Marketing",
+      "AI Search Optimization",
+      "Reviews and Business Profile Reinstatement",
+    ],
+  ),
 };
 
 const JaxDmFaqs = [
@@ -158,7 +174,7 @@ const JaxDmFaqs = [
   {
     question: "Should a Jacksonville contractor run Local Services Ads?",
     answer:
-      "Usually, yes. Local Services Ads sit above regular search ads, show a Google Verified badge and bill you for each lead instead of each click, which suits roofers, plumbers and HVAC crews. We set them up as part of PPC in Jacksonville, next to call ads, and keep both limited to the ZIP codes your trucks actually reach.",
+      "Usually, yes. Local Services Ads sit above regular search ads, show a Google Verified badge and bill you for each lead instead of each click, which suits roofers, plumbers and HVAC crews. We set them up as part of PPC in Jacksonville, next to search ads with a call button, and keep both limited to the ZIP codes your trucks actually reach.",
   },
   {
     question: "Do I need a Jacksonville-based agency to rank locally?",
@@ -176,21 +192,19 @@ const JaxDmFaqs = [
       "Many Navy families relocate in summer, and those bound for NAS Jacksonville or Naval Station Mayport start searching for homes, schools and services in spring. We lift budgets and refresh offers from April through August, and make sure recent reviews and clear area pages are waiting when new households compare their options.",
   },
   {
-    question:
-      "How should Jacksonville businesses get ready for hurricane season?",
+    question: "Should I advertise on both sides of the river?",
     answer:
-      "Even storms that stay offshore can bring wind, flooding and fallen trees to the Beaches and the low streets along the river. For roofers, tree crews and restoration firms we build storm ads, emergency landing pages and Business Profile updates before June 1, then go back to normal campaigns when the cleanup is over.",
+      "Start where your crews already finish jobs on time, then expand. A second campaign across the St. Johns makes sense when the drive still leaves room for a full day’s work. Give it a separate budget, watch booked jobs for a few months and stop if the travel time eats the profit.",
   },
   {
-    question:
-      "Can you get my company recommended by ChatGPT for Jacksonville searches?",
+    question: "Are the Jacksonville Beaches a separate market?",
     answer:
-      "We raise the odds. AI assistants lean toward businesses with consistent details across the web and pages that give direct answers. We line up your site, profile and listings, add question-led pages with schema, and check each month what ChatGPT, Gemini and Perplexity say when someone asks for your service in Jacksonville.",
+      "Treat them as one. People in Jacksonville Beach, Neptune Beach and Atlantic Beach often look for someone on their side of the Intracoastal. If your shop is on the Westside, test the Beaches with a small ad budget before you build pages for them.",
   },
   {
     question: "Do you offer web design for Jacksonville companies?",
     answer:
-      "Yes. Our sites load fast on phones, put the call button up top, take bookings online and give each part of town its own page, so the traffic from your ads and Maps listing turns into calls. Most launch in two to three weeks.",
+      "Yes. Our sites load fast on phones, put the call button up top, take bookings online and give your main parts of town their own pages, so the traffic from your ads and Maps listing turns into calls. Most launch in two to three weeks.",
   },
 ];
 
@@ -267,8 +281,8 @@ const data: DelawareData = {
     h2Highlight: "We Plan Side by Side.",
     leads: [
       <>
-        Jacksonville is the largest city by land area in the contiguous U.S.,
-        and nobody in Oceanway wants to wait on a plumber from Mandarin. The St.
+        Jacksonville is one of the largest cities in the country by area, and
+        nobody in Oceanway wants to wait on a plumber from Mandarin. The St.
         Johns splits the city, the bridges set the drive times and the Beaches
         act like a town of their own. We learn where your buyers search, which
         bridges your team will cross and where a click is most likely to become
@@ -304,7 +318,7 @@ const data: DelawareData = {
         tone: "blue",
         icon: <FiMapPin aria-hidden="true" />,
         title: "Local SEO Across Jacksonville Neighborhoods",
-        desc: "A fully built Business Profile, one page per neighborhood you serve and a steady flow of reviews, so you climb the Map Pack from Arlington and Southside to Mandarin and Orange Park.",
+        desc: "A Business Profile with nothing left blank, pages for the parts of town that already hire you and fresh reviews, starting on your side of the river and growing toward Mandarin or Orange Park.",
         points: [
           "Weekly profile updates",
           "Ranks by neighborhood",
@@ -317,10 +331,10 @@ const data: DelawareData = {
         tone: "gold",
         icon: <FiTarget aria-hidden="true" />,
         title: "Jacksonville PPC and Google Ads",
-        desc: "Search, call and Local Services Ads limited to the ZIP codes your crews reach, scheduled for the hours someone answers the phone and trimmed where a trip across the river isn’t worth it.",
+        desc: "Search ads with a call button and Local Services Ads, limited to the ZIP codes your crews reach, scheduled for the hours someone answers the phone and trimmed where a trip across the river isn’t worth it.",
         points: [
           "Drive-time targeting",
-          "Call ads for trades",
+          "Call buttons in staffed hours",
           "No markup on spend",
         ],
         href: "/services/florida/ppc",
@@ -395,8 +409,8 @@ const data: DelawareData = {
     h2: "See Which Side of the River Calls You Most",
     leads: [
       <>
-        Arlington may keep your phones busy while Westside clicks go quiet, and
-        a Beaches campaign rarely behaves like one aimed at Northside. Your
+        A crew based in Arlington crosses a bridge for most downtown jobs, and a
+        Beaches campaign rarely behaves like one aimed at Northside. Your
         monthly report splits calls, forms and map positions across all five
         areas, so budget follows the places that book.
       </>,
@@ -453,7 +467,7 @@ const data: DelawareData = {
       {
         tag: "Weeks 2–4",
         title: "Draw Zones and a Yearly Calendar",
-        desc: "Drive-time zones, a budget for each and a yearly plan built around Navy move season, summer at the Beaches and storms.",
+        desc: "Drive-time zones, a budget for each and a yearly plan built around Navy move season, summer at the Beaches and the quieter fall.",
       },
       {
         tag: "Weekly",
@@ -526,7 +540,7 @@ const data: DelawareData = {
     banner: {
       eyebrow: "",
       h3: "Find the Jacksonville Calls You’re Missing",
-      p: "We review your profile, site, ads and the rivals ranking near you, then send a zone-by-zone plan for the year ahead, covering move season and storms. No cost, no paperwork.",
+      p: "We review your profile, site, ads and the rivals ranking near you, then send a zone-by-zone plan for the year ahead, covering move season and the quieter fall. No cost, no paperwork.",
       checks: [
         "Wasted clicks flagged",
         "Nearby rivals compared",
@@ -555,7 +569,7 @@ const data: DelawareData = {
     nodes: [],
     chipsLabel: "Industries we grow in Jacksonville",
     chips: [
-      "Roofing & Storm Repair",
+      "Roofing & Exteriors",
       "HVAC & Plumbing",
       "Movers",
       "Pest Control",
@@ -571,7 +585,7 @@ const data: DelawareData = {
   faqs: {
     eyebrow: "",
     h2: "Jacksonville Marketing Questions We Hear Most",
-    lead: "Costs, coverage, SEO timelines, move season, storms and AI search, answered plainly.",
+    lead: "Costs, both sides of the river, the Beaches, SEO timelines and move season, answered plainly.",
     cta: "",
     items: JaxDmFaqs,
   },
@@ -594,6 +608,60 @@ const data: DelawareData = {
 
 const extras: DelawareExtras = {
   kind: "fl-jacksonville",
+  guides: [
+    {
+      id: "navy-households",
+      at: "services",
+      layout: "cards",
+      h2: "Marketing to New Navy Households",
+      lead: (
+        <>
+          The{" "}
+          <a href="https://ffr.cnic.navy.mil/Navy-Housing/Housing-By-Region/Southeast/NAS-Jacksonville/">
+            Navy’s housing office
+          </a>{" "}
+          helps families move to and from NAS Jacksonville. They land without a
+          dentist, a plumber or a neighbor to ask, so the first good answer on a
+          phone often gets the work.
+        </>
+      ),
+      cards: [
+        {
+          title: "While orders are in hand",
+          body: "The family is often still in another state and has never driven over the Buckman Bridge. Pages should name the part of town, the drive to the base and what happens after the first call. Google doesn’t allow ZIP code targeting for housing ads, so rentals and home sales need wider areas.",
+        },
+        {
+          title: "The first month",
+          body: "This is when they need an AC check, pest control, a mechanic and a lawn crew. Current hours, recent photos and honest reviews on your Google profile do more here than a discount, because nobody has recommended you yet.",
+        },
+        {
+          title: "Two bases, two sides of town",
+          body: "NAS Jacksonville sits on the west bank of the St. Johns and Naval Station Mayport is out by the Beaches. We keep separate ads for each, so a family near Mayport isn’t promised a crew that starts its day in Orange Park.",
+        },
+      ],
+    },
+  ],
+  reading: {
+    title: "For Jacksonville crews and service companies",
+    items: [
+      {
+        href: "/services/local-service-ads-agency",
+        label: "Local Services Ads management",
+      },
+      {
+        href: "/services/seo-for-contractors",
+        label: "Contractor SEO, step by step",
+      },
+      {
+        href: "/services/pest-control-marketing-agency",
+        label: "Pest control marketing",
+      },
+      {
+        href: "/services/local-seo-for-home-services",
+        label: "Local SEO for home service companies",
+      },
+    ],
+  },
   heroChips: {
     label: "Jacksonville metro counties",
     items: ["Duval", "St. Johns", "Clay", "Nassau", "Baker"],
@@ -646,7 +714,7 @@ const extras: DelawareExtras = {
         points: [
           { t: "Drive-time zones", d: "From your shop." },
           { t: "Budget by zone", d: "Most spend near jobs." },
-          { t: "Area pages", d: "One per zone." },
+          { t: "Area pages", d: "Where you have jobs." },
           { t: "Ranks by zone", d: "Both sides of town." },
         ],
         href: "/services/florida/ppc",

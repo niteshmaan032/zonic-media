@@ -11,7 +11,13 @@ import {
   FiSearch,
   FiStar,
 } from "react-icons/fi";
-import { SiApple, SiFacebook, SiGoogle, SiGooglemaps, SiYelp } from "react-icons/si";
+import {
+  SiApple,
+  SiFacebook,
+  SiGoogle,
+  SiGooglemaps,
+  SiYelp,
+} from "react-icons/si";
 import { cx } from "@/components/rd/dfw-kit/primitives";
 import {
   AboutCard,
@@ -55,11 +61,20 @@ export function RankFactorsCard() {
       kicker="The Map Pack, explained"
       title="How Google picks the top three"
       points={[
-        <><b className="tw:font-semibold">Relevance:</b> how well your profile matches the search</>,
-        <><b className="tw:font-semibold">Distance:</b> how far you are from the person searching</>,
-        <><b className="tw:font-semibold">Prominence:</b> your reviews, links and listings</>,
+        <>
+          <b className="tw:font-semibold">Relevance:</b> how well your profile
+          matches the search
+        </>,
+        <>
+          <b className="tw:font-semibold">Distance:</b> how far you are from the
+          person searching
+        </>,
+        <>
+          <b className="tw:font-semibold">Prominence:</b> your reviews, links
+          and listings
+        </>,
       ]}
-      foot="That’s Google’s own guidance, and no one can pay for a better spot. We work on all three."
+      foot="That’s Google’s own guidance, and no one can pay for a better spot. We work on relevance and prominence."
     />
   );
 }
@@ -74,11 +89,31 @@ const CY = 50;
 
 export function GridScan() {
   return (
-    <div className="tw:absolute tw:inset-0 tw:overflow-hidden tw:bg-[#eaf0fa]" aria-hidden="true">
-      <svg viewBox="0 0 800 460" preserveAspectRatio="none" className="tw:absolute tw:inset-0 tw:size-full">
-        <path d="M640 40 C 690 30 720 70 704 110 C 690 142 640 138 630 104 C 620 76 606 50 640 40 Z" fill="#c9dcf6" />
-        <path d="M150 300 C 190 290 214 330 196 360 C 180 386 140 380 134 350 C 128 326 124 306 150 300 Z" fill="#c9dcf6" />
-        <path d="M0 150 H800 M400 0 V460" fill="none" stroke="#cdd7e6" strokeWidth={1.5} strokeDasharray="6 6" vectorEffect="non-scaling-stroke" />
+    <div
+      className="tw:absolute tw:inset-0 tw:overflow-hidden tw:bg-[#eaf0fa]"
+      aria-hidden="true"
+    >
+      <svg
+        viewBox="0 0 800 460"
+        preserveAspectRatio="none"
+        className="tw:absolute tw:inset-0 tw:size-full"
+      >
+        <path
+          d="M640 40 C 690 30 720 70 704 110 C 690 142 640 138 630 104 C 620 76 606 50 640 40 Z"
+          fill="#c9dcf6"
+        />
+        <path
+          d="M150 300 C 190 290 214 330 196 360 C 180 386 140 380 134 350 C 128 326 124 306 150 300 Z"
+          fill="#c9dcf6"
+        />
+        <path
+          d="M0 150 H800 M400 0 V460"
+          fill="none"
+          stroke="#cdd7e6"
+          strokeWidth={1.5}
+          strokeDasharray="6 6"
+          vectorEffect="non-scaling-stroke"
+        />
         {[
           "M0 300 C 160 290 320 296 480 284 S 700 262 800 256",
           "M0 360 C 200 372 520 356 800 346",
@@ -88,7 +123,15 @@ export function GridScan() {
           "M450 290 C 446 200 450 120 450 0",
           "M480 284 C 470 360 460 410 456 460",
         ].map((d) => (
-          <path key={d} d={d} fill="none" stroke="#fff" strokeWidth={10} strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+          <path
+            key={d}
+            d={d}
+            fill="none"
+            stroke="#fff"
+            strokeWidth={10}
+            strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
+          />
         ))}
       </svg>
 
@@ -99,7 +142,13 @@ export function GridScan() {
             <i
               key={`${x}-${y}`}
               className="tw:absolute tw:size-[22px] tw:-translate-1/2 tw:rounded-full tw:border-[3px] tw:border-white tw:bg-(--green) tw:shadow-[0_4px_10px_-4px_rgba(12,21,38,0.45)] tw:animate-[ui-dot_9s_ease-in-out_infinite_both] tw:max-bssm:size-4 tw:max-bssm:border-2"
-              style={{ left: `${x}%`, top: `${y}%`, ...uiDelay(dist * 1.4) } as CSSProperties}
+              style={
+                {
+                  left: `${x}%`,
+                  top: `${y}%`,
+                  ...uiDelay(dist * 1.4),
+                } as CSSProperties
+              }
             />
           );
         }),
@@ -115,8 +164,17 @@ export function GridScan() {
         <FiMapPin className="tw:mt-0.5 tw:size-6 tw:fill-(--blue) tw:text-white" />
       </span>
 
-      <div className={cx(UI_CARD, "tw:absolute tw:bottom-5 tw:left-5 tw:z-3 tw:grid tw:w-[236px] tw:gap-2.5 tw:p-3.5 tw:max-bssm:hidden")}>
-        <UiHead icon={<SiGooglemaps />} tone="green" title="Map Pack grid scan" />
+      <div
+        className={cx(
+          UI_CARD,
+          "tw:absolute tw:bottom-5 tw:left-5 tw:z-3 tw:grid tw:w-[236px] tw:gap-2.5 tw:p-3.5 tw:max-bssm:hidden",
+        )}
+      >
+        <UiHead
+          icon={<SiGooglemaps />}
+          tone="green"
+          title="Map Pack grid scan"
+        />
         <span className="tw:flex tw:flex-wrap tw:gap-x-3 tw:gap-y-1 tw:text-[11.5px] tw:text-(--text)">
           {[
             ["#e2574c", "Not ranking"],
@@ -124,7 +182,11 @@ export function GridScan() {
             ["var(--green)", "Top 3"],
           ].map(([c, l]) => (
             <span key={l} className="tw:flex tw:items-center tw:gap-1.5">
-              <i className="tw:size-2.5 tw:rounded-full" style={{ background: c }} /> {l}
+              <i
+                className="tw:size-2.5 tw:rounded-full"
+                style={{ background: c }}
+              />{" "}
+              {l}
             </span>
           ))}
         </span>
@@ -145,11 +207,25 @@ const FINDINGS: [string, "Fix" | "Good", "amber" | "green"][] = [
 function AuditStep() {
   return (
     <StepUi>
-      <UiHead icon={<FiSearch />} title="Local SEO audit" right={<Chip tone="blue">Free</Chip>} />
+      <UiHead
+        icon={<FiSearch />}
+        title="Local SEO audit"
+        right={<Chip tone="blue">Free</Chip>}
+      />
       <div className="tw:grid tw:grid-cols-[84px_minmax(0,1fr)] tw:items-center tw:gap-4">
         <span className="tw:relative tw:grid tw:size-[84px] tw:place-items-center">
-          <svg viewBox="0 0 84 84" className="tw:absolute tw:inset-0 tw:size-full tw:-rotate-90">
-            <circle cx="42" cy="42" r="34" fill="none" stroke="var(--panel)" strokeWidth={9} />
+          <svg
+            viewBox="0 0 84 84"
+            className="tw:absolute tw:inset-0 tw:size-full tw:-rotate-90"
+          >
+            <circle
+              cx="42"
+              cy="42"
+              r="34"
+              fill="none"
+              stroke="var(--panel)"
+              strokeWidth={9}
+            />
             <circle
               cx="42"
               cy="42"
@@ -180,7 +256,8 @@ function AuditStep() {
         </div>
       </div>
       <span className="tw:flex tw:items-center tw:gap-1.5 tw:text-[11.5px] tw:text-(--muted)">
-        <SiGooglemaps className="tw:text-(--green)" /> Grid scan from each part of DFW included
+        <SiGooglemaps className="tw:text-(--green)" /> Grid scan from each part
+        of DFW included
       </span>
     </StepUi>
   );
@@ -197,16 +274,30 @@ const LISTINGS = [
 function ListingsStep() {
   return (
     <StepUi>
-      <UiHead icon={<FiList />} title="Listings" right={<Chip tone="muted">Same name, address, phone</Chip>} />
+      <UiHead
+        icon={<FiList />}
+        title="Listings"
+        right={<Chip tone="muted">Same name, address, phone</Chip>}
+      />
       <ul className="tw:grid tw:gap-1.5">
         {LISTINGS.map(({ name, Icon, bg }, i) => (
-          <li key={name} className="tw:grid tw:grid-cols-[24px_64px_minmax(0,1fr)_auto] tw:items-center tw:gap-2.5">
-            <span className="tw:grid tw:size-6 tw:place-items-center tw:rounded-md tw:text-[12px] tw:text-white" style={{ background: bg }}>
+          <li
+            key={name}
+            className="tw:grid tw:grid-cols-[24px_64px_minmax(0,1fr)_auto] tw:items-center tw:gap-2.5"
+          >
+            <span
+              className="tw:grid tw:size-6 tw:place-items-center tw:rounded-md tw:text-[12px] tw:text-white"
+              style={{ background: bg }}
+            >
               <Icon />
             </span>
             <span className="tw:text-[12.5px] tw:font-medium">{name}</span>
             <Line w="100%" />
-            <Swap at={0.3 + i * 0.5} from={<Chip tone="amber">Fixing</Chip>} to={<Chip tone="green">Synced</Chip>} />
+            <Swap
+              at={0.3 + i * 0.5}
+              from={<Chip tone="amber">Fixing</Chip>}
+              to={<Chip tone="green">Synced</Chip>}
+            />
           </li>
         ))}
       </ul>
@@ -215,23 +306,34 @@ function ListingsStep() {
 }
 
 const QUEUE = [
-  { Icon: FiLayout, label: "City page · Plano" },
+  { Icon: FiLayout, label: "City page · Arlington" },
   { Icon: FiFileText, label: "Service page" },
-  { Icon: FiLink, label: "Link from a DFW site" },
+  { Icon: FiLink, label: "Local link" },
   { Icon: FiStar, label: "Review requests" },
 ];
 
 function BuildStep() {
   return (
     <StepUi>
-      <UiHead icon={<FiLayers />} title="This month’s work" right={<Chip tone="muted">Months 2–6</Chip>} />
+      <UiHead
+        icon={<FiLayers />}
+        title="This month’s work"
+        right={<Chip tone="muted">Months 2–6</Chip>}
+      />
       <ul className="tw:grid tw:gap-1.5">
         {QUEUE.map(({ Icon, label }, i) => (
-          <li key={label} className="tw:flex tw:items-center tw:gap-2.5 tw:rounded-xl tw:bg-(--panel) tw:px-3 tw:py-2 tw:text-[12.5px] tw:font-medium">
+          <li
+            key={label}
+            className="tw:flex tw:items-center tw:gap-2.5 tw:rounded-xl tw:bg-(--panel) tw:px-3 tw:py-2 tw:text-[12.5px] tw:font-medium"
+          >
             <Icon className="tw:flex-none tw:text-(--blue)" />
             <span className="tw:truncate">{label}</span>
             <span className="tw:ml-auto">
-              <Swap at={i * 0.7} from={<Chip tone="muted">Queued</Chip>} to={<Chip tone="green">Live</Chip>} />
+              <Swap
+                at={i * 0.7}
+                from={<Chip tone="muted">Queued</Chip>}
+                to={<Chip tone="green">Live</Chip>}
+              />
             </span>
           </li>
         ))}
@@ -245,19 +347,32 @@ const BARS = [26, 34, 42, 55, 68, 84];
 function ReportStep() {
   return (
     <StepUi>
-      <UiHead icon={<FiBarChart2 />} title="Monthly report" right={<Chip tone="green">Plain English</Chip>} />
+      <UiHead
+        icon={<FiBarChart2 />}
+        title="Monthly report"
+        right={<Chip tone="green">Plain English</Chip>}
+      />
       <div className="tw:flex tw:h-[92px] tw:items-end tw:gap-2 tw:border-b tw:border-(--line) tw:px-1">
         {BARS.map((h, i) => (
           <i
             key={i}
             className="tw:block tw:flex-1 tw:rounded-t-md tw:bg-[linear-gradient(180deg,var(--blue),#7aa5f5)] tw:animate-[ui-rise_8s_ease_infinite_both]"
-            style={{ "--h": `${h}%`, height: `${h}%`, ...uiDelay(i * 0.18) } as CSSProperties}
+            style={
+              {
+                "--h": `${h}%`,
+                height: `${h}%`,
+                ...uiDelay(i * 0.18),
+              } as CSSProperties
+            }
           />
         ))}
       </div>
       <span className="tw:flex tw:flex-wrap tw:gap-1.5">
         {["Calls", "Directions", "Website clicks"].map((m) => (
-          <span key={m} className="tw:flex tw:items-center tw:gap-1 tw:rounded-full tw:bg-(--green-soft) tw:px-2.5 tw:py-0.5 tw:text-[11.5px] tw:font-semibold tw:text-[#1f7a3a]">
+          <span
+            key={m}
+            className="tw:flex tw:items-center tw:gap-1 tw:rounded-full tw:bg-(--green-soft) tw:px-2.5 tw:py-0.5 tw:text-[11.5px] tw:font-semibold tw:text-[#1f7a3a]"
+          >
             {m} <FiArrowUpRight />
           </span>
         ))}

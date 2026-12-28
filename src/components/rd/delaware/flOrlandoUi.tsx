@@ -28,8 +28,7 @@ import "./flOrlando.css";
    splitter, the English/Spanish/Portuguese search mix per service, a
    listing guard for an Orlando Business Profile), the four process steps
    (lead-leak check, suburb toggles, the week's account activity, leads by
-   source), the Business Profile booking phone for a Winter Park home
-   inspection, the suburb rings on the dark card and the staircase
+   source), the Business Profile booking phone for a Winter Park AC company, the suburb rings on the dark card and the staircase
    scorecard. Illustrations: "Your Company", relative bars and statuses
    only, no prices or client figures. Palette: the page's pillars (violet,
    blossom pink, mint, night navy). */
@@ -173,7 +172,7 @@ const MIX: [string, number, number, number][] = [
   ["AC repair", 60, 31, 9],
   ["House cleaning", 52, 32, 16],
   ["Injury lawyer", 58, 35, 7],
-  ["Home inspection", 72, 20, 8],
+  ["Pest control", 72, 20, 8],
   ["Lawn care", 64, 26, 10],
 ];
 
@@ -529,11 +528,7 @@ const ACTIONS: [ReactNode, string][] = [
   [<FiGlobe key="web" className="tw:size-3.5" />, "Website"],
 ];
 
-const INSPECTIONS = [
-  "Full home inspection",
-  "4-point inspection",
-  "Wind mitigation",
-];
+const VISITS = ["AC tune-up", "Repair visit", "New system quote"];
 
 const TIMES: [string, string][] = [
   ["Tue", "9 AM"],
@@ -541,8 +536,7 @@ const TIMES: [string, string][] = [
   ["Thu", "1 PM"],
 ];
 
-/** A Business Profile for a Winter Park home inspector on a phone: the
-    Book button pulses, the booking sheet slides up and the inspection is
+/** A Business Profile for a Winter Park AC company on a phone: the Book button pulses, the booking sheet slides up and the visit is
     confirmed. Decorative (the frame is aria-hidden). */
 function BookPhone() {
   return (
@@ -550,7 +544,7 @@ function BookPhone() {
       <div className="tw:absolute tw:inset-0 tw:flex tw:flex-col tw:bg-white tw:pt-[38px] tw:text-(--ink)">
         <div className="tw:mx-3 tw:flex tw:items-center tw:gap-2 tw:rounded-full tw:bg-(--panel) tw:px-3 tw:py-2 tw:text-[11px] tw:font-medium">
           <SiGoogle className="tw:flex-none tw:text-[#4285f4]" />
-          <span className="tw:truncate">home inspector winter park</span>
+          <span className="tw:truncate">ac repair winter park</span>
           <FiSearch className="tw:ml-auto tw:flex-none tw:text-(--muted)" />
         </div>
         <div
@@ -594,7 +588,7 @@ function BookPhone() {
                 />
               ))}
             </span>
-            Home inspector
+            AC repair service{" "}
           </span>
           <span className="tw:mt-0.5 tw:block tw:text-[10.5px] tw:text-(--muted)">
             <b className="tw:text-[#1f7a3a]">Open</b> · Serves Orange and
@@ -621,9 +615,9 @@ function BookPhone() {
         </div>
         <div className="flo-sheet tw:absolute tw:inset-x-0 tw:bottom-0 tw:rounded-t-[22px] tw:bg-white tw:px-4 tw:pt-2 tw:pb-4 tw:[box-shadow:0_-14px_30px_-14px_rgba(12,21,38,0.4)]">
           <i className="tw:mx-auto tw:block tw:h-1 tw:w-9 tw:rounded-full tw:bg-(--line)" />
-          <b className="tw:mt-2 tw:block tw:text-[13px]">Book an inspection</b>
+          <b className="tw:mt-2 tw:block tw:text-[13px]">Book a visit</b>
           <ul className="tw:mt-2 tw:grid tw:gap-1.5">
-            {INSPECTIONS.map((s, i) => (
+            {VISITS.map((s, i) => (
               <li
                 key={s}
                 className="tw:flex tw:items-center tw:gap-2 tw:rounded-[10px] tw:border tw:px-2.5 tw:py-1 tw:text-[11px] tw:font-medium"
@@ -677,7 +671,7 @@ function BookPhone() {
             <FiCheck className="tw:size-3.5" />
           </span>
           <span className="tw:text-[11px]/[1.3]">
-            <b className="tw:block">Inspection booked</b>
+            <b className="tw:block">AC visit booked</b>
             Wed 10 AM · Winter Park
           </span>
         </div>

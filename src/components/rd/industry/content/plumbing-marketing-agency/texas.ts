@@ -273,6 +273,16 @@ export const CONTENT: LocationContent = {
         name: "Dallas-Fort Worth",
         cities: "Dallas · Fort Worth · Plano · Frisco · Arlington",
         focus: "Suburb pages for a metro that keeps spreading north",
+        links: [
+          {
+            href: "/services/dallas-fort-worth/local-seo-agency",
+            label: "Local SEO in Dallas and Fort Worth",
+          },
+          {
+            href: "/services/dallas-fort-worth/web-design-agency",
+            label: "DFW website design",
+          },
+        ],
       },
       {
         name: "Austin & Central Texas",

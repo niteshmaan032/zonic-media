@@ -30,7 +30,12 @@ import type {
   DelawareExtras,
 } from "@/components/rd/delaware/types";
 import type { HubApp } from "@/components/rd/dfw-kit/hub";
-import { buildBreadcrumbJsonLd, SITE_URL } from "@/shared/seoSchemas";
+import {
+  buildBreadcrumbJsonLd,
+  buildOfferCatalog,
+  buildPlanOffers,
+  SITE_URL,
+} from "@/shared/seoSchemas";
 import {
   FiAnchor,
   FiBarChart2,
@@ -131,6 +136,15 @@ const serviceJsonLd = {
     "@type": "BusinessAudience",
     name: "Small and mid-size businesses in Tampa and Hillsborough County",
   },
+  offers: buildPlanOffers(PAGE_PATH),
+  hasOfferCatalog: buildOfferCatalog("Tampa Digital Marketing Services", [
+    "Local SEO",
+    "PPC and Google Ads Management",
+    "Web Design",
+    "AI Search Optimization",
+    "Social Media Marketing",
+    "Reviews and Google Profile Reinstatement",
+  ]),
 };
 
 const TampaDmFaqs = [
@@ -152,17 +166,17 @@ const TampaDmFaqs = [
   {
     question: "Should a Tampa company start with local SEO or PPC?",
     answer:
-      "PPC in Tampa can bring calls within days and shows which searches turn into jobs. Local SEO earns Map Pack spots that go on bringing calls with no per-click charge. We usually pair them: ads for quick demand, SEO for steady growth over the year.",
+      "Start with PPC in Tampa if you need jobs this month; ads can bring calls within days of launch. Start with local SEO if you can wait a few months for Map Pack spots that bring calls without a charge per click. Most contractors pair them, with ads covering the gap while rankings build.",
   },
   {
     question: "Can you also handle web design for my Tampa business?",
     answer:
-      "Yes. Our sites load quickly on phones, keep a call button on every screen and include booking forms plus dedicated service and neighborhood pages, typically live within two to three weeks. If your current site works, we improve the pages that matter instead of starting over.",
+      "Yes. Our sites load quickly on phones, keep a call button on every screen and include booking forms and a page for each main service, typically live within two to three weeks. If your current site works, we improve the pages that matter instead of starting over.",
   },
   {
-    question: "How do Gasparilla and hurricane season affect Tampa marketing?",
+    question: "Should my Tampa business plan around Gasparilla?",
     answer:
-      "Gasparilla in late January changes traffic, opening hours and event searches, so restaurants, bars and shops should post early. From June through November, roofers, tree crews and restoration companies need storm campaigns ready before a system is named. Both go on your calendar.",
+      "Yes, if you depend on foot traffic near Bayshore, Downtown or Ybor City. Post hours, parking notes and offers before the parade in late January. If you run a service crew, use the weeks after it instead: fewer distractions, and time to have spring AC and yard campaigns ready.",
   },
   {
     question: "Can you run social media marketing for a Tampa business?",
@@ -170,19 +184,14 @@ const TampaDmFaqs = [
       "Yes. We plan a monthly calendar for Facebook, Instagram and your Google profile around local moments, finished work and new reviews, and run Meta ads when they suit your offer. Social results sit in the same report as search, so you can judge what it adds.",
   },
   {
-    question: "How can my Tampa business show up in ChatGPT answers?",
+    question: "Is it worth advertising in both Tampa and Pinellas?",
     answer:
-      "AI assistants draw on your website, Business Profile, reviews and directory listings. We line those facts up, publish answer-first pages with schema, and review monthly how ChatGPT, Gemini, Perplexity and Google’s AI Overviews describe you when someone in Tampa asks for your service.",
+      "Only if your crews can cross the bay at a profit. Test one side first, then add the other with its own budget and its own report line. If a St. Petersburg job costs you two bridge crossings and an hour in traffic, a smaller radius around Tampa usually earns more.",
   },
   {
-    question: "How soon will a Tampa campaign bring in calls?",
+    question: "Do Brandon and Riverview need their own campaigns?",
     answer:
-      "Google Ads and Local Services Ads can start ringing within days of launch. Map rankings and organic SEO usually take a few months to build, depending on your competition and reviews. Both show up in the same monthly report.",
-  },
-  {
-    question: "What if Google suspends my Tampa business listing?",
-    answer:
-      "Don’t open a new listing; that tends to make things worse. Our team has reinstated 900+ suspended profiles; after a reinstatement we hold the categories, service areas and details inside Google’s guidelines.",
+      "Often, yes. Drivers there may be closer to a rival in Plant City than to a shop in Westshore, so the ads, hours and map results differ. We split them out once you have enough jobs east of I-75 to compare, and keep them together while the budget is small.",
   },
 ];
 
@@ -288,11 +297,11 @@ const data: DelawareData = {
         tone: "blue",
         icon: <FiMapPin aria-hidden="true" />,
         title: "Tampa Local SEO, Neighborhood by Neighborhood",
-        desc: "Need an SEO company in Tampa? Our local SEO begins with a fully built Business Profile, area pages and fresh reviews each month, lifting you up the map results.",
+        desc: "Need an SEO company in Tampa? Our local SEO begins with a fully built Business Profile, pages for the parts of Hillsborough where you work and fresh reviews each month.",
         points: [
           "Profile updates every week",
           "Rank checks by neighborhood",
-          "A page for each area you serve",
+          "Area pages with your own jobs",
         ],
         href: "/services/florida/local-seo",
         link: "Florida local SEO services",
@@ -340,7 +349,7 @@ const data: DelawareData = {
         tone: "blue",
         icon: <FiUsers aria-hidden="true" />,
         title: "Instagram and Facebook Marketing for Tampa",
-        desc: "Facebook, Instagram and Google posts built around local moments like Gasparilla and storm prep, with Meta ads added when they fit your offer.",
+        desc: "Facebook, Instagram and Google posts built around local moments like Gasparilla and the holidays, with Meta ads added when they fit your offer.",
         points: [
           "A monthly content calendar",
           "Event and season posts",
@@ -353,7 +362,7 @@ const data: DelawareData = {
         tone: "gold",
         icon: <MdOutlineVerifiedUser aria-hidden="true" />,
         title: "Reviews and Listing Protection",
-        desc: "We ask happy customers for reviews as each job wraps, draft owner replies in your voice and step in fast if Google suspends you, with 900+ profiles reinstated.",
+        desc: "We ask every customer for an honest review as each job wraps, draft owner replies in your voice and step in fast if Google suspends you, with 900+ profiles reinstated.",
         points: [
           "Review asks after each job",
           "Owner replies drafted",
@@ -454,7 +463,7 @@ const data: DelawareData = {
     them: [
       "Ads, SEO and site run by different people",
       "One campaign for all of Hillsborough",
-      "No plan for Gasparilla or storm months",
+      "No plan for Gasparilla or summer demand",
       "Reports that stop at clicks",
       "A 12-month lock-in on day one",
     ],
@@ -463,7 +472,7 @@ const data: DelawareData = {
     us: [
       "Every channel under one plan",
       "Targeting by neighborhood and ZIP",
-      "Lanes for events and storm season",
+      "Lanes for events and busy seasons",
       "Leads traced from search to job",
       "Monthly terms, cancel anytime",
     ],
@@ -478,7 +487,7 @@ const data: DelawareData = {
   },
   why: {
     h2: "Why Tampa Owners Pick Zonic Media",
-    lead: "A single team answerable for calls and booked jobs, with no long contract.",
+    lead: "Whether your jobs are in Westshore, in Brandon or over the bridge in Pinellas, one team does the work and you can leave any month.",
     cards: [
       {
         icon: <FiUsers aria-hidden="true" />,
@@ -562,7 +571,7 @@ const data: DelawareData = {
   faqs: {
     eyebrow: "",
     h2: "What Tampa Owners Ask Before Hiring Us",
-    lead: "Pricing, coverage, seasons, AI search and timing, answered briefly.",
+    lead: "Pricing, coverage, crossing the bay, Brandon, seasons and timing, answered briefly.",
     cta: "",
     items: TampaDmFaqs,
   },
@@ -585,6 +594,74 @@ const data: DelawareData = {
 
 const extras: DelawareExtras = {
   kind: "fl-tampa",
+  guides: [
+    {
+      id: "tampa-contractors",
+      at: "services",
+      layout: "table",
+      h2: "Marketing for Tampa Contractors",
+      lead: (
+        <>
+          Florida treats a website as advertising, and{" "}
+          <a href="https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-61G4-12-011">
+            the state rule
+          </a>{" "}
+          on contractor ads covers it, so show your license number on yours and
+          check the wording with your board. After that, each trade needs a
+          different first move.
+        </>
+      ),
+      head: ["Trade", "Searches worth winning", "Where we would start"],
+      rows: [
+        [
+          <Link key="h" href="/services/hvac-marketing-agency/florida">
+            HVAC
+          </Link>,
+          "AC not cooling, tune-ups, system replacement",
+          "Search ads with a call button while your office is staffed, and tune-up pages live by March",
+        ],
+        [
+          <Link key="r" href="/services/roofing-marketing-agency">
+            Roofing
+          </Link>,
+          "Leaks, re-roofs, tile and shingle repair",
+          "A page per roof type, with photos of finished roofs in Carrollwood, Brandon or wherever you work most",
+        ],
+        [
+          <Link key="p" href="/services/pool-service-marketing-agency">
+            Pools
+          </Link>,
+          "New builds, heaters, resurfacing, weekly care",
+          "A photo gallery for builds, kept apart from ads for service routes in South Tampa",
+        ],
+        [
+          <Link key="e" href="/services/electrician-marketing-agency">
+            Electrical
+          </Link>,
+          "Panel upgrades, car chargers, rewiring older homes",
+          "One page per job, aimed at Seminole Heights bungalows as much as new houses in Riverview",
+        ],
+      ],
+    },
+  ],
+  reading: {
+    title: "Next steps for Tampa contractors",
+    items: [
+      {
+        href: "/services/seo-for-contractors",
+        label: "SEO services for contractors",
+      },
+      {
+        href: "/services/industry/local-seo-for-roofing-companies",
+        label: "Local SEO for roofing companies",
+      },
+      { href: "/services/hvac-website-design", label: "HVAC website design" },
+      {
+        href: "/services/industry/local-seo-for-electricians",
+        label: "Local SEO for electricians",
+      },
+    ],
+  },
   heroChips: {
     label: "Tampa Bay metro counties",
     items: ["Hillsborough", "Pinellas", "Pasco", "Hernando"],
@@ -629,7 +706,7 @@ const extras: DelawareExtras = {
             d: "Map spots tracked by neighborhood.",
           },
           { t: "Search-to-call gaps", d: "Areas that look but don’t call." },
-          { t: "Service-area pages", d: "One page per part of town." },
+          { t: "Service-area pages", d: "Where you have jobs to show." },
           {
             t: "A profile tuned by zone",
             d: "Categories, services and posts.",
@@ -641,12 +718,12 @@ const extras: DelawareExtras = {
       },
       {
         label: "Seasons",
-        title: "A Tampa Calendar From Gasparilla to Storm Season",
+        title: "A Tampa Calendar From Gasparilla to the Holidays",
         body: (
           <>
             Gasparilla brings crowds and event searches in late January, spring
-            lifts AC tune-ups and yard work, and June through November turns
-            searches toward storm prep and repairs, which is why our{" "}
+            lifts AC tune-ups and yard work, and the long hot stretch after that
+            keeps cooling, pool and roofing crews busy, which is why our{" "}
             <Link href="/services/roofing-marketing-agency">
               roofing marketing
             </Link>{" "}
@@ -657,7 +734,7 @@ const extras: DelawareExtras = {
         points: [
           { t: "Event-week posts", d: "Gasparilla hours and offers." },
           { t: "Spring tune-up ads", d: "AC, pool and lawn demand." },
-          { t: "Storm lanes by June", d: "Prep, then repair campaigns." },
+          { t: "Summer lane by June", d: "AC, roof and pool campaigns." },
           { t: "Holiday offers", d: "Gift cards and year-end slots." },
         ],
         href: "/services/google-ads",

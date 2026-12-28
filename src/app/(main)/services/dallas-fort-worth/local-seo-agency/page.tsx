@@ -66,6 +66,12 @@ import {
   localSeoStepUi,
 } from "@/components/rd/dfw-local-seo/LocalSeoUi";
 import { SITE_CONTACT } from "@/shared/siteConfig";
+import {
+  GuideSlot,
+  RelatedReading,
+  type GuideBlock,
+  type ReadingLinks,
+} from "@/components/rd/dfw-kit/guide";
 import { SITE_URL, buildBreadcrumbJsonLd } from "@/shared/seoSchemas";
 
 const ServiceLeadForm = dynamic(
@@ -149,7 +155,7 @@ const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
    company" (2,400, KD 43) is a later target, not this page's. */
 const TITLE = "Local SEO Dallas & Fort Worth | Dallas Local SEO Company";
 const DESCRIPTION =
-  "Dallas local SEO company for DFW businesses: Google Business Profile, reviews, listings and suburb pages that win the Map Pack in Dallas, Fort Worth and beyond.";
+  "Local SEO for Dallas and Fort Worth businesses: Google Business Profile, reviews, listings and suburb pages. Month to month, with a free Map Pack audit.";
 
 const OG_IMAGE = {
   url: "/images/dfw/audit-report.webp",
@@ -250,7 +256,7 @@ const services: {
     icon: FiStar,
     tone: "gold",
     title: "Review generation & replies",
-    body: "Requests go out after every job, so new reviews keep arriving and describe the work and the suburb. Each one gets a thoughtful reply.",
+    body: "We ask every customer for an honest review, in their own words, soon after the job. Each one gets a thoughtful reply.",
     points: [
       "A request after each job",
       "A reply to every review",
@@ -276,10 +282,10 @@ const services: {
     icon: FiLayout,
     tone: "red",
     title: "Suburb & service pages",
-    body: "Pages for each service and each suburb you want jobs from, written with real local detail so they rank in Plano, Frisco or Fort Worth.",
+    body: "A clear page for each service, then pages for suburbs where you already have jobs, such as Arlington, Plano or Frisco, written with real local detail.",
     points: [
       "A page for every service",
-      "Pages for priority suburbs",
+      "Suburb pages backed by real jobs",
       "Schema on each page",
     ],
     href: "/services/dallas-fort-worth/web-design-agency",
@@ -355,10 +361,13 @@ const features = [
         d: "Thanks for the good, calm answers to the bad.",
       },
       {
-        t: "More detailed reviews",
-        d: "Customers invited to mention the job and the suburb.",
+        t: "The customer’s own words",
+        d: "We never suggest what a review should say.",
       },
-      { t: "Fully compliant", d: "No gating, no incentives, no fake reviews." },
+      {
+        t: "Inside the rules",
+        d: "No gating, no incentives, no fake reviews.",
+      },
     ],
     href: "/services/local-seo-for-home-services",
     link: "How we grow reviews",
@@ -395,7 +404,7 @@ const features = [
 const journey = [
   {
     t: "A “near me” search",
-    d: "A homeowner in Richardson types “AC repair near me”, and Google picks three businesses based on relevance, distance and prominence.",
+    d: "A homeowner in Arlington types “AC repair near me”, and Google picks three businesses based on relevance, distance and prominence.",
   },
   {
     t: "Your pin makes the top three",
@@ -442,7 +451,7 @@ const steps: {
   {
     when: "Months 2–6",
     title: "Pages, Reviews and Local Links",
-    body: "Each month adds suburb and service pages, new reviews and links from DFW websites: the steady work that builds organic rankings over 3–6 months.",
+    body: "Each month adds service pages, suburb pages where you have jobs to show, new reviews and local links: the steady work that builds organic rankings over 3–6 months.",
     href: "/services/local-seo-packages",
     tone: "green",
   },
@@ -536,7 +545,7 @@ const faqs: { q: string; a: string; link?: { href: string; label: string } }[] =
   [
     {
       q: "What do local SEO services cost in Dallas?",
-      a: "Plans begin at $297, with $950 and $1,500 tiers for busier markets, all billed monthly with no contract. A free audit comes first, then one flat quote based on how competitive your category and suburbs are.",
+      a: "Plans begin at $297 a month, with $950 and $1,500 tiers for busier markets, in Dallas, Fort Worth or any suburb. There is no long-term contract, so you can stop at the end of any month. A free audit comes first, then one flat quote based on how competitive your category and area are.",
       link: {
         href: "/services/local-seo-packages",
         label: "Compare our local SEO packages",
@@ -547,62 +556,207 @@ const faqs: { q: string; a: string; link?: { href: string; label: string } }[] =
       a: "Profiles usually start moving in the Map Pack 4 to 8 weeks after the profile, listings and reviews are fixed. Service and suburb pages take longer to climb in regular search, often 3 to 6 months, depending on how crowded your market is.",
     },
     {
+      q: "Is Fort Worth easier to rank in than Dallas?",
+      a: "It depends on your trade and your address. Dallas often has more companies chasing the same search, but a crowded trade can be just as hard in Fort Worth. The free audit looks at who holds the top spots in both cities before you pay for anything.",
+    },
+    {
       q: "What does it take to rank in the Dallas Map Pack?",
-      a: "Google says local results rest on relevance, distance and prominence, and nobody can pay for a higher local ranking. We work all three: the right category and services for relevance, service areas and suburb pages for distance, and reviews, links and listings for prominence.",
+      a: "Google says local results rest on relevance, distance and prominence, and nobody can buy or guarantee a top spot. We can’t change how far you are from the searcher. We can improve the rest: the right category and services for relevance, and honest reviews, links and accurate listings for prominence.",
     },
     {
       q: "Can one business rank across Dallas and Fort Worth?",
-      a: "In standard search results, yes, with a strong page for each city. The Map Pack is harder because Google favors businesses near the searcher, and the two downtowns sit far apart. Most businesses win near their address first, then reach further with city pages, reviews that name those areas and Google Ads where Maps can’t reach yet.",
+      a: "In standard search results, yes, if each city has a page with something real to say. The Map Pack is harder because Google favors businesses near the searcher, and the two downtowns are about 30 miles apart. Most businesses build up the map near their address first and use Google Ads for the other side.",
     },
     {
-      q: "Can a service-area business without a storefront rank on Google Maps?",
-      a: "Yes. Google lets service-area businesses hide their address and list the areas they cover, as long as that area stays within about two hours’ drive of your base. Virtual offices aren’t allowed and keyword-stuffed names risk a suspension, so we set your profile up by the rules.",
+      q: "Do I need an office in every DFW city to rank there?",
+      a: "No, and don’t rent one for this. Google doesn’t allow unstaffed virtual offices, and using one can get a profile suspended. Keep one honest profile at your real base. If you visit customers, you can hide the address and still show on Google Maps. Your website can still have pages for the other cities where you work.",
     },
     {
-      q: "Can you guarantee a #1 ranking on Google Maps?",
-      a: "No, and be wary of anyone who does. Google doesn’t sell local rankings and no agency controls them. We show you where you rank today, what we’ll change and how your rankings, calls and clicks move each month.",
+      q: "Will adding more service areas improve my rankings?",
+      a: "Not by itself. Service areas tell customers where you work; they don’t move your position on the map. You can list up to 20, within about two hours’ drive of your base. List the places you really serve and put the effort into your profile, reviews and service pages.",
+    },
+    {
+      q: "How should I ask customers for reviews?",
+      a: "Ask every customer for an honest review, in their own words, soon after the job. Don’t offer discounts or gifts, don’t pick only the happy customers and don’t suggest what to write. Google’s rules forbid all three, and the FTC bans fake reviews and rewards tied to positive ones.",
     },
     {
       q: "Will ChatGPT and Gemini recommend my Dallas business?",
-      a: "We make you much easier to recommend. These assistants pull from your website, Google profile and review sites, so we keep those consistent, publish clear service pages, earn mentions on trusted DFW sites and check what the AI tools say about you every month.",
+      a: "Nobody can promise it, but we make you easier to recommend. These assistants pull from your website, Google profile and review sites, so we keep those consistent, publish clear service pages and check what the AI tools say about you every month.",
       link: {
         href: "/services/ai-seo-services",
         label: "See our AI SEO services",
       },
     },
     {
-      q: "Can I give customers a discount for leaving a review?",
-      a: "No. The FTC bans fake reviews and rewards tied to positive reviews, and Google bans incentives and asking only happy customers. Breaking those rules can get reviews removed, new ones blocked or a warning shown on your profile. We ask every real customer, every time.",
-    },
-    {
-      q: "Do you handle local SEO for several DFW locations?",
-      a: "Yes. Each location gets its own Google Business Profile, never a duplicate, plus its own location page, and our Authority plan reports rankings and calls for each location separately.",
-    },
-    {
       q: "Which DFW cities and suburbs do you cover?",
-      a: "The whole Metroplex: Plano, Frisco, McKinney, Allen and Celina to the north; Fort Worth, Arlington, Mansfield and Grand Prairie to the west; and Dallas, Irving, Garland, Richardson, Denton, Lewisville, Carrollton, Flower Mound, Prosper, Princeton, Melissa, Anna and Forney.",
-    },
-    {
-      q: "What will my monthly local SEO report show?",
-      a: "Map Pack rankings by city from a grid scan, organic keyword positions, the calls, website clicks and direction requests from your Google profile, new reviews, the work we finished and next month’s plan, all in plain English.",
-    },
-    {
-      q: "Do I need a new website before starting local SEO?",
-      a: "Usually not. We fix titles, headings, speed and local details on the site you have. If it’s slow, awkward on a phone or missing service pages, we’ll say so, and we can rebuild it.",
-      link: {
-        href: "/services/dallas-fort-worth/web-design-agency",
-        label: "See our Dallas web design",
-      },
-    },
-    {
-      q: "Is there a long-term contract?",
-      a: "No. Every plan is month to month, and you can stop at the end of any month. We would rather keep you with results than with paperwork.",
+      a: "The whole Metroplex: Fort Worth, Arlington, Keller, Burleson, Mansfield and Grand Prairie to the west; Plano, Frisco, McKinney, Allen, Celina, Prosper, Princeton, Melissa and Anna to the north; and Dallas, Irving, Garland, Richardson, Carrollton, Lewisville, Flower Mound, Denton and Forney.",
     },
   ];
 
+/* Answer sections and supporting links (28 Dec 2026): Fort Worth leads, its
+   local results are less crowded than Dallas. */
+const guides: GuideBlock[] = [
+  {
+    id: "fw-dallas",
+    at: "services",
+    layout: "table",
+    h2: "Local SEO in Fort Worth vs. Dallas",
+    lead: (
+      <>
+        Your verified address decides where you start. A Fort Worth plumber will
+        usually show on the map around Fort Worth long before Dallas, whatever
+        cities are listed as service areas. We build that home area first, and
+        our{" "}
+        <Link href="/services/dallas-fort-worth/digital-marketing-agency">
+          Dallas–Fort Worth digital marketing
+        </Link>{" "}
+        team adds ads for the parts the map does not reach.
+      </>
+    ),
+    head: ["What to compare", "Based in Fort Worth", "Based in Dallas"],
+    rows: [
+      [
+        "Where the map starts",
+        "Around your address, then the closest parts of Tarrant County",
+        "Around your address, then the closest parts of Dallas County",
+      ],
+      [
+        "Pages to build first",
+        "One per service, then Arlington, Keller, Mansfield or Burleson if you have jobs there",
+        "One per service, then Irving, Garland, Richardson or Mesquite if you have jobs there",
+      ],
+      [
+        "The other side of the metro",
+        "A useful Dallas page can rank in the normal results; ads can fill the gap",
+        "The same applies to a Fort Worth page, about 30 miles from your pin",
+      ],
+      [
+        "What the audit checks",
+        "Who holds the top three for your trade in Fort Worth, and why",
+        "The same check for Dallas, on the map around your base",
+      ],
+    ],
+  },
+  {
+    id: "trades",
+    at: "band",
+    layout: "cards",
+    h2: "Local SEO for Texas Trades",
+    lead: (
+      <>
+        Contractors who drive to the job need a different setup from a shop or a
+        clinic. These three points come first, before the wider{" "}
+        <Link href="/services/seo-for-contractors">contractor SEO</Link> work.
+      </>
+    ),
+    cards: [
+      {
+        title: "License details in plain sight",
+        body: (
+          <>
+            Texas rules ask{" "}
+            <a href="https://www.law.cornell.edu/regulations/texas/16-Tex-Admin-Code-SS-75-71">
+              air conditioning
+            </a>
+            ,{" "}
+            <a href="https://www.law.cornell.edu/regulations/texas/16-Tex-Admin-Code-SS-73-51">
+              electrical
+            </a>{" "}
+            and{" "}
+            <a href="https://www.law.cornell.edu/regulations/texas/22-Tex-Admin-Code-SS-367-10">
+              plumbing
+            </a>{" "}
+            companies to show license details in most advertising. We place them
+            on your service pages; ask your lawyer or the state board about the
+            exact wording.
+          </>
+        ),
+      },
+      {
+        title: "No shopfront needed",
+        body: "If you work from a truck or from home, Google lets you hide the address and list the cities you serve. The profile stays at your real base, and the list stays at places your crews reach.",
+      },
+      {
+        title: "Ready before the weather turns",
+        body: (
+          <>
+            Cooling, heating and burst-pipe searches move with the temperature.
+            Services, hours and posts get updated ahead of summer heat and
+            winter freezes. See our Texas pages for{" "}
+            <Link href="/services/hvac-marketing-agency/texas">
+              HVAC companies
+            </Link>{" "}
+            and{" "}
+            <Link href="/services/plumbing-marketing-agency/texas">
+              plumbers
+            </Link>
+            .
+          </>
+        ),
+      },
+    ],
+  },
+  {
+    id: "suburbs",
+    at: "faq",
+    layout: "list",
+    h2: "Growing Suburbs: Celina, Princeton, Melissa and Anna",
+    lead: (
+      <>
+        These four were among the fastest-growing cities in Texas in the latest{" "}
+        <a href="https://www.fox4news.com/news/texas-cities-fastest-growing">
+          Census figures reported by FOX 4
+        </a>
+        . New homes bring new searches, but a page only helps when you have
+        something real to say.
+      </>
+    ),
+    more: [
+      "If you haven’t worked there yet, leave the page for later. Add the city as a service area, finish a few jobs, then write about them. A copied page with a new city name can count as spam.",
+    ],
+    listTitle: "Build a suburb page once you have",
+    points: [
+      "Finished jobs in that city, with your own photos",
+      "Crews who can get there without a long drive",
+      "Something specific to say, such as work on newer homes",
+      "A main service page that already does its job",
+    ],
+  },
+];
+
+const reading: ReadingLinks = {
+  title: "Related local SEO pages",
+  items: [
+    {
+      href: "/services/dallas-fort-worth/digital-marketing-agency",
+      label: "Marketing for Fort Worth and Dallas: every channel in one plan",
+    },
+    {
+      href: "/services/industry/local-seo-services-for-hvac",
+      label: "HVAC SEO: more heating and cooling calls from Google",
+    },
+    {
+      href: "/services/gbp-reinstatement-service",
+      label: "Suspended Google Business Profile? How reinstatement works",
+    },
+    {
+      href: "/services/electrician-marketing-agency",
+      label: "Electrician marketing: SEO, ads and leads",
+    },
+    {
+      href: "/services/local-service-ads-agency",
+      label: "Local Services Ads: pay-per-lead ads above the map",
+    },
+    {
+      href: "/services/home-inspector-marketing/texas",
+      label: "Texas home inspectors: local SEO and marketing",
+    },
+  ],
+};
+
 const servedCities = [
-  "Dallas",
   "Fort Worth",
+  "Dallas",
   "Arlington",
   "Plano",
   "Frisco",
@@ -669,8 +823,8 @@ const jsonLd = [
     "@id": `${PAGE_URL}#service`,
     name: "Local SEO for Dallas–Fort Worth businesses",
     alternateName: [
-      "Dallas local SEO",
       "Fort Worth local SEO",
+      "Dallas local SEO",
       "DFW local SEO",
     ],
     serviceType: [
@@ -692,6 +846,7 @@ const jsonLd = [
       "@type": "Offer",
       name: `${plan.name} local SEO plan`,
       description: plan.subtitle,
+      url: `${PAGE_URL}#dfw-price-h`,
       priceSpecification: {
         "@type": "UnitPriceSpecification",
         price: Number(plan.price.replace(/[$,]/g, "")),
@@ -780,10 +935,13 @@ function HubSide({ items, label }: { items: typeof hubLeft; label: string }) {
 export default function DallasFortWorthLocalSeoPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      {jsonLd.map((entry) => (
+        <script
+          key={entry["@id"]}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(entry) }}
+        />
+      ))}
 
       <main className="dk-root loc-page">
         {/* ============================================================ HERO */}
@@ -823,10 +981,10 @@ export default function DallasFortWorthLocalSeoPage() {
               That Wins the Map Pack
             </Strip>
             <p className={cx(LEAD, "tw:mx-auto tw:mt-7 tw:max-w-[760px]")}>
-              Our local SEO services lift Dallas–Fort Worth businesses into the
-              Google Map Pack and AI answers, so nearby customers call you
-              first, from Denton to Mansfield. One flat monthly plan, no
-              long-term contract.
+              Local SEO services for small businesses in Fort Worth, Dallas and
+              the suburbs that want more calls from Google Maps, Search and AI
+              answers. We start with the area around your address, on one flat
+              monthly plan with no long-term contract.
             </p>
             <TrustLogos
               mapHref={SITE_CONTACT.mapHref}
@@ -868,7 +1026,7 @@ export default function DallasFortWorthLocalSeoPage() {
               </span>
               <div>
                 <p className="tw:mb-2.5 tw:text-[15.5px]/[1.45] tw:text-white/80">
-                  Our goal in every DFW suburb you serve
+                  Our goal on the map around your address
                 </p>
                 <b className={BIG}>Top 3</b>
               </div>
@@ -952,7 +1110,7 @@ export default function DallasFortWorthLocalSeoPage() {
             <div className="tw:grid tw:grid-cols-2 tw:items-start tw:gap-14 tw:max-bsxl:gap-10 tw:max-bslg:grid-cols-1">
               <div className="tw:relative">
                 <Strip id="dfw-about-h">
-                  Local SEO in Dallas <br />
+                  Local SEO in Fort Worth and Dallas <br />
                   That Gets You Picked.
                 </Strip>
                 <HandArrow className="tw:absolute tw:top-[calc(100%+18px)] tw:left-[32%] tw:w-[230px] tw:max-bslg:hidden" />
@@ -962,9 +1120,9 @@ export default function DallasFortWorthLocalSeoPage() {
                 <p className={cx(LEAD, "tw:mb-6")}>
                   Search for a plumber or a dentist anywhere in DFW and Google
                   shows three businesses on the map. Those three take most of
-                  the calls. Our job is to make one of them yours, with a fully
-                  built profile, a steady stream of reviews, consistent listings
-                  and pages for the suburbs you serve.
+                  the calls. Our job is to give you a fair shot at one of those
+                  places, with a complete profile, honest reviews, matching
+                  listings and a strong page for each service.
                 </p>
                 <p className={cx(LEAD, "tw:mb-6")}>
                   As a local SEO company for Dallas–Fort Worth service
@@ -1003,14 +1161,14 @@ export default function DallasFortWorthLocalSeoPage() {
           <Wrap>
             <RowHead>
               <Strip id="dfw-svc-h">
-                Local SEO Services <br />
-                Dallas Businesses Rely On
+                Local SEO Services for <br />
+                Dallas and Fort Worth
               </Strip>
               <div className="tw:flex tw:max-w-[460px] tw:flex-col tw:items-start tw:gap-[22px]">
                 <p className={LEAD}>
-                  Everything that lifts a DFW business on Google Maps and in
-                  search. Each plan covers profile management, review growth,
-                  listing cleanup and a monthly report.
+                  Six parts of the work, from your Google profile to AI answers.
+                  Each plan covers profile management, review growth, listing
+                  cleanup and a monthly report.
                 </p>
                 <Pill href="#dfw-contact">Get My DFW Map Pack Audit</Pill>
               </div>
@@ -1064,6 +1222,8 @@ export default function DallasFortWorthLocalSeoPage() {
           </Wrap>
         </Section>
 
+        <GuideSlot blocks={guides} at="services" />
+
         {/* ======================================================== FEATURES */}
         <Section labelledBy="dfw-feat-h" tone="white">
           <Wrap>
@@ -1071,8 +1231,7 @@ export default function DallasFortWorthLocalSeoPage() {
               id="dfw-feat-h"
               title="Three Ways We Lift DFW Businesses on Google Maps"
             >
-              What our local SEO does for every Dallas–Fort Worth client, month
-              after month.
+              What we work on each month for a Dallas–Fort Worth business.
             </CenterHead>
             {features.map((feature, i) => (
               <div
@@ -1263,17 +1422,17 @@ export default function DallasFortWorthLocalSeoPage() {
                 </Strip>
                 <p className="tw:mt-6 tw:mb-[22px] tw:max-w-[56ch] tw:text-lg/[1.65] tw:text-[#b7c4dd]">
                   Google favors businesses close to the person searching, so a
-                  shop in Dallas rarely shows up in Fort Worth by default. We
+                  shop in Fort Worth rarely shows up in Dallas by default. We
                   measure your Map Pack position from each suburb you serve, not
-                  only from your address, and widen your reach month after
-                  month.
+                  only from your address, so you can see where the map works for
+                  you and where ads or pages make more sense.
                 </p>
                 <TickList
                   tone="gold"
                   className="tw:mb-[30px] tw:text-white"
                   items={[
                     "Grid scans across the metro",
-                    "Pages for the suburbs you want",
+                    "Pages planned from real gaps",
                     "City-by-city progress each month",
                   ]}
                 />
@@ -1322,6 +1481,8 @@ export default function DallasFortWorthLocalSeoPage() {
             </div>
           </Wrap>
         </Section>
+
+        <GuideSlot blocks={guides} at="band" />
 
         {/* ========================================================= REVIEWS */}
         <Section labelledBy="dfw-love-h">
@@ -1461,6 +1622,8 @@ export default function DallasFortWorthLocalSeoPage() {
           </Wrap>
         </Section>
 
+        <GuideSlot blocks={guides} at="faq" />
+
         {/* ============================================================= FAQ */}
         <Section labelledBy="dfw-faq-h">
           <Wrap>
@@ -1477,7 +1640,9 @@ export default function DallasFortWorthLocalSeoPage() {
                   className="tw:group tw:border-t tw:border-(--line) tw:first:border-t-0"
                 >
                   <summary className="tw:flex tw:cursor-pointer tw:items-center tw:justify-between tw:gap-5 tw:py-[22px] tw:text-xl tw:font-medium tw:tracking-[-0.01em] tw:text-(--ink) tw:max-bsmd:text-[17.5px]">
-                    {item.q}
+                    <h3 className="tw:[font:inherit] tw:[letter-spacing:inherit]">
+                      {item.q}
+                    </h3>
                     <FiPlus
                       aria-hidden="true"
                       className="tw:size-[22px] tw:flex-none tw:transition-transform tw:duration-200 tw:group-open:rotate-45"
@@ -1495,6 +1660,7 @@ export default function DallasFortWorthLocalSeoPage() {
                 </details>
               ))}
             </div>
+            <RelatedReading reading={reading} />
           </Wrap>
         </Section>
 
@@ -1575,6 +1741,8 @@ export default function DallasFortWorthLocalSeoPage() {
         </Section>
 
         {/* ============================================================ BAND */}
+        {/* Heading smaller, as on every location page (owner, 28 Dec
+            2026; was clamp(38px, 5.4vw, 82px)). */}
         <section
           className="tw:bg-[radial-gradient(45%_120%_at_22%_110%,rgba(234,67,52,0.18)_0%,transparent_60%),radial-gradient(40%_120%_at_78%_100%,rgba(253,193,21,0.32)_0%,transparent_60%),linear-gradient(100deg,#e4ecfb_0%,#f3eef6_55%,#fde9df_100%)] tw:py-16 tw:max-bssm:py-[60px]"
           aria-labelledby="dfw-band-h"
@@ -1582,8 +1750,9 @@ export default function DallasFortWorthLocalSeoPage() {
           <Wrap className="tw:flex tw:flex-wrap tw:items-center tw:justify-between tw:gap-x-14 tw:gap-y-8 tw:max-bslg:flex-col tw:max-bslg:items-start">
             <h2
               id="dfw-band-h"
-              className="tw:max-w-[16ch] tw:text-[clamp(38px,5.4vw,82px)] tw:leading-none tw:tracking-[-0.04em]"
+              className="tw:max-w-[21ch] tw:text-[clamp(32px,4vw,60px)] tw:leading-none tw:tracking-[-0.04em] tw:text-balance"
             >
+              {/* Wider box so "Dallas–Fort Worth." stays on one line. */}
               Own the Map Pack{" "}
               <span className="tw:text-(--blue)">
                 Across Dallas–Fort Worth.

@@ -28,6 +28,8 @@ import type {
 import type { HubApp } from "@/components/rd/dfw-kit/hub";
 import {
   buildBreadcrumbJsonLd,
+  buildOfferCatalog,
+  buildPlanOffers,
   SITE_URL,
 } from "@/shared/seoSchemas";
 import {
@@ -57,7 +59,9 @@ import {
 const PAGE_PATH = "/services/delaware/seo";
 
 export const metadata: Metadata = {
-  title: { absolute: "Delaware SEO Company | SEO Services in Delaware & Dover, DE" },
+  title: {
+    absolute: "Delaware SEO Company | SEO Services in Delaware & Dover, DE",
+  },
   description:
     "Delaware SEO company for Wilmington, Dover and Lewes: local SEO, Google Business Profile, technical SEO and content that help Delaware businesses rank higher.",
   keywords: [
@@ -129,6 +133,16 @@ const serviceJsonLd = {
     "@type": "BusinessAudience",
     name: "Businesses across New Castle, Kent and Sussex County, Delaware",
   },
+  offers: buildPlanOffers(PAGE_PATH),
+  hasOfferCatalog: buildOfferCatalog("Delaware SEO Services", [
+    "Google Business Profile Setup and Management",
+    "Keyword and Competitor Research",
+    "Technical and On-Page SEO",
+    "Local Citations and Link Building",
+    "Google Review Growth",
+    "AI Search Optimization",
+    "Monthly SEO Reporting",
+  ]),
 };
 
 /* FAQ (24 Oct 2026): questions owners search before hiring an SEO company;
@@ -155,9 +169,14 @@ const DelSeoFaqs = [
       "Three things. We plan SEO county by county, from Wilmington to the beach towns. We specialize in Google Business Profiles, with 1,500+ optimized and 900+ suspended profiles reinstated. And our reports focus on calls and booked work rather than keyword positions alone.",
   },
   {
-    question: "Can SEO be built into a new website?",
+    question: "What can a small SEO budget do in Delaware?",
     answer:
-      "Yes, and doing both at once costs less. When we build your site, target keywords, tidy page structure and schema are part of the plan from day one, so you never pay a second time to fix search problems after launch. Our Delaware web design service handles the build.",
+      "Affordable SEO works when it is narrow. Start with your Google Business Profile, steady honest reviews and the one or two service pages that earn the most. Leave blog posts, extra towns and link work until those are bringing calls. A small business outside the busiest towns can often begin this way.",
+  },
+  {
+    question: "Should I hide my home address on Google?",
+    answer:
+      "Yes, if customers don't come to you. Google asks service-area businesses to remove the address and list the areas they serve instead. The profile can still appear on the map, but Google keeps using your real base to judge distance, so list only the places you actually travel to.",
   },
   {
     question: "Do you sell one-time SEO projects?",
@@ -165,9 +184,9 @@ const DelSeoFaqs = [
       "Yes. Technical cleanups, site migrations and suspended-profile rescues work well as fixed-scope projects. Ongoing ranking work, meaning content, links and reviews, runs monthly because search rewards steady effort. Our local SEO packages page lists what each plan covers.",
   },
   {
-    question: "How do beach-season searches affect SEO in Sussex County?",
+    question: "When should a Lewes or Rehoboth business start SEO for summer?",
     answer:
-      "A lot. Searches in Lewes, Rehoboth Beach and the coastal towns climb in summer, so we publish content and update profiles before the season starts, keep holiday hours accurate on Google, and shift focus to year-round resident services once the crowds leave. That is the seasonal SEO Lewes businesses need.",
+      "In winter. New pages and profile changes need time to settle before summer searches rise in Lewes, Rehoboth Beach and the rest of Sussex County. Aim to have services, photos and seasonal hours finished by early spring, then move back to year-round resident searches after Labor Day.",
   },
   {
     question: "Can an SEO company guarantee first-page rankings?",
@@ -177,12 +196,12 @@ const DelSeoFaqs = [
   {
     question: "Do I need an SEO company based in Delaware?",
     answer:
-      "No. What matters is a plan built around Delaware's towns and the way people here search. Zonic Media is registered in Delaware and works with clients across all three counties by phone, email and video, so you get county-level SEO without paying for a storefront.",
+      "No. What matters is a plan built around Delaware's towns and the way people here search. Zonic Media is registered in Delaware and works remotely. Our SEO is available to businesses in New Castle, Kent and Sussex County by phone, email and video, with no office visits needed.",
   },
   {
     question: "How do I pick the best SEO company in Delaware?",
     answer:
-      "Look for three things: Delaware clients and reviews you can check, reports built on calls and leads rather than rankings alone, and a plan written for your towns. We show our 5.0 Google rating openly and price every plan after a free audit.",
+      "Look for three things: reviews you can check, reports built on calls and leads rather than rankings alone, and a plan written for your towns. We show our 5.0 Google rating openly and price every plan after a free audit.",
   },
 ];
 
@@ -378,10 +397,10 @@ const data: DelawareData = {
     h2: "What a Delaware SEO Expert Does Differently",
     leads: [
       <>
-        Out-of-state firms often treat Delaware as one market. A local SEO
-        expert knows that ranking in Lewes and ranking in Wilmington are
-        separate jobs, and that reviews from real Delaware customers carry
-        weight a bought link never will.
+        Many SEO plans treat Delaware as one market. A careful SEO expert or
+        consultant treats Lewes and Wilmington as separate jobs, with their own
+        searches, rivals and season, and builds on honest reviews instead of
+        bought links.
       </>,
       <>
         All work stays in-house. Want calls while rankings build? We pair SEO
@@ -512,7 +531,7 @@ const data: DelawareData = {
       {
         icon: <RiSearchLine aria-hidden="true" />,
         title: "Local Search Is Our Specialty",
-        desc: "We focus on Maps, local search and the calls they bring, starting with businesses across Delaware.",
+        desc: "We focus on Maps, local search and the calls they bring, for businesses across Delaware.",
       },
       {
         icon: <FiZap aria-hidden="true" />,
@@ -689,6 +708,118 @@ const hubRight: HubApp[] = [
 
 const extras: DelawareExtras = {
   kind: "seo",
+  guides: [
+    {
+      id: "towns",
+      at: "services",
+      layout: "cards",
+      h2: "SEO for Dover, Kent County and the Beach Towns",
+      lead: (
+        <>
+          Can one Google Business Profile cover all of Delaware? You can list up
+          to{" "}
+          <a href="https://support.google.com/business/answer/9157481?hl=en">
+            20 service areas
+          </a>
+          , but Google also ranks by distance, so a Dover profile rarely leads
+          the map in Wilmington or Lewes. Use one honest profile for your real
+          base, then measure each town separately.
+        </>
+      ),
+      cards: [
+        {
+          title: "Dover and Kent County",
+          body: "Dover sits mid-state, so many businesses here drive both north and south. Get the profile, reviews and main service page right for Dover first. Add Smyrna, Camden or Milford when you have jobs there to show.",
+          href: "/blog/delaware-seo-best-practices-2026",
+          link: "Delaware ranking guide",
+        },
+        {
+          title: "Lewes and Rehoboth Beach",
+          body: "Summer brings visitors and winter leaves residents, and they search for different things. Finish seasonal pages, hours and photos before spring, and keep a separate page for the work locals need all year.",
+          href: "/blog/coastal-delaware-seo",
+          link: "Beach town SEO guide",
+        },
+        {
+          title: "Inland Sussex County",
+          body: "Georgetown, Seaford and Millsboro customers live here year-round. Leave the beach wording out and write plain service pages for what they need in any month, with photos from jobs in those towns.",
+        },
+      ],
+    },
+    {
+      id: "contractors",
+      at: "faq",
+      layout: "list",
+      h2: "SEO for Delaware Contractors",
+      lead: (
+        <>
+          Homeowners compare plumbers, roofers, HVAC companies and remodelers
+          before they call. Our{" "}
+          <Link href="/services/seo-for-contractors">contractor SEO work</Link>{" "}
+          puts the answers they look for on the page and on your Google profile.
+        </>
+      ),
+      more: [
+        <>
+          Delaware requires businesses doing construction work to{" "}
+          <a href="https://onestop.delaware.gov/Operate_Contractors">
+            register with the state
+          </a>
+          . Showing that registration on your site gives homeowners something
+          they can check. Confirm with the state or your lawyer what applies to
+          your trade.
+        </>,
+      ],
+      listTitle: "What we set up for a contractor",
+      points: [
+        "A page for each trade service you want more of",
+        "Service areas that match where your crews really go",
+        "Your home address hidden if customers don't visit it",
+        "Registration details beside the quote form",
+        "Photos of finished jobs, with the town and the type of work",
+      ],
+    },
+    {
+      id: "ai-seo",
+      at: "band",
+      layout: "cards",
+      h2: "AI SEO for Delaware Businesses",
+      lead: (
+        <>
+          Some customers now read an AI answer before they see a list of
+          websites. Good SEO is still the base, and our{" "}
+          <Link href="/services/ai-seo-services">AI SEO services</Link> build on
+          it. No SEO company can guarantee a mention.
+        </>
+      ),
+      cards: [
+        {
+          title: "Google AI Overviews",
+          body: "These answers draw on pages Google already has in its search results. We put a short, complete answer at the top of your service pages, so there is something clear to quote.",
+        },
+        {
+          title: "ChatGPT and Gemini",
+          body: "They compare what different sites say about you. We match your business details across your website, profile and directories, and fix old addresses and phone numbers first.",
+        },
+        {
+          title: "How we check it",
+          body: "Each month we ask the questions a Delaware customer would ask and note which businesses are named. Your next pages and fixes come from the gaps.",
+        },
+      ],
+    },
+  ],
+  reading: {
+    title: "More on Delaware SEO",
+    items: [
+      {
+        href: "/blog/coastal-delaware-seo",
+        label: "Beach town SEO: Lewes, Rehoboth and Long Neck",
+      },
+      {
+        href: "/blog/delaware-seo-best-practices-2026",
+        label: "Delaware SEO best practices: a local ranking guide",
+      },
+    ],
+  },
   pricing: {
     title: "SEO Plans and Pricing for Delaware",
     lead: "Month-to-month SEO plans for Delaware businesses, from Business Profile basics to multi-location growth.",
@@ -752,7 +883,7 @@ const extras: DelawareExtras = {
       {
         label: "Keywords & content",
         title: "Target the Searches Buyers Make",
-        body: "The wrong keywords waste months. We choose the terms Delaware customers use when they're ready to hire, then give each service and town its own page so Google can match you to those searches.",
+        body: "The wrong keywords waste months. We choose the terms Delaware customers use when they're ready to hire, then give each main service its own page so Google can match you to those searches.",
         points: [
           {
             t: "Ready-to-hire terms",
@@ -761,7 +892,7 @@ const extras: DelawareExtras = {
           { t: "Service pages", d: "A page per service, written to rank." },
           {
             t: "Town pages",
-            d: "Dover, Wilmington, Lewes and your other towns.",
+            d: "Added where you have finished work to show.",
           },
           { t: "Monthly tracking", d: "Each target term checked every month." },
         ],

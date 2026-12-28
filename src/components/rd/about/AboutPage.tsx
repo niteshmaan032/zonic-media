@@ -391,9 +391,9 @@ export function AboutPage() {
                 </Strip>
                 <p className={cx(LEAD, LINKS, "tw:mt-7 tw:max-w-[620px]")}>
                   Zonic Media is a digital marketing agency for small and
-                  mid-size businesses. Our in-house team helps businesses across
-                  the US get found on Google and turn searches into calls, with
-                  local SEO, Google Business Profile,{" "}
+                  mid-size businesses. Our in-house team helps them get found on
+                  Google and turn searches into calls, with local SEO, Google
+                  Business Profile,{" "}
                   <Link href="/services/web-design">website design</Link> and{" "}
                   <Link href="/services/google-ads">Google Ads</Link>.
                 </p>
@@ -507,10 +507,10 @@ export function AboutPage() {
                         Where we work
                       </span>
                       <b className="tw:mt-1 tw:block tw:text-[clamp(22px,2vw,28px)] tw:leading-tight tw:font-medium">
-                        Across the US
+                        Anywhere, remotely
                       </b>
                       <p className="tw:mt-2.5 tw:text-[15px]/[1.45] tw:text-white/75">
-                        Serving small and mid-size businesses in all 50 states
+                        Small and mid-size businesses, wherever they are
                       </p>
                     </div>
                   </div>
@@ -541,9 +541,9 @@ export function AboutPage() {
                 <Label>Who we are</Label>
                 <p className={cx(LEAD, "tw:mb-6")}>
                   We are a small business marketing agency run by a senior,
-                  in-house team. Our clients are small and
-                  mid-size businesses that want more calls and bookings from
-                  Google, from single-location trades to multi-location firms.
+                  in-house team. Our clients are small and mid-size businesses
+                  that want more calls and bookings from Google, from
+                  single-location trades to multi-location firms.
                 </p>
                 <p className={cx(LEAD, "tw:mb-8")}>
                   You get big-agency strategy and tools without the overhead:
@@ -558,7 +558,7 @@ export function AboutPage() {
 
             <div className="tw:relative tw:mt-[110px] tw:grid tw:grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)] tw:gap-6 tw:max-bssm:mt-[84px] tw:max-bssm:grid-cols-1">
               <RatingBadge
-                text="ABOUT ZONIC MEDIA • SERVING THE US •"
+                text="ABOUT ZONIC MEDIA • WORKING REMOTELY •"
                 className="tw:absolute tw:-top-24 tw:left-[calc(32%-96px)] tw:z-2 tw:max-bslg:-top-[75px] tw:max-bslg:left-[calc(32%-75px)] tw:max-bssm:-top-16 tw:max-bssm:right-6 tw:max-bssm:left-auto"
               />
               <div className="tw:relative tw:h-[460px] tw:overflow-hidden tw:rounded-(--r-xl) tw:max-bsxl:h-[420px] tw:max-bssm:h-auto">
@@ -573,11 +573,11 @@ export function AboutPage() {
                     </span>
                   }
                   kicker="Where we work"
-                  title="Remote-first, US-wide"
+                  title="Remote-first, worldwide"
                   points={[
-                    "Clients in every US state",
-                    "Remote-first team, US-wide clients",
                     "Small and mid-size businesses",
+                    "Calls, reports and access online",
+                    "You own every account",
                     "Month to month, no lock-in",
                   ]}
                   foot={`Call ${SITE_CONTACT.phoneDisplay}`}
@@ -800,19 +800,18 @@ export function AboutPage() {
                 <CoverageMapUi
                   facts={[
                     { strong: "Remote", label: "Team setup" },
-                    { strong: "5", label: "Local market pages" },
-                    { strong: "50", label: "States served" },
+                    { strong: "6", label: "Local market pages" },
+                    { strong: "Any", label: "Location welcome" },
                   ]}
                 />
               </div>
               <div>
                 <Strip id="ab-where-h" size="card" className="tw:text-white">
-                  Working With Businesses Across the US
+                  Working With Businesses Wherever They Are
                 </Strip>
                 <p className="tw:mt-6 tw:max-w-[56ch] tw:text-lg/[1.65] tw:text-[#b7c4dd]">
-                  Our team works remote-first, so we take on small and
-                  mid-size businesses in every US state, with clients
-                  as far away as Canada, the UK and Australia.
+                  We work remotely with small and mid-size businesses, wherever
+                  they are. Calls, reports and account access all happen online.
                 </p>
                 <p
                   className={cx(
@@ -835,10 +834,14 @@ export function AboutPage() {
                   ,{" "}
                   <Link href="/services/nyc/digital-marketing">
                     New York City
-                  </Link>{" "}
-                  and{" "}
+                  </Link>
+                  ,{" "}
                   <Link href="/services/dallas-fort-worth/digital-marketing-agency">
                     Dallas–Fort Worth
+                  </Link>{" "}
+                  and{" "}
+                  <Link href="/services/florida/digital-marketing">
+                    Florida
                   </Link>
                   .
                 </p>
@@ -1063,7 +1066,7 @@ export function AboutPage() {
                   "Free, no obligation",
                   "Month to month",
                   "In-house team",
-                  "Clients in every US state",
+                  "Works with businesses worldwide",
                 ].map((t) => (
                   <li key={t} className="tw:flex tw:items-center tw:gap-2">
                     <FiCheck aria-hidden="true" className="tw:text-(--green)" />

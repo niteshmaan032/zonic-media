@@ -3,13 +3,11 @@ import {
   FiBarChart2,
   FiCalendar,
   FiCheck,
-  FiCloudLightning,
   FiCompass,
   FiMapPin,
   FiMessageSquare,
   FiPhone,
   FiTrendingUp,
-  FiZap,
 } from "react-icons/fi";
 import {
   SiGoogle,
@@ -27,8 +25,8 @@ import "./flMarketing.css";
 
 /* UI for the Florida digital marketing page only (18 Nov 2026); none of it
    appears on another page. Feature panels (two-season demand calendar,
-   storm-mode campaign switch, AI answers across Florida cities), the four
-   process steps, the storm-prep phone, the statewide lead map on the dark
+   repair-to-maintenance campaign switch, AI answers across Florida cities), the four
+   process steps, the fall maintenance phone, the statewide lead map on the dark
    card and the thermometer scorecard. Illustrations: "Your Company", no
    prices or client figures. */
 
@@ -53,8 +51,8 @@ const SEASONS: {
     ink: "#7c4a03",
   },
   {
-    name: "Hurricane season",
-    spans: [[6, 11]],
+    name: "Summer cooling season",
+    spans: [[5, 9]],
     bg: "#bae6fd",
     ink: "#075985",
   },
@@ -62,7 +60,7 @@ const SEASONS: {
 
 const PLAYS: [string, string][] = [
   ["Mar", "Review push before the season ends"],
-  ["May", "Storm-ready pages and ads prepared"],
+  ["May", "Summer service pages and ads prepared"],
   ["Sep", "Seasonal ads ramp up for October"],
 ];
 
@@ -120,26 +118,28 @@ export function FloridaSeasonsUi() {
   );
 }
 
-const STORM_SERVICES = [
-  "Roof tarping",
-  "Water removal",
-  "Tree removal",
-  "Generator repair",
+const PLANNED_SERVICES = [
+  "AC tune-up",
+  "Pool heater check",
+  "Drain cleaning",
+  "Dryer vent cleaning",
 ];
 
-/** A contractor's campaign switching from everyday ads to storm response. */
+/** A contractor's campaign switching from repair ads to booked-ahead
+    maintenance offers for the quiet weeks (28 Dec 2026; the export keeps its
+    old name because DelawareUi imports it). */
 export function StormModeUi() {
   return (
     <div className={CARD}>
       <UiHead
-        icon={<FiCloudLightning />}
+        icon={<FiCalendar />}
         tone="gold"
         title="Campaign mode"
         right={
           <Flip
             n={2}
-            from={<Chip tone="muted">Everyday</Chip>}
-            to={<Chip tone="red">Storm response</Chip>}
+            from={<Chip tone="muted">Repairs</Chip>}
+            to={<Chip tone="green">Maintenance</Chip>}
           />
         }
       />
@@ -152,33 +152,33 @@ export function StormModeUi() {
             className="tw:col-start-1 tw:row-start-1 tw:opacity-0"
             style={run("de-swap-a2")}
           >
-            Roof Repair and Replacement in Tampa
+            AC Repair in Tampa, Same-Week Visits
           </span>
           <span
             className="tw:col-start-1 tw:row-start-1"
             style={run("de-swap-b2")}
           >
-            24/7 Emergency Roof Tarping, Tampa Bay
+            Book Your Fall AC Tune-Up, Tampa Bay
           </span>
         </span>
         <span className="tw:mt-1 tw:block tw:text-[12px]/[1.45] tw:text-(--text)">
-          Local crews on call, photos for your insurance claim, same-day visits.
+          Licensed technicians, clear prices and a time that suits you.
         </span>
         <span className="tw:mt-2.5 tw:flex tw:items-center tw:justify-center tw:gap-1.5 tw:rounded-full tw:bg-(--blue) tw:py-1.5 tw:text-[12px] tw:font-semibold tw:text-white">
           <FiPhone className="tw:size-3.5" /> Call now
         </span>
       </div>
       <ul className="tw:mt-3 tw:flex tw:flex-wrap tw:gap-1.5">
-        {STORM_SERVICES.map((s, i) => (
+        {PLANNED_SERVICES.map((s, i) => (
           <li key={s} style={inAt(i + 2)}>
             <Chip tone="amber">
-              <FiZap /> {s}
+              <FiCheck /> {s}
             </Chip>
           </li>
         ))}
       </ul>
       <p className="tw:mt-3 tw:text-[11.5px] tw:text-(--muted)">
-        Switched on when a storm is named, off once cleanup ends.
+        Switched on for quiet weeks, off when repair calls pick up.
       </p>
     </div>
   );
@@ -199,7 +199,7 @@ const ASKS: {
     tone: "green",
   },
   {
-    q: "Roof inspection after a storm in Fort Myers",
+    q: "Who repairs tile roofs in Fort Myers?",
     engine: <SiGoogle />,
     color: "#4285f4",
     status: "Cited",
@@ -286,7 +286,7 @@ const CHANNEL_TONE: Record<string, string> = {
 const LAUNCH: string[] = [
   "Call and form tracking live",
   "Seasonal ads scheduled",
-  "Storm-ready pages drafted",
+  "Summer service pages drafted",
   "Review requests switched on",
 ];
 
@@ -425,15 +425,16 @@ export function flMarketingStepUis(
 
 /* ---------------------------------------------------------- journey */
 
-/** A contractor's storm-season page on a phone, with a booking landing.
-    Decorative (the frame is aria-hidden). */
+/** A contractor's fall maintenance page on a phone, with a booking landing.
+    Decorative (the frame is aria-hidden). Export name kept: the template
+    imports it. */
 export function StormPrepPhone() {
   return (
     <PhoneFrame>
       <div className="tw:absolute tw:inset-0 tw:flex tw:flex-col tw:pt-[38px] tw:text-(--ink)">
         <div className="tw:flex tw:items-center tw:gap-2 tw:bg-[#fef3c7] tw:px-3 tw:py-2 tw:text-[10.5px] tw:font-semibold tw:text-[#7c4a03]">
-          <FiCloudLightning className="tw:size-3.5 tw:flex-none" />
-          Hurricane season starts June 1 · plan ahead
+          <FiCalendar className="tw:size-3.5 tw:flex-none" />
+          Fall visits now open · pick your day
         </div>
         <div className="tw:flex tw:items-center tw:justify-between tw:px-3 tw:py-2.5">
           <b className="tw:text-[13px]">Your Company</b>
@@ -446,28 +447,30 @@ export function StormPrepPhone() {
             <FiMapPin className="tw:size-2.5" /> Tampa Bay · Sarasota
           </span>
           <b className="tw:mt-2.5 tw:block tw:text-[19px]/[1.15] tw:font-semibold">
-            Get storm-ready before the season
+            Book your fall AC visit
           </b>
           <span className="tw:mt-2 tw:block tw:text-[11px]/[1.45] tw:text-white/80">
-            Pre-storm inspections and repairs from a local, licensed crew.
+            A yearly check by a licensed technician, at a time you choose.
           </span>
           <span className="tw:mt-3.5 tw:block tw:rounded-full tw:bg-[#fdc115] tw:py-2 tw:text-center tw:text-[12px] tw:font-semibold tw:text-(--ink)">
-            Book a pre-storm check
+            Choose a time
           </span>
         </div>
         <ul className="tw:mx-3 tw:mt-3 tw:grid tw:gap-1.5">
-          {["Roof inspection", "Generator test", "Shutter check"].map(
-            (s, i) => (
-              <li
-                key={s}
-                className="tw:flex tw:items-center tw:justify-between tw:rounded-[12px] tw:bg-(--panel) tw:px-3 tw:py-2 tw:text-[11.5px] tw:font-medium"
-                style={inAt(i + 1)}
-              >
-                {s}
-                <FiCheck className="tw:text-(--green)" />
-              </li>
-            ),
-          )}
+          {[
+            "Filter and coil cleaned",
+            "Drain line cleared",
+            "Thermostat tested",
+          ].map((s, i) => (
+            <li
+              key={s}
+              className="tw:flex tw:items-center tw:justify-between tw:rounded-[12px] tw:bg-(--panel) tw:px-3 tw:py-2 tw:text-[11.5px] tw:font-medium"
+              style={inAt(i + 1)}
+            >
+              {s}
+              <FiCheck className="tw:text-(--green)" />
+            </li>
+          ))}
         </ul>
         <div
           className="tw:absolute tw:inset-x-3 tw:bottom-4 tw:flex tw:items-center tw:gap-2.5 tw:rounded-[14px] tw:bg-white tw:px-3 tw:py-2.5 tw:[box-shadow:var(--lift)]"
@@ -477,7 +480,7 @@ export function StormPrepPhone() {
             <FiCalendar className="tw:size-3.5" />
           </span>
           <span className="tw:text-[11px]/[1.3]">
-            <b className="tw:block">Inspection booked</b>
+            <b className="tw:block">Tune-up booked</b>
             Saturday 9:00 AM · Clearwater
           </span>
         </div>

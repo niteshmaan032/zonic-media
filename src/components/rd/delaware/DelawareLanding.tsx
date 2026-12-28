@@ -31,6 +31,7 @@ import {
   Wrap,
   cx,
 } from "@/components/rd/dfw-kit/primitives";
+import { GuideSlot, RelatedReading } from "@/components/rd/dfw-kit/guide";
 import { BannerLoops, GRAIN } from "@/components/rd/dfw-kit/banner";
 import { PlatformHub } from "@/components/rd/dfw-kit/hub";
 import { PricingSection } from "@/components/rd/home/HomePricing";
@@ -118,7 +119,7 @@ const PLACE: Record<DelawareKind, string> = {
   marketing: "Delaware",
   seo: "Delaware",
   web: "Delaware",
-  wilmington: "Wilmington",
+  wilmington: "Wilmington, DE",
   "phl-marketing": "Philadelphia",
   "phl-seo": "Philadelphia",
   "phl-ppc": "Philadelphia",
@@ -310,7 +311,11 @@ export function DelawareLanding({
               as="h1"
               id="de-h1"
               size="hero"
-              className="tw:mx-auto tw:max-w-[1060px] tw:text-balance tw:bssm:text-[clamp(38px,4.3vw,64px)]"
+              className={cx(
+                "tw:mx-auto tw:max-w-[1060px] tw:text-balance tw:bssm:text-[clamp(38px,4.3vw,64px)]",
+                // Pages that ask for two lines get the full width.
+                hero.h1TwoLines && "tw:bssm:max-w-none",
+              )}
             >
               {withPin(hero.h1Start, PLACE[kind])}{" "}
               <br className="tw:max-bssm:hidden" />
@@ -658,6 +663,9 @@ export function DelawareLanding({
           </Wrap>
         </Section>
 
+        {/* Answer sections for the page's main questions (28 Dec 2026). */}
+        <GuideSlot blocks={extras.guides} at="services" />
+
         {/* ========================================================== CITIES */}
         {/* Florida hub: links each city page (owner, 18 Nov 2026). */}
         {extras.cities ? (
@@ -769,6 +777,8 @@ export function DelawareLanding({
             </Wrap>
           </Section>
         )}
+
+        <GuideSlot blocks={extras.guides} at="band" />
 
         {/* ========================================================= JOURNEY */}
         <Section labelledBy="de-why-h">
@@ -1444,6 +1454,8 @@ export function DelawareLanding({
           />
         ) : null}
 
+        <GuideSlot blocks={extras.guides} at="faq" />
+
         {/* ============================================================= FAQ */}
         <Section labelledBy="de-faq-h">
           <Wrap>
@@ -1480,6 +1492,7 @@ export function DelawareLanding({
                 </details>
               ))}
             </div>
+            <RelatedReading reading={extras.reading} />
             <FlCityLinks kind={kind} />
           </Wrap>
         </Section>
@@ -1589,9 +1602,34 @@ export function DelawareLanding({
               />
               <h2
                 id="de-close-h"
-                className="tw:mx-auto tw:max-w-[16ch] tw:text-[clamp(34px,5vw,74px)] tw:leading-[1.06] tw:tracking-[-0.035em] tw:text-white tw:text-balance"
+                className={cx(
+                  // Smaller on every location page (owner, 28 Dec 2026; was
+                  // clamp(34px,5vw,74px)).
+                  "tw:mx-auto tw:max-w-[16ch] tw:text-[clamp(30px,3.8vw,56px)] tw:leading-[1.06] tw:tracking-[-0.035em] tw:text-white tw:text-balance",
+                  why.banner.h3Break && "tw:bsmd:max-w-none",
+                )}
               >
-                {why.banner.h3}
+                {why.banner.h3Break &&
+                why.banner.h3.includes(why.banner.h3Break) ? (
+                  // Two lines from 768px at the page's chosen break; the
+                  // box widens to fit the first line.
+                  <>
+                    {why.banner.h3.slice(
+                      0,
+                      why.banner.h3.indexOf(why.banner.h3Break) +
+                        why.banner.h3Break.length,
+                    )}{" "}
+                    <br className="tw:max-bsmd:hidden" />
+                    {why.banner.h3
+                      .slice(
+                        why.banner.h3.indexOf(why.banner.h3Break) +
+                          why.banner.h3Break.length,
+                      )
+                      .trim()}
+                  </>
+                ) : (
+                  why.banner.h3
+                )}
               </h2>
               <p className="tw:mx-auto tw:mt-6 tw:max-w-[60ch] tw:text-lg/[1.65] tw:text-white/85">
                 {why.banner.p}

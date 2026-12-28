@@ -18,7 +18,8 @@
  * one-time $950 website card (template, kind "fl-web"). Build time 2–3
  * weeks (sitewide fact). Company-wide verified numbers only; no Florida
  * office is implied (we serve Florida remotely). The about
- * photo is the owner's web design studio image.
+ * photo is the owner's web design studio image. 28 Dec 2026: storm themes
+ * removed; price, contractor license and "SEO too?" sections added.
  */
 
 import type { Metadata } from "next";
@@ -29,11 +30,15 @@ import type {
   DelawareExtras,
 } from "@/components/rd/delaware/types";
 import type { HubApp } from "@/components/rd/dfw-kit/hub";
-import { buildBreadcrumbJsonLd, SITE_URL } from "@/shared/seoSchemas";
+import {
+  buildBreadcrumbJsonLd,
+  buildOfferCatalog,
+  buildWebsiteOffer,
+  SITE_URL,
+} from "@/shared/seoSchemas";
 import {
   FiClipboard,
   FiClock,
-  FiCloudLightning,
   FiEye,
   FiKey,
   FiLayout,
@@ -41,6 +46,7 @@ import {
   FiMessageSquare,
   FiNavigation,
   FiPhone,
+  FiShield,
   FiSmartphone,
   FiStar,
   FiTrendingUp,
@@ -53,7 +59,7 @@ const HUB_PATH = "/services/florida/digital-marketing";
 const TITLE = "Florida Web Design Company | Website Design in Florida";
 
 const DESCRIPTION =
-  "Florida web design company building phone-first websites with estimate forms, storm-season alerts and region pages. Live in 2–3 weeks, and you own the site.";
+  "Florida web design company for small businesses and contractors: phone-first websites with estimate forms, live in 2-3 weeks. You own the site.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -82,7 +88,7 @@ export const metadata: Metadata = {
     ],
     title: TITLE,
     description:
-      "Phone-first websites for Florida businesses, with storm-season alerts, region pages and estimate forms. One build fee, and the site is yours.",
+      "Phone-first websites for Florida businesses, with estimate forms and license details where customers look. One build fee, and the site is yours.",
     url: PAGE_PATH,
     type: "website",
   },
@@ -103,7 +109,7 @@ const serviceJsonLd = {
   serviceType: "Web Design",
   url: `${SITE_URL}${PAGE_PATH}`,
   description:
-    "Website design and development for Florida businesses: phone-first sites with estimate and booking forms, storm-season alert bars, region service-area pages and WCAG 2.2 AA accessibility checks, live in two to three weeks.",
+    "Website design and development for Florida businesses: phone-first sites with estimate request forms, contractor license details, service pages and WCAG 2.2 AA accessibility checks, live in two to three weeks.",
   provider: {
     "@type": "Organization",
     "@id": `${SITE_URL}/#organization`,
@@ -116,43 +122,62 @@ const serviceJsonLd = {
     "@type": "BusinessAudience",
     name: "Small and mid-size businesses across Florida",
   },
+  offers: buildWebsiteOffer(PAGE_PATH),
+  hasOfferCatalog: buildOfferCatalog("Florida Web Design Services", [
+    "Small Business Website Design",
+    "Contractor Website Design",
+    "Service and Region Pages",
+    "Accessible Website Design",
+    "Estimate Request Forms",
+    "Website Redesign",
+  ]),
 };
 
 const FlWebFaqs = [
   {
     question: "What does a new website cost for a Florida business?",
     answer:
-      "We charge a single $950 development fee for a Florida small business website. There is no monthly hosting charge and no rental fee, and the domain, design and content belong to you from launch day. Larger builds with many region pages or booking tools are priced up front, once we’ve reviewed what you need.",
+      "A Florida small business website starts at $950, a one-time development fee. There is no monthly or yearly rental fee and no monthly hosting charge, and you own the domain and the website. Extra service or city pages, several locations, and booking, instant-estimate or payment tools are quoted separately.",
   },
   {
     question: "How quickly can my new Florida website go live?",
     answer:
-      "Most of our Florida builds launch two to three weeks after the kickoff call. The schedule depends on page count, features such as booking and how fast content is approved, and you get dated milestones at the start so nothing drifts.",
+      "Most websites launch two to three weeks after the kickoff call. The schedule depends on page count, features such as booking and how fast content is approved, and you get dated milestones at the start so nothing drifts.",
   },
   {
     question: "Do you take on South Florida web design projects?",
     answer:
-      "Yes. We build for businesses across South Florida, from Miami and Fort Lauderdale to Boca Raton and West Palm Beach, and we handle Central Florida web design for Orlando, Kissimmee and Lakeland too. Tampa Bay, Southwest Florida, North Florida and the Panhandle get the same treatment, with pages for the areas you serve.",
+      "Yes. We’re available to businesses across South Florida, from Miami and Fort Lauderdale to Boca Raton and West Palm Beach, and for Central Florida web design around Orlando, Kissimmee and Lakeland. Tampa Bay, Southwest Florida, North Florida and the Panhandle get the same care, all handled remotely.",
   },
   {
-    question: "Can my website show a storm notice during hurricane season?",
+    question: "Does my Florida contractor website need my license number?",
     answer:
-      "Yes. Our builds for storm-affected trades include an alert bar you switch on from your phone, plus emergency service pages prepared before June. Post closures, a 24/7 emergency line or recovery updates in minutes, then turn the notice off once life is back to normal.",
+      "Yes, if the state registers or certifies you as a contractor. Florida’s advertising rule includes internet sites. We place the number in the footer, on the contact page and near quote forms, so customers can look it up before they call you.",
+  },
+  {
+    question: "Will an accessibility widget protect me from a lawsuit?",
+    answer:
+      "Don’t rely on one. A widget sits on top of the page, and the faults underneath stay there. We fix contrast, labels and keyboard use in the site itself. For your own legal risk, ask an attorney.",
+  },
+  {
+    question: "Do I need SEO as well as a website?",
+    answer:
+      "A new site gives Google something to rank, but competitive searches need ongoing work. You can start with the site, see what it brings in and add SEO later. The two are priced separately, so nothing forces you to buy both.",
   },
   {
     question: "Does my Florida website need to be ADA accessible?",
     answer:
-      "It should be. Florida is one of the busiest states for website accessibility lawsuits, and courts generally look to WCAG as the benchmark. We design and check every page against WCAG 2.2 AA, covering contrast, alt text, keyboard use and form labels. For questions about your own legal exposure, speak with an attorney.",
+      "It’s wise to plan for it. The ADA applies to many businesses open to the public, although private websites have no detailed federal standard to follow. We design and check every page against WCAG 2.2 AA, a widely used guideline that covers contrast, alt text, keyboard use and form labels.",
   },
   {
     question: "Do I need a web designer based in Florida?",
     answer:
-      "No. What matters is a designer who understands how Floridians search, when the seasons turn and what storms do to demand. Our in-house team works remotely, runs each project over video calls and shared previews, and you approve every page on your own phone before it goes live.",
+      "No. What matters is a designer who understands how Floridians search, when the seasons turn and what a homeowner checks before calling. Our in-house team works remotely, runs each project over video calls and shared previews, and you approve every page on your own phone before it goes live.",
   },
   {
     question: "Will my new site appear in Google and in AI answers?",
     answer:
-      "Each site launches with the groundwork in place: quick pages, clear titles, LocalBusiness and FAQ schema, region pages and a link to your Business Profile. Assistants such as ChatGPT and Google’s AI Overviews favor pages that answer questions plainly, so we write that way. Ongoing ranking work is a separate monthly plan.",
+      "Each site launches with the groundwork in place: quick pages, clear titles, LocalBusiness schema, plain answers to common questions and a link to your Business Profile. Assistants such as ChatGPT and Google’s AI Overviews favor pages that answer questions plainly, so we write that way. Ongoing ranking work is a separate monthly plan.",
   },
   {
     question: "Will moving to a new website cost me my current rankings?",
@@ -162,7 +187,7 @@ const FlWebFaqs = [
   {
     question: "Can customers request an estimate or book from their phone?",
     answer:
-      "Yes. Forms are built for thumbs: a service picker, a ZIP check for your service area, optional job photos and a preferred callback time. Each request reaches your phone and inbox right away, and calls, texts and forms are tracked so you can see what the site brings in.",
+      "Yes. The request form is built for thumbs: a service picker, a ZIP check for your service area, optional job photos and a preferred callback time. Each request reaches your phone and inbox right away. Online booking, instant estimates and payments can be added too, and are quoted separately.",
   },
 ];
 
@@ -201,7 +226,7 @@ const data: DelawareData = {
     eyebrow: "",
     h1Start: "Florida Web Design Company",
     h1Highlight: "for Phone-First Sites That Book Jobs",
-    sub: "We design websites for Florida businesses that load fast on a phone, make asking for an estimate effortless and switch to a storm notice in one tap. Every build is live in two to three weeks, planned around the regions you serve and owned by you.",
+    sub: "We design websites for Florida businesses that load fast on a phone, make asking for an estimate effortless and show your license, reviews and real jobs up front. Every build is live in two to three weeks, planned around the regions you serve and owned by you.",
     media: { src: "", alt: "" },
     floatA: { strong: "", text: "" },
     floatB: { strong: "", text: "" },
@@ -235,18 +260,19 @@ const data: DelawareData = {
   about: {
     eyebrow: "Website design in Florida",
     h2Start: "Florida Websites Built for",
-    h2Highlight: "Busy Seasons and Storms.",
+    h2Highlight: "Phones and Busy Seasons.",
     leads: [
       <>
         Florida customers find you on a phone: in a truck between jobs, on a
-        beach chair or in a kitchen lit by a flashlight after the power drops.
-        We design for those moments, with pages that appear before patience runs
-        out, a call button within thumb reach and an estimate form that asks
-        only what you need.
+        beach chair or in a hot living room when the AC quits. We design for
+        those moments, with pages that appear before patience runs out, a call
+        button within thumb reach and an estimate form that asks only what you
+        need.
       </>,
       <>
-        As a website design company serving the whole state, we build each site around the regions, services and seasons
-        you actually sell into. Pair it with{" "}
+        As a website design company serving the whole state, we build each site
+        around the regions, services and seasons you actually sell into. Pair it
+        with{" "}
         <Link href="/services/florida/local-seo" className="phl-inline-link">
           Florida local SEO
         </Link>{" "}
@@ -286,25 +312,25 @@ const data: DelawareData = {
       },
       {
         tone: "gold",
-        icon: <FiCloudLightning aria-hidden="true" />,
-        title: "Storm-Season Pages and Site Alerts",
-        desc: "An alert bar you control plus emergency service pages prepared before June, so storm traffic lands on the right offer instead of a generic homepage.",
+        icon: <FiShield aria-hidden="true" />,
+        title: "License and Proof Sections for Contractors",
+        desc: "Your license number, insurance details, reviews and real job photos, set where a homeowner looks before calling a company they’ve never used.",
         points: [
-          "Alert bar you control",
-          "Emergency pages on standby",
-          "Closures and hours posted fast",
+          "License number in the footer",
+          "Reviews near the call button",
+          "Photos of finished jobs",
         ],
-        href: "/services/hvac-marketing-agency/florida",
-        link: "Storm-season HVAC marketing",
+        href: "/services/general-contractor-website-design",
+        link: "Contractor website design",
       },
       {
         tone: "blue",
         icon: <FiMap aria-hidden="true" />,
         title: "Service-Area Pages by Florida Region",
-        desc: "Useful pages for the regions and towns you cover, from South Florida to the Panhandle, each written to rank where those customers search.",
+        desc: "Useful pages for the regions and towns where you have work to show, from South Florida to the Panhandle, planned to appear in the normal Google results there.",
         points: [
-          "A page per region or city",
-          "Local FAQs on each page",
+          "Mapped out region by region",
+          "Local questions answered",
           "Areas served in schema",
         ],
         href: "/services/florida/local-seo",
@@ -340,10 +366,10 @@ const data: DelawareData = {
         tone: "gold",
         icon: <FiMessageSquare aria-hidden="true" />,
         title: "Search- and AI-Ready From Launch Day",
-        desc: "Titles, schema, quick pages and answer-first FAQs in place at launch, so Google and assistants like ChatGPT can understand your business and cite it.",
+        desc: "Titles, schema, quick pages and clear answers in place at launch, so Google and assistants like ChatGPT can understand your business and cite it.",
         points: [
           "Titles and descriptions written",
-          "FAQ and LocalBusiness schema",
+          "LocalBusiness schema added",
           "Search Console connected",
         ],
         href: "/services/ai-seo-services",
@@ -353,13 +379,13 @@ const data: DelawareData = {
   },
   band: {
     eyebrow: "",
-    h2: "A Website That Stays Accurate When Storms Hit",
+    h2: "A Website That Stays Right When Your Hours Change",
     leads: [
       <>
-        Closed for a storm, short on crews after one or booked solid with
-        repairs? Customers trust the site that tells them so. Your alert bar,
-        hours and emergency pages are set up so the message changes in minutes
-        while the rest of the site stays put. Mirror the update on your{" "}
+        Closed for a holiday, open later in winter or booked solid until next
+        week? Customers trust the site that tells them so. Your notice bar and
+        hours are set up so the message changes in minutes while the rest of the
+        site stays put. Mirror the update on your{" "}
         <Link
           href="/local-seo-google-business-optimization"
           className="phl-inline-link"
@@ -369,7 +395,7 @@ const data: DelawareData = {
         and customers see one story everywhere.
       </>,
       <>
-        Run a trade that storms keep busy? See our programs for{" "}
+        Run a home service trade? See our programs for{" "}
         <Link
           href="/services/hvac-marketing-agency/florida"
           className="phl-inline-link"
@@ -400,13 +426,13 @@ const data: DelawareData = {
         can help get it back.
       </>,
     ],
-    cta: "Get My Storm-Ready Site Plan",
+    cta: "Get My Florida Site Plan",
     // Sample status UI, not client data.
     console: {
-      title: "Site status, June to November",
+      title: "Site status, October to March",
       tag: "Sample",
       metrics: [
-        { strong: "1 tap", label: "To post a storm notice" },
+        { strong: "1 tap", label: "To post a notice" },
         { strong: "2–3 wks", label: "Kickoff to launch" },
         { strong: "Yours", label: "Domain and files" },
       ],
@@ -427,7 +453,7 @@ const data: DelawareData = {
       {
         tag: "Week 1",
         title: "Design the Phone Screen First",
-        desc: "We lay out the homepage for a thumb, not a mouse: alert bar, call button, reviews, services and service areas, then scale it up for tablets and desktops.",
+        desc: "We lay out the homepage for a thumb, not a mouse: notice bar, call button, reviews, services and service areas, then scale it up for tablets and desktops.",
       },
       {
         tag: "Week 2",
@@ -456,7 +482,7 @@ const data: DelawareData = {
       "A fee every month for as long as you stay",
       "The same theme as thousands of other sites",
       "One page trying to cover all of Florida",
-      "No fast way to post a storm notice",
+      "License details missing or hard to find",
       "Cancel and the site stays with them",
     ],
     usTitle: "Your Zonic-Built Site",
@@ -464,8 +490,8 @@ const data: DelawareData = {
     us: [
       "One development fee, no rental",
       "Designed around your own services",
-      "Pages for each region you serve",
-      "An alert bar you switch yourself",
+      "Room to grow, region by region",
+      "License and reviews easy to spot",
       "Domain and files registered to you",
     ],
     scoreTitle: "Sample Florida Website Grade",
@@ -546,7 +572,7 @@ const data: DelawareData = {
   faqs: {
     eyebrow: "",
     h2: "Questions About Website Design in Florida",
-    lead: "Costs, timelines, storms, accessibility and who owns the site, answered plainly.",
+    lead: "Costs, timelines, license numbers, accessibility and who owns the site, answered plainly.",
     cta: "",
     items: FlWebFaqs,
   },
@@ -569,19 +595,149 @@ const data: DelawareData = {
 
 const extras: DelawareExtras = {
   kind: "fl-web",
-  aboutTitle: ["Florida Websites", "Built for Busy", "Seasons and Storms."],
+  guides: [
+    {
+      id: "price",
+      at: "services",
+      layout: "cards",
+      h2: "What You Get for the Price",
+      lead: "An affordable website should still belong to you. Ours starts at $950, paid once. Here’s what that covers and what it doesn’t.",
+      cards: [
+        {
+          title: "Covered by the one-time fee",
+          body: "The development of your website. You pay no monthly or yearly rental fee and no monthly hosting charge, and you own both the domain and the site.",
+        },
+        {
+          title: "Quoted separately",
+          body: "Extra service or city pages, several locations, and tools for booking, instant estimates or payments. Tell us what you need and you’ll get one price for it.",
+        },
+        {
+          title: "Not part of the build",
+          body: "Monthly SEO, Google Ads and Business Profile work. You can launch without them and add a plan when you want more visitors.",
+          href: "/services/local-seo-packages",
+          link: "Monthly SEO plans",
+        },
+      ],
+    },
+    {
+      id: "license",
+      at: "band",
+      layout: "list",
+      h2: "What a Florida Contractor’s Website Must Show",
+      lead: (
+        <>
+          <a href="http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0489/Sections/0489.119.html">
+            Florida law
+          </a>{" "}
+          requires a contractor’s registration or certification number in
+          advertising, and{" "}
+          <a href="https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-61G4-12-011">
+            the state rule
+          </a>{" "}
+          counts internet sites. The rest of this list is what homeowners want
+          to see before they call.
+        </>
+      ),
+      more: [
+        <>
+          Roofers should also leave out lines that push a roof-damage claim,
+          because Florida sets{" "}
+          <a href="http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0489/Sections/0489.147.html">
+            special rules
+          </a>{" "}
+          for those ads. We’re not lawyers, so check the exact wording with your
+          licensing board.
+        </>,
+      ],
+      listTitle: "Contractor website checklist",
+      points: [
+        "License number in the footer, on the contact page and beside estimate forms",
+        "Your legal business name",
+        "The services you’re licensed to do",
+        "The counties you cover",
+        "Real photos of your own jobs",
+      ],
+    },
+    {
+      id: "seo-too",
+      at: "faq",
+      layout: "table",
+      h2: "Do You Need SEO With a New Website?",
+      lead: (
+        <>
+          Not always. A small business that lives on referrals may only need the
+          site. If you’re after an SEO and web design package, pair the build
+          with our{" "}
+          <Link href="/services/seo-services">monthly SEO services</Link>.
+        </>
+      ),
+      head: ["Your situation", "Website alone", "Website plus SEO"],
+      rows: [
+        [
+          "Most jobs come from referrals",
+          "Usually enough. People look you up, then call.",
+          "Add it later if referrals slow down.",
+        ],
+        [
+          "You want calls from Google Maps",
+          "Helps a little. The map leans on your profile, reviews and address.",
+          "Start both together.",
+        ],
+        [
+          "You compete in Miami, Tampa or Orlando",
+          "Rarely enough for the main searches.",
+          "Plan on monthly work from launch.",
+        ],
+        [
+          "You’re planning a website redesign",
+          "Fine, if old pages redirect to the new ones.",
+          "Worth it if traffic was already falling.",
+        ],
+      ],
+    },
+  ],
+  reading: {
+    title: "Website design by trade",
+    items: [
+      {
+        href: "/services/roofing-website-design",
+        label: "Roofing website design",
+      },
+      {
+        href: "/services/hvac-website-design",
+        label: "HVAC website design",
+      },
+      {
+        href: "/services/plumbing-website-design",
+        label: "Plumbing website design",
+      },
+      {
+        href: "/services/pool-service-website-design",
+        label: "Pool service website design",
+      },
+      {
+        href: "/services/landscaping-website-design",
+        label: "Landscaping website design",
+      },
+      {
+        href: "/services/law-firm-website-design",
+        label: "Law firm website design",
+      },
+    ],
+  },
+  aboutTitle: ["Florida Websites", "Built for Phones", "and Busy Seasons."],
   aboutPhoto: {
     src: "/images/florida/florida-web-design-company.webp",
     alt: "Florida website design layout on a laptop with wireframes and color swatches",
     position: "left top",
   },
   aboutCard: {
-    kicker: "Included in each build",
+    kicker: "How we build",
     title: "Made for Florida phones",
     points: [
       "Tap-to-call and estimate forms",
-      "A storm alert bar you control",
-      "Pages for each region you serve",
+      "License and insurance details in view",
+      "A notice bar for changed hours",
       "WCAG 2.2 AA accessibility checks",
     ],
     foot: "Designed and built by our in-house team",
@@ -593,33 +749,36 @@ const extras: DelawareExtras = {
     h2: "What a Florida Website Has to Handle",
     lead: (
       <>
-        Storm warnings, seasonal residents, six very different regions and
+        Contractor licenses, seasonal residents, six very different regions and
         visitors who won’t wait for a slow page. Each one shapes how we design
         and build.
       </>
     ),
     items: [
       {
-        label: "Seasons & storms",
-        title: "Switch Your Site to Storm Mode in One Tap",
-        body: "Hurricane season runs June through November, and snowbird season brings seasonal residents back from October to April. We build an alert bar and seasonal homepage sections you change from your phone, so the site matches what customers need that week, whether that’s emergency tarping or a fall roof check.",
+        label: "License & trust",
+        title: "Your License Number Where Customers Check",
+        body: "Before a homeowner lets a stranger through the door, they want to know the company is real. We place your license number, legal business name and recent reviews in the footer, on the contact page and beside the estimate form, so nobody has to hunt for them. Seasonal offers can change on the homepage without pushing that proof out of sight.",
         points: [
-          { t: "Alert bar on demand", d: "Storm notices in seconds." },
-          { t: "Seasonal hero sections", d: "Offers swapped by month." },
-          { t: "Emergency pages ready", d: "Built before June." },
-          { t: "Accurate hours", d: "Closures posted fast." },
+          { t: "Footer on every page", d: "License and legal name." },
+          { t: "Contact page", d: "Phone, hours and areas too." },
+          { t: "Beside the form", d: "Proof before they hit send." },
+          { t: "Seasonal offers", d: "Swapped without a redesign." },
         ],
         href: "/services/florida/ppc",
-        link: "Add storm-season PPC",
+        link: "Send ads to it with Florida PPC",
         ui: "fl-web-1",
       },
       {
         label: "Regions",
-        title: "A Page for Every Florida Region You Serve",
-        body: "A homeowner in Naples and a property manager in Jacksonville search differently and expect to see their own area named. We plan a page tree by region, then write each page around local services, nearby towns and the questions people there ask, so your site can rank well beyond your home city.",
+        title: "Pages for the Florida Regions You Work In",
+        body: "A homeowner in Naples and a property manager in Jacksonville search differently and expect to see their own area named. We plan a page tree by region, then write each page around local services, nearby towns and the questions people there ask, so your site can show up in normal Google results outside your home city.",
         points: [
           { t: "Region hub pages", d: "South Florida to the Panhandle." },
-          { t: "Town pages with substance", d: "No copy-paste filler." },
+          {
+            t: "Town pages with substance",
+            d: "Only where you have work to show.",
+          },
           { t: "Internal links mapped", d: "Pages support each other." },
           { t: "Service areas marked up", d: "Schema on every page." },
         ],
@@ -630,7 +789,7 @@ const extras: DelawareExtras = {
       {
         label: "Mobile speed",
         title: "Quick to Load When the Signal Is Weak",
-        body: "Local service searches mostly happen on phones, and in Florida that often means a crowded network after a storm or a spotty signal on the road between jobs. We keep the code lean, size every image for mobile and test Core Web Vitals against Google’s thresholds before launch, then recheck once real visitors arrive.",
+        body: "Local service searches mostly happen on phones, and in Florida that often means a crowded network at the beach or a spotty signal on the road between jobs. We keep the code lean, size every image for mobile and test Core Web Vitals against Google’s thresholds before launch, then recheck once real visitors arrive.",
         points: [
           { t: "Images sized for phones", d: "Sharp but light." },
           { t: "No heavy page builders", d: "Only the code a page needs." },

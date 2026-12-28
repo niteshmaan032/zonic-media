@@ -203,15 +203,15 @@ const SPAM = [
 const REVIEWS = [2, 3, 5, 4, 6, 7];
 
 const ROLLOUT: { b: string; state: ReactNode }[] = [
-  { b: "Queens", state: <Chip tone="green">Top 3</Chip> },
-  { b: "Brooklyn", state: <Chip tone="green">Top 3</Chip> },
+  { b: "Queens (your base)", state: <Chip tone="green">Map: top 3</Chip> },
+  { b: "Brooklyn", state: <Chip tone="green">Page live</Chip> },
   {
     b: "Manhattan",
     state: (
       <Flip
         n={2}
-        from={<Chip tone="amber">#6</Chip>}
-        to={<Chip tone="blue">#4 and rising</Chip>}
+        from={<Chip tone="amber">Planned</Chip>}
+        to={<Chip tone="blue">Ads running</Chip>}
       />
     ),
   },
@@ -342,7 +342,7 @@ export function nycSeoStepUis(process: DelawareData["process"]): ReactNode[] {
 
 /* ---------------------------------------------------------- journey */
 
-/** A spoken "near me" search answered with your listing first.
+/** A spoken "near me" search answered with a nearby listing.
     Decorative (frame aria-hidden). */
 export function VoiceSearchPhone() {
   return (
@@ -390,7 +390,7 @@ export function VoiceSearchPhone() {
           className="tw:mt-3 tw:block tw:rounded-[12px] tw:bg-(--green-soft) tw:px-3 tw:py-2 tw:text-center tw:text-[11px] tw:font-semibold tw:text-[#1f7a3a]"
           style={run("de-late")}
         >
-          Read out first, before any competitor
+          Example of a spoken answer
         </span>
       </div>
     </PhoneFrame>

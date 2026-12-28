@@ -506,7 +506,13 @@ export type LocationContent = {
   regions: {
     title: string;
     lead: string;
-    items: { name: string; cities: string; focus: string }[];
+    items: {
+      name: string;
+      cities: string;
+      focus: string;
+      /** Our own location pages in that region (28 Dec 2026). */
+      links?: { href: string; label: string }[];
+    }[];
     other: string;
   };
   reviews: { title: string; lead: string };

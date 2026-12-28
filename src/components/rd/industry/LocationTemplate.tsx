@@ -345,6 +345,19 @@ export function LocationTemplate({ c }: { c: LocationContent }) {
                       <span className="tw:text-[14.5px]/[1.5] tw:text-(--text)">
                         {r.focus}
                       </span>
+                      {r.links?.length ? (
+                        <span className="tw:mt-auto tw:flex tw:flex-wrap tw:gap-x-4 tw:gap-y-1.5 tw:pt-2">
+                          {r.links.map((l) => (
+                            <Link
+                              key={l.href}
+                              href={l.href}
+                              className="tw:text-[15px] tw:font-medium tw:text-(--blue) tw:underline tw:decoration-(--blue)/35 tw:underline-offset-[3px] tw:hover:decoration-(--blue)"
+                            >
+                              {l.label}
+                            </Link>
+                          ))}
+                        </span>
+                      ) : null}
                     </span>
                   </div>
                 </li>

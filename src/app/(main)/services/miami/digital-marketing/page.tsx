@@ -29,7 +29,12 @@ import type {
   DelawareExtras,
 } from "@/components/rd/delaware/types";
 import type { HubApp } from "@/components/rd/dfw-kit/hub";
-import { buildBreadcrumbJsonLd, SITE_URL } from "@/shared/seoSchemas";
+import {
+  buildBreadcrumbJsonLd,
+  buildOfferCatalog,
+  buildPlanOffers,
+  SITE_URL,
+} from "@/shared/seoSchemas";
 import {
   FiAnchor,
   FiBarChart2,
@@ -129,6 +134,15 @@ const serviceJsonLd = {
     "@type": "BusinessAudience",
     name: "Small and mid-size businesses in Miami and Miami-Dade County",
   },
+  offers: buildPlanOffers(PAGE_PATH),
+  hasOfferCatalog: buildOfferCatalog("Miami Digital Marketing Services", [
+    "PPC and Google Ads",
+    "Local SEO",
+    "Social Media Marketing",
+    "Web Design",
+    "AI Search Optimization",
+    "Business Profile Reinstatement",
+  ]),
 };
 
 const MiamiDmFaqs = [
@@ -140,7 +154,7 @@ const MiamiDmFaqs = [
   {
     question: "Do Miami customers search in Spanish as well as English?",
     answer:
-      "Many do, and plenty switch between the two depending on what they need. Our keyword research compares English and Spanish demand for each of your services and areas, so you can see where each language matters before you decide how to serve it.",
+      "Many do, and plenty switch between the two depending on what they need. Our keyword research compares English and Spanish demand for each of your services and areas, so you can see where bilingual staff would help most. The pages and ads we write are in English.",
   },
   {
     question: "Which parts of Miami-Dade do you cover?",
@@ -165,17 +179,17 @@ const MiamiDmFaqs = [
   {
     question: "When are the busiest marketing months in Miami?",
     answer:
-      "For many businesses it is winter, when seasonal residents and visitors arrive from October through April and Art Basel fills the city in December. Summer brings hurricane season and steady demand for AC, roofing and pool work. We plan budgets and posts around your own peak months.",
+      "For many businesses it is winter, when seasonal residents and visitors arrive from October through April and Art Basel fills the city in December. Summer keeps AC, roofing and pool companies busy. We plan budgets and posts around your own peak months.",
   },
   {
-    question: "How can my Miami business get recommended by ChatGPT?",
+    question: "How do recertification contractors find boards and managers?",
     answer:
-      "ChatGPT, Gemini and Google’s AI Overviews tend to recommend businesses they can verify. We make your name, services and hours identical across your site, Google profile and listings, publish pages that answer the questions Miami customers ask, add schema and review your AI mentions monthly.",
+      "With clear pages on scope and process, plus ads on deadline searches such as “building recertification contractor”. Boards and property managers compare several firms and forward links to each other, so the page should answer their questions without a call: which trades you cover, how you phase the work and what documents you hand over.",
   },
   {
-    question: "What if Google suspends my Business Profile?",
+    question: "Can one Miami campaign cover Aventura and Homestead?",
     answer:
-      "Hold off on making a new listing; a second profile usually deepens the problem. Getting suspended profiles back is our specialty, with 900+ reinstated so far, and once yours returns we keep every detail inside Google’s guidelines to protect it.",
+      "It can, but the two ends of the county are a long drive apart and one budget hides which end pays. We split north, central and south Miami-Dade into separate ad groups, start with the area nearest your base and widen only when jobs further out still make money.",
   },
 ];
 
@@ -309,11 +323,11 @@ const data: DelawareData = {
         tone: "gold",
         icon: <FiMapPin aria-hidden="true" />,
         title: "Local SEO in Miami’s Map Pack",
-        desc: "A complete Business Profile, location pages and a steady flow of reviews that move you toward the top three on Google Maps near your customers.",
+        desc: "Your Google profile completed, neighborhood pages backed by finished jobs and reviews that keep coming, whether your base is Doral, Kendall or Coral Gables.",
         points: [
           "Profile updates every week",
           "Rank grids for each area",
-          "Location pages that convert",
+          "Neighborhood pages with real work",
         ],
         href: "/services/florida/local-seo",
         link: "Local SEO for Florida businesses",
@@ -337,8 +351,8 @@ const data: DelawareData = {
         title: "Miami Web Design Made for Phones",
         desc: (
           <>
-            Fast pages with tap-to-call, booking and a page for each service and
-            area. Plumbers can start with our{" "}
+            Fast sites with tap-to-call, booking and a clear page for every
+            service you sell. Plumbers can start with our{" "}
             <Link
               href="/services/plumbing-website-design"
               className="phl-inline-link"
@@ -389,10 +403,10 @@ const data: DelawareData = {
     h2: "Know Which Miami Neighborhoods Send You Work",
     leads: [
       <>
-        Calls from Coconut Grove might book more often than clicks from
-        Aventura. Your report splits calls, messages and Map Pack positions by
-        neighborhood, so spending moves toward the parts of the county that turn
-        into jobs.
+        A Brickell med spa may live on evening messages, while a Hialeah AC
+        company waits for morning calls. Your report splits calls, messages and
+        Map Pack positions by neighborhood, so spending moves toward the parts
+        of the county that turn into jobs.
       </>,
       <>
         Work in a specialized field? We also run{" "}
@@ -578,7 +592,7 @@ const data: DelawareData = {
   faqs: {
     eyebrow: "",
     h2: "Miami Digital Marketing FAQs",
-    lead: "Short answers on cost, coverage, language, timing and AI search.",
+    lead: "Short answers on cost, coverage, language, recertification work and timing.",
     cta: "",
     items: MiamiDmFaqs,
   },
@@ -601,6 +615,62 @@ const data: DelawareData = {
 
 const extras: DelawareExtras = {
   kind: "fl-miami",
+  guides: [
+    {
+      id: "recertification",
+      at: "services",
+      layout: "list",
+      h2: "Marketing for Miami Building Recertification Trades",
+      lead: (
+        <>
+          Most Miami-Dade buildings built from 1993 on need recertification at
+          30 years, or at 25 for coastal condos and co-ops of three or more
+          stories built from 1998, then every 10 years. The{" "}
+          <a href="https://www.miamidade.gov/global/economy/building/recertification.page">
+            county page
+          </a>{" "}
+          has the current rules and exemptions.
+        </>
+      ),
+      more: [
+        <>
+          That is steady work for concrete, waterproofing, roofing and
+          electrical firms, and for engineers. The buyer is a condo board or
+          property manager with a date to meet, so the marketing looks nothing
+          like a homeowner campaign.
+        </>,
+      ],
+      listTitle: "What a board wants to see on your page",
+      points: [
+        "The word “recertification” and the exact trades you cover",
+        "What happens first, who files the paperwork and how long each stage takes",
+        "How residents are kept informed while work is under way",
+        "License and insurance documents the board can put on file",
+        "Photos of finished buildings, shown with permission",
+      ],
+    },
+  ],
+  reading: {
+    title: "Marketing help for Miami building and service firms",
+    items: [
+      {
+        href: "/services/general-contractor-marketing-agency",
+        label: "General contractor marketing",
+      },
+      {
+        href: "/services/roofing-website-design",
+        label: "Websites for roofing companies",
+      },
+      {
+        href: "/services/industry/local-seo-for-law-firms",
+        label: "Local SEO for law firms",
+      },
+      {
+        href: "/services/local-seo-for-small-business",
+        label: "Affordable local SEO for a small business",
+      },
+    ],
+  },
   heroChips: {
     label: "Miami-Dade municipalities",
     items: ["Hialeah", "Coral Gables", "Doral", "Homestead", "Miami Beach"],
@@ -665,7 +735,21 @@ const extras: DelawareExtras = {
       {
         label: "Two languages",
         title: "English and Spanish Searches, Measured Side by Side",
-        body: "Miami customers search in English, in Spanish and often in both. For every service we compare how demand splits between the two languages and across neighborhoods, so you know where each audience is and can choose how to reach it.",
+        body: (
+          <>
+            About three in four Miami-Dade residents aged five and over speak a
+            language other than English at home,{" "}
+            <a
+              href="https://www.census.gov/quickfacts/fact/table/orangecountyflorida,browardcountyflorida,miamidadecountyflorida/POP815224"
+              className="phl-inline-link"
+            >
+              Census Bureau figures
+            </a>{" "}
+            show. For every service we compare how searches split between
+            English and Spanish across neighborhoods, so you know where
+            bilingual staff will win the call.
+          </>
+        ),
         points: [
           { t: "Paired keyword research", d: "Each service checked in both." },
           { t: "Language mix by area", d: "Compared across neighborhoods." },

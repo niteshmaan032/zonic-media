@@ -44,7 +44,7 @@ export function SearchHoursUi() {
     <div className={CARD}>
       <UiHead
         icon={<FiClock />}
-        title="When your customers search"
+        title="When your customers call"
         right={
           <Flip
             n={2}
@@ -74,7 +74,7 @@ export function SearchHoursUi() {
         ))}
       </div>
       <p className="tw:mt-3 tw:flex tw:items-center tw:justify-between tw:gap-2 tw:text-[11.5px] tw:text-(--muted)">
-        Commute and lunch hours get the most budget.
+        The hours that bring calls get the most budget.
         <span className="tw:flex-none">Example account</span>
       </p>
     </div>

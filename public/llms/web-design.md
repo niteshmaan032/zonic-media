@@ -34,8 +34,8 @@ Both — design and full responsive development, plus launch support.
 **Will the site be SEO-ready?**
 Yes. Every build ships with on-page SEO structure: metadata, schema, heading hierarchy, and performance optimization.
 
-**Do you work with businesses outside the US?**
-Yes — clients across the US, Canada, UK, Australia, UAE, and India.
+**Do you work with businesses in other countries?**
+Yes, we work remotely with businesses worldwide.
 
 ## Contact
 

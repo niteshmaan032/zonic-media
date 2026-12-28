@@ -22,6 +22,11 @@
  * Greater Philadelphia area tiles, four new FAQs, no "flat" fee wording.
  * Title kept: the "sem agency/company philadelphia" terms bring the clicks.
  *
+ * 28 Dec 2026 (approved location page plan): one section before the FAQ
+ * (what to pay for first), two FAQs, reading links and plan offers. Title,
+ * description, H1, first paragraph and area section stay untouched: the
+ * page ranks on page one.
+ *
  * Hub structure kept from the live pages: digital-marketing owns the broad
  * "digital marketing agency philadelphia" terms and links down to local-seo,
  * ppc and sem; those link back with narrow anchors only.
@@ -37,6 +42,7 @@ import type {
 import type { HubApp } from "@/components/rd/dfw-kit/hub";
 import {
   buildBreadcrumbJsonLd,
+  buildPlanOffers,
   SITE_URL,
 } from "@/shared/seoSchemas";
 import { FaMicrosoft } from "react-icons/fa";
@@ -154,6 +160,7 @@ const serviceJsonLd = {
     "@type": "BusinessAudience",
     name: "Small and mid-size businesses in Philadelphia and the Delaware Valley",
   },
+  offers: buildPlanOffers(PAGE_PATH),
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Philadelphia SEM Services",
@@ -210,9 +217,9 @@ const PhilaSemFaqs = [
       "SEM is the whole job of getting found on search engines, paid and organic. PPC is the paid part: Google Ads and Microsoft Ads, where you pay per click. SEO is the organic part: ranking in the Map Pack and the regular results without paying per click. We run both from one keyword plan, so ad data shows which searches convert before SEO pages are built for them.",
   },
   {
-    question: "Is SEM the same thing as Google Ads?",
+    question: "Is SEM the same as PPC?",
     answer:
-      "No. Google Ads is one part of SEM. Search engine marketing covers every way you appear on a results page: paid ads, the Map Pack, organic listings and AI answers. We plan all of them from one keyword list, so your ads and your SEO stop competing for the same searches.",
+      "Many people use SEM to mean paid ads, such as Google Ads. We use it for paid and organic search together: ads, the Map Pack, regular listings and AI answers, all planned from one keyword list. Our quote lists the paid and organic work separately, so you can see what each part covers.",
   },
   {
     question: "How much does search engine marketing cost in Philadelphia?",
@@ -233,6 +240,11 @@ const PhilaSemFaqs = [
     question: "How soon does SEM start bringing in leads?",
     answer:
       "The paid side can bring calls soon after Google approves your ads, while the organic side builds over the following months as pages and your profile gain ground. We report both together each month, so you can see paid leads carry you while organic rankings climb.",
+  },
+  {
+    question: "What should I fix before I pay for SEM?",
+    answer:
+      "Three things: a slow website, missing call tracking and a thin Google Business Profile. Leave them alone and you pay to send people to a weak page, with no way to tell which search brought the call. The free audit checks all three and says what to fix first.",
   },
   {
     question: "What do your SEM audit services include?",
@@ -662,6 +674,65 @@ const data: DelawareData = {
 
 const extras: DelawareExtras = {
   kind: "phl-sem",
+  guides: [
+    {
+      id: "first",
+      at: "faq",
+      layout: "table",
+      h2: "SEM, PPC or SEO: Which Should You Pay for First?",
+      lead: (
+        <>
+          Many agencies use &ldquo;SEM&rdquo; to mean paid ads only. We use it
+          for paid and organic together. If you run a small business on one
+          budget, start with the row that sounds like you, or read our{" "}
+          <Link href="/blog/seo-vs-ppc-philadelphia">
+            SEO vs PPC guide for Philadelphia
+          </Link>
+          .
+        </>
+      ),
+      head: ["Where you are now", "Start with", "Why"],
+      rows: [
+        [
+          "You need calls this month",
+          "PPC",
+          "Ads can run within days of approval, and the search terms show what people really ask for.",
+        ],
+        [
+          "Work is steady and you want cheaper leads next year",
+          "SEO",
+          "Pages, reviews and links take months to build, so the best time is before you need them.",
+        ],
+        [
+          "Your website is slow or you have few reviews",
+          "Fixing those",
+          "Both channels send people there, so a weak page wastes money on each of them.",
+        ],
+        [
+          "You already run ads and rank for a few searches",
+          "SEM: both on one plan",
+          "You can cut ads where you rank well and spend the difference on searches you're missing.",
+        ],
+      ],
+    },
+  ],
+  reading: {
+    title: "Search marketing guides for Philadelphia",
+    items: [
+      {
+        href: "/blog/seo-vs-ppc-philadelphia",
+        label: "SEO vs PPC in Philadelphia: where to spend first",
+      },
+      {
+        href: "/blog/google-ads-cost-philadelphia",
+        label: "How much Google Ads cost in Philadelphia",
+      },
+      {
+        href: "/blog/seo-cost-philadelphia",
+        label: "Philadelphia SEO pricing explained",
+      },
+    ],
+  },
   aboutTitle: ["SEO and Ads", "Sharing One", "Keyword Plan."],
   aboutPhoto: {
     src: "/images/philadelphia/phila-sem/philadelphia-sem-agency-dashboard.webp",

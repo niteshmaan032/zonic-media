@@ -362,26 +362,68 @@ export const CONTENT: LocationContent = {
         name: "Tampa Bay",
         cities: "St. Petersburg · Tampa · Brandon · Clearwater",
         focus: "Wind mitigation and roof pages for coastal neighborhoods",
+        links: [
+          {
+            href: "/services/st-petersburg/digital-marketing",
+            label: "Marketing in St. Petersburg",
+          },
+          {
+            href: "/services/tampa/digital-marketing",
+            label: "Marketing in Tampa",
+          },
+        ],
       },
       {
         name: "Central Florida",
         cities: "Orlando · Kissimmee · Lakeland · Winter Park",
         focus: "Relocation and new-build pages for fast-growing suburbs",
+        links: [
+          {
+            href: "/services/orlando/digital-marketing",
+            label: "Marketing in Orlando",
+          },
+        ],
       },
       {
         name: "South Florida",
         cities: "Fort Lauderdale · Miami · Boca Raton · West Palm Beach",
         focus: "Spanish-language pages and condo inspection searches",
+        links: [
+          {
+            href: "/services/fort-lauderdale/digital-marketing",
+            label: "Marketing in Broward County",
+          },
+          {
+            href: "/services/miami/digital-marketing",
+            label: "Marketing in Miami",
+          },
+        ],
       },
       {
         name: "First Coast",
         cities: "Jacksonville · Orange Park · St. Augustine · Fernandina Beach",
         focus: "4-point and WDO pages for older homes",
+        links: [
+          {
+            href: "/services/jacksonville/digital-marketing",
+            label: "Marketing in Jacksonville",
+          },
+        ],
       },
       {
         name: "Southwest Florida",
         cities: "Naples · Fort Myers · Cape Coral · Sarasota",
         focus: "Snowbird and second-home pages booked remotely",
+        links: [
+          {
+            href: "/services/fort-myers/digital-marketing",
+            label: "Marketing in Fort Myers",
+          },
+          {
+            href: "/services/sarasota/digital-marketing",
+            label: "Marketing in Sarasota",
+          },
+        ],
       },
       {
         name: "Panhandle & Big Bend",

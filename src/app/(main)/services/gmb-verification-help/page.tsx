@@ -63,19 +63,53 @@ const serviceJsonLd = {
     telephone: "+1-302-726-9736",
     email: "contact@zonicllc.com",
   },
-  areaServed: { "@type": "Country", name: "United States" },
   audience: {
     "@type": "BusinessAudience",
     name: "Local businesses, service-area businesses, and agencies unable to verify their Google Business Profile",
   },
-  offers: {
-    "@type": "Offer",
-    name: "Free GMB verification audit",
-    price: "0",
-    priceCurrency: "USD",
-    description:
-      "Free verification audit identifying why your Google Business Profile won't verify and the method Google offers you. No charge for the verification work if the profile is not verified.",
-  },
+  // Fee set by the owner, 28 Dec 2026: $499, on the existing "no charge if
+  // you're not verified" terms. Same figures as the visible package card.
+  offers: [
+    {
+      "@type": "Offer",
+      name: "Free GMB verification audit",
+      price: "0",
+      priceCurrency: "USD",
+      description:
+        "Free verification audit identifying why your Google Business Profile won't verify and the method Google offers you.",
+    },
+    {
+      "@type": "Offer",
+      name: "Google Business Profile verification service",
+      price: "499",
+      priceCurrency: "USD",
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: "499",
+        priceCurrency: "USD",
+        referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitText: "profile" },
+      },
+      description:
+        "Flat $499 per profile, charged only after Google verifies the profile. If the profile is not verified, there is no charge for the verification work.",
+    },
+  ],
+};
+
+const PAGE_TITLE =
+  "GMB Verification Service | Google Business Profile Video, Instant & Postcard";
+const PAGE_DESCRIPTION =
+  "GMB verification service for Google Business Profiles: failed video, postcard and instant verification fixed. Free audit, no charge if you're not verified.";
+
+const webPageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://www.zonicllc.com/services/gmb-verification-help",
+  url: "https://www.zonicllc.com/services/gmb-verification-help",
+  name: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
+  dateModified: "2026-12-28",
+  isPartOf: { "@id": "https://www.zonicllc.com/#website" },
+  about: { "@id": "https://www.zonicllc.com/services/gmb-verification-help#service" },
 };
 
 const GmbVerifiFaqs = [
@@ -85,14 +119,34 @@ const GmbVerifiFaqs = [
       "Google's current methods are phone or text, email, a live video call with a Google support rep, a recorded video, a postcard by mail, and in some cases instant verification through Google Search Console or bulk verification for 10+ locations. Google picks which methods you see based on your business type, public info, region and hours, and they can't be changed on request. We check which ones your profile is offered and prepare you for that exact method.",
   },
   {
+    question: "How Much Does Google Business Profile Verification Cost?",
+    answer:
+      "Google charges nothing for verification. Zonic Media's fee is a flat $499 per profile, charged only after Google verifies it. The verification audit is free, and if your profile isn't verified, you pay nothing for our verification work.",
+  },
+  {
+    question: "Is There an Instant GMB Verification Method?",
+    answer:
+      "Only when Google offers it. Some businesses are verified instantly because their website is already verified in Google Search Console with the same Google account. Brands with 10 or more locations can apply for bulk verification. Nobody can switch instant verification on for a profile, so be careful with anyone who sells it as a guaranteed method.",
+  },
+  {
     question: "My Postcard Keeps Getting Lost - What Can I Do?",
     answer:
-      "Postcards aren't offered to every business anymore, codes expire after 30 days, and requesting a new code cancels the old one, so don't keep re-requesting. We check which other methods Google offers your profile and, in most cases, get you verified without a postcard through video, phone, text or email instead.",
+      "Most postcards arrive within 14 days, and the code works for 30 days. Don't request a new one while you wait, and don't edit your name, address or category, because each of these cancels the old code. Too many wrong codes also fails the verification. Postcards aren't offered to every business anymore, so we check which other methods Google offers your profile, such as video, phone, text or email.",
   },
   {
     question: "What Does Video Verification Involve?",
     answer:
       "Google asks for one unedited, unbroken recording of at least 30 seconds, made live on a phone. It must show where you are (street signs or building numbers), your business name on permanent signage that matches the profile, and proof you manage the business, such as a register, storage room or point-of-sale system. Service-area businesses show their tools, a branded vehicle, or a permit, invoice or utility bill in the profile name. We give you a shot list for your business type and review the clip before you upload it.",
+  },
+  {
+    question: "What Does \"No More Ways to Verify\" Mean?",
+    answer:
+      "It means your profile has no self-service method left, often after several failed attempts. Creating a second profile makes it worse. The next step is Google Business Profile support, with proof that the business is real and that you manage it. We put that proof together with you and follow the case until Google answers.",
+  },
+  {
+    question: "My Verification Is Still Pending. What Should I Do?",
+    answer:
+      "Wait first. Google says a review can take up to 5 business days, and sometimes longer. Don't upload the video again or change your business details during that time. If it stays pending well past 5 business days, we check the status and contact Google support with your case.",
   },
   {
     question: "My Verification Got Revoked After Passing - Why?",
@@ -113,7 +167,7 @@ const GmbVerifiFaqs = [
   {
     question: "What Makes Zonic Media One of the Best GMB Verification Services?",
     answer:
-      "Zonic Media has reinstated and verified 900+ Google Business Profiles for businesses across the United States and holds a 5.0 rating on Google. We handle every failure type (postcard, video, phone, email, verification loops and revoked verifications), we only work with real, eligible businesses, and there is no charge for the verification work if your profile isn't verified.",
+      "Zonic Media has reinstated and verified 900+ Google Business Profiles and holds a 5.0 rating on Google. We handle postcard, video, phone and email failures, verification loops and revoked verifications. We only work with real, eligible businesses, the price is published ($499), and there is no charge for the verification work if your profile isn't verified.",
   },
   {
     question: "Why does Google Business Profile video verification keep failing in 2026?",
@@ -121,9 +175,14 @@ const GmbVerifiFaqs = [
       "Most failures come from the recording itself: it is edited or cut, it is shorter than 30 seconds, it does not show the street or building number, the business name on permanent signage, or proof you manage the place, or it shows people's faces or private documents. Service-area businesses often fail by filming a home office without tools, a branded vehicle or a business document. We give you the shot list for your business type and review the clip before you submit it.",
   },
   {
-    question: "Is Google Business Profile verification free?",
+    question: "Can I verify my Google Business Profile without a video?",
     answer:
-      "Yes, Google never charges for verification. You pay us for the expertise of getting it done right the first time, and there is no charge for our verification work if your profile isn't verified.",
+      "Only if Google offers your profile another method, such as phone, text, email or a postcard. When video is offered, Google recommends using it. The free audit shows which methods your profile has, so you don't lose time on one it was never given.",
+  },
+  {
+    question: "Can I choose my verification method?",
+    answer:
+      "No. Google picks the methods for each profile, and some businesses need more than one before they are verified. What you can control is the preparation: correct business details, signage that matches, and the right proof ready before you start.",
   },
   {
     question: "Can a home-based business get verified?",
@@ -141,9 +200,19 @@ const GmbVerifiFaqs = [
       "Not blindly. Open \"Review issues\" in your Business Profile, read what Google says was missing, then record a new video that includes everything from the first one plus the missing proof. Repeated weak attempts only add to the listing's history.",
   },
   {
-    question: "Does changing my address mean verifying again?",
+    question: "Why is Google asking me to verify my business again?",
     answer:
-      "Often, yes. Google can ask for verification again after important edits such as a new address or business name. Make the change once, with matching documents and signage ready, so the new verification passes on the first try.",
+      "Usually because something important changed. Changing your address means verifying again, and a new business name might too. Make the change once, with matching documents and signage ready before you edit, so you don't have to repeat the process.",
+  },
+  {
+    question: "Are Google verification calls real?",
+    answer:
+      "Google can call or text a code when you choose the phone method yourself. It won't call to ask you for your code. If a caller asks for a verification code or a payment to keep your listing, hang up. Never share the code with anyone, including us.",
+  },
+  {
+    question: "How do I check my verification status?",
+    answer:
+      "Sign in with the Google account that manages the profile and search for your business name. A \"Get verified\" button means it isn't verified yet. \"Review issues\" means Google didn't accept your video. Google also emails you when the profile is verified. If the message isn't clear, send us a screenshot and we'll explain it.",
   },
 ];
 
@@ -161,9 +230,8 @@ const GmbVeriFormHead = {
 };
 
 export const metadata: Metadata = {
-  title: { absolute: "GMB Verification Service | Instant, Video & Postcard Fixes" },
-  description:
-    "GMB verification service for failed Google Business Profile video, postcard, phone and instant verification. No charge if your profile isn't verified.",
+  title: { absolute: PAGE_TITLE },
+  description: PAGE_DESCRIPTION,
   keywords: [
     "google business profile verification help",
     "google business profile verification support",
@@ -186,10 +254,8 @@ export const metadata: Metadata = {
         alt: "Zonic Media — Marketing Agency for Small & Mid-Size Businesses",
       },
     ],
-    title:
-      "Fix Google Business Profile Verification Issues & Get Verified Fast",
-    description:
-      "Can't verify your Google Business Profile? Zonic Media fixes failed postcard, video, phone & email verification and verification loops. Free consultation.",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
     url: "/services/gmb-verification-help",
     type: "website",
   },
@@ -205,6 +271,10 @@ function page() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd) }}
       />
       <main className="gmb-verify-page">
       <div id="gmb-reinst-top"></div>
@@ -228,10 +298,13 @@ function page() {
             </h1>
 
             <p className="gmb-reinst-descrp">
-              Zonic Media&apos;s GMB verification service resolves every type of Google Business Profile verification failure: postcard not arriving, video verification rejected, the instant verification method not offered, phone or email options unavailable. Our
-              specialists have deep platform expertise and know exactly how to
-              get your profile verified and live on Google Maps fast — then link
-              it to a conversion-ready{" "}
+              Zonic Media&apos;s GMB verification service helps when Google
+              Business Profile verification fails or gets stuck: postcard not
+              arriving, video verification rejected, the instant verification
+              method not offered, phone or email options unavailable. We find
+              what Google is missing, prepare the proof with you and follow the
+              case until Google decides. Then we can link your verified profile
+              to a conversion-ready{" "}
               <Link href="/services/web-design" className="gmb-inline-link">
                 business website
               </Link>{" "}
@@ -347,7 +420,7 @@ function page() {
               </p>
             </div>
             <p className="gmb-verify-updated">
-              Serving businesses in every US state
+              Working remotely with businesses worldwide
             </p>
 
             {/*--gmb-reinst-mob-form--*/}
@@ -437,9 +510,9 @@ function page() {
                   Postcard Never Arrives
                 </h3>
                 <p className="gmb-reinst-card-descrp">
-                  Google&apos;s verification postcard can take weeks and often
-                  gets lost or sent to the wrong address. Codes expire after 30
-                  days, and requesting a new one cancels the old code. We help
+                  Most postcards arrive within 14 days, but some get lost or go
+                  to the wrong address. Codes expire after 30 days, and
+                  requesting a new one cancels the old code. We help
                   you verify without a postcard whenever Google offers another
                   method.
                 </p>
@@ -543,6 +616,63 @@ function page() {
             </div>
           </div>
 
+          {/* ALREADY FAILED — 28 Dec 2026; facts from Google's help pages
+              7107242, 14271705 and 14368911. */}
+          <div className="gmb-reinst-common-sec gmb-verify-failed">
+            <div className="gmb-reinst-common-sec-head">
+              <h2 className="gmb-reinst-sec-heading">
+                Google Business Profile Verification Failed? What We Do Next
+              </h2>
+              <p className="gmb-reinst-descrp">
+                The right next step depends on the message you see in your
+                profile. Trying again without fixing the cause usually ends the
+                same way.
+              </p>
+            </div>
+            <div className="gmb-reinst-cards">
+              <div className="gmb-reinst-card-wrapper">
+                <h3 className="gmb-reinst-card-heading">
+                  &ldquo;Review issues&rdquo;: Your Video Was Rejected
+                </h3>
+                <p className="gmb-reinst-card-descrp">
+                  Google lists what the video didn&apos;t prove. We read the
+                  reason with you, plan the missing shots and check the new
+                  recording before you upload it.
+                </p>
+              </div>
+              <div className="gmb-reinst-card-wrapper">
+                <h3 className="gmb-reinst-card-heading">
+                  &ldquo;No More Ways to Verify&rdquo;
+                </h3>
+                <p className="gmb-reinst-card-descrp">
+                  The self-service options have run out. We prepare your
+                  business documents and photos, then help you take the case to
+                  Google support. Don&apos;t open a second profile.
+                </p>
+              </div>
+              <div className="gmb-reinst-card-wrapper">
+                <h3 className="gmb-reinst-card-heading">
+                  Stuck on Pending
+                </h3>
+                <p className="gmb-reinst-card-descrp">
+                  Google&apos;s review can take up to 5 business days, and
+                  sometimes longer. We tell you when to wait, when to contact
+                  support and which edits to avoid in the meantime.
+                </p>
+              </div>
+              <div className="gmb-reinst-card-wrapper">
+                <h3 className="gmb-reinst-card-heading">
+                  Verified Before, Now Asked Again
+                </h3>
+                <p className="gmb-reinst-card-descrp">
+                  A new address means verifying again, and a new business name
+                  might. We match your documents, website and signage to the
+                  change before you start.
+                </p>
+              </div>
+            </div>
+          </div>
+
           {/* VERIFICATION METHODS — Google's current list and timings
               (support.google.com/business/answer/7107242, read 24 Nov 2026). */}
           <div className="gmb-reinst-common-sec gmb-verify-methods">
@@ -557,8 +687,8 @@ function page() {
               <p className="gmb-reinst-descrp">
                 Google decides which methods your profile is offered, based on
                 business type, public info, region and hours, and the choice
-                can&apos;t be changed on request. Knowing what each one needs is
-                how you pass on the first try. Source:{" "}
+                can&apos;t be changed on request. Some businesses need more than
+                one method. Source:{" "}
                 <a
                   href="https://support.google.com/business/answer/7107242"
                   className="gmb-inline-link"
@@ -592,7 +722,7 @@ function page() {
                   </tr>
                   <tr>
                     <th scope="row">Live video call</th>
-                    <td>A video call with a Google support rep during business hours</td>
+                    <td>A video call with a Google support rep, at your location and during your business hours</td>
                     <td>Same session</td>
                   </tr>
                   <tr>
@@ -603,16 +733,40 @@ function page() {
                   <tr>
                     <th scope="row">Postcard</th>
                     <td>A 5-digit code mailed to the business address; a new request cancels the old code</td>
-                    <td>Mail time; code valid 30 days</td>
+                    <td>Most arrive within 14 days; code valid 30 days</td>
                   </tr>
                   <tr>
                     <th scope="row">Instant or bulk</th>
                     <td>Instant through Google Search Console in some cases; bulk for 10+ locations</td>
-                    <td>Instant to a few days</td>
+                    <td>Instant when offered; Google gives no set time for bulk</td>
                   </tr>
                 </tbody>
               </table>
             </div>
+          </div>
+
+          {/* WITHOUT A POSTCARD — 28 Dec 2026; Google help 4588357, 7107242. */}
+          <div className="gmb-reinst-common-sec gmb-verify-postcard">
+            <div className="gmb-reinst-common-sec-head">
+              <h2 className="gmb-reinst-sec-heading">
+                How to Verify a Google Business Profile Without a Postcard
+              </h2>
+              <p className="gmb-reinst-descrp">
+                Open your profile, choose &ldquo;Get verified&rdquo; and look at
+                the methods Google shows. If phone, text, email or video is
+                there, you don&apos;t need the postcard. If only the postcard is
+                offered, protect the code you already asked for:
+              </p>
+            </div>
+            <ul className="gmb-verify-list gmb-verify-list-lg">
+              <li>Wait 14 days before you treat the postcard as lost</li>
+              <li>
+                Leave your name, address and category alone, because an edit
+                cancels the code
+              </li>
+              <li>Don&apos;t request a second code while the first is on its way</li>
+              <li>Type the code carefully: more than five wrong tries fails the verification</li>
+            </ul>
           </div>
 
           {/* VIDEO VERIFICATION SHOT LIST — Google's video rules
@@ -723,6 +877,64 @@ function page() {
                   profiles verified long term.
                 </p>
               </div>
+            </div>
+          </div>
+
+          {/* 2026 CHANGES — 28 Dec 2026. The photo and ID screens were reported
+              by the trade press (Sep–Dec 2026) and are not in Google's help
+              pages, so the copy says "some accounts". */}
+          <div className="gmb-reinst-common-sec gmb-verify-changes">
+            <div className="gmb-reinst-common-sec-head">
+              <h2 className="gmb-reinst-sec-heading">
+                What Changed in Google Business Profile Verification in 2026
+              </h2>
+              <p className="gmb-reinst-descrp">
+                Older guides miss these steps. Some of them appear only on some
+                accounts, and Google hasn&apos;t added them to its help pages
+                yet.
+              </p>
+            </div>
+            <div className="gmb-verify-table-wrap">
+              <table className="gmb-verify-table gmb-verify-stack">
+                <thead>
+                  <tr>
+                    <th scope="col">Change</th>
+                    <th scope="col">What it means for you</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Business type question</th>
+                    <td>
+                      Google asks how you serve customers: at a store, at their
+                      address, both, or online only. A wrong answer can hide
+                      your address or put the profile at risk.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Business photo</th>
+                    <td>
+                      Some accounts can send a photo of the whole storefront
+                      with the name on a permanent sign.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Photo ID</th>
+                    <td>
+                      Google has tested asking for a government ID. Upload it
+                      only inside your own Business Profile, never by email or
+                      to an agency.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Video first</th>
+                    <td>
+                      When your profile is offered video, Google recommends
+                      using it.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
 
@@ -1026,9 +1238,10 @@ function page() {
                 Verified
               </h2>
               <p className="gmb-reinst-descrp">
-                Every package starts with a free verification audit, and if
-                your Google Business Profile isn&apos;t verified, you pay
-                nothing for our verification work.
+                Verification costs a flat $499 per profile, charged only after
+                Google verifies it. Every package starts with a free
+                verification audit, and if your Google Business Profile
+                isn&apos;t verified, you pay nothing for our verification work.
               </p>
             </div>
 
@@ -1042,6 +1255,9 @@ function page() {
 
                 <p className="gmb-reinst-descrp">
                   For businesses that just need to get verified
+                </p>
+                <p className="gmb-verify-price">
+                  <b>$499</b> per profile, only after you&apos;re verified
                 </p>
 
                 <ul className="gmb-reinst-price-list">
@@ -1075,6 +1291,7 @@ function page() {
                 <p className="gmb-reinst-descrp">
                   For businesses that want to verify and rank
                 </p>
+                <p className="gmb-verify-price">Quoted after your free audit</p>
 
                 <ul className="gmb-reinst-price-list">
                   <li>
@@ -1110,6 +1327,7 @@ function page() {
                 <p className="gmb-reinst-descrp">
                   For agencies managing multiple unverified listings
                 </p>
+                <p className="gmb-verify-price">Quoted after your free audit</p>
 
                 <ul className="gmb-reinst-price-list">
                   <li>
@@ -1180,7 +1398,7 @@ function page() {
               </p>
 
               <h2 className="gmb-reinst-sec-heading">
-                Successful Google Business Profile Verification Cases
+                Google Business Profile Verification Reviews
               </h2>
               <p className="gmb-reinst-descrp">
                 Excerpts from our Google reviews (5.0), plus more client
@@ -1304,8 +1522,8 @@ function page() {
                     Expert-Only Work
                   </h3>
                   <p>
-                    Every case is handled personally by a veteran GMB specialist
-                    - not a junior freelancer or an automated tool.
+                    The Zonic Media team handles every case in-house, not a
+                    junior freelancer or an automated tool.
                   </p>
                 </li>
               </ul>
@@ -1322,11 +1540,11 @@ function page() {
               </p>
 
               <h2 className="gmb-reinst-sec-heading">
-                Everything You Need to Know
+                GMB Verification FAQs
               </h2>
               <p className="gmb-reinst-descrp">
-                Find answers to the most important questions about suspension
-                recovery and support
+                Straight answers on video, postcard and instant verification,
+                pending reviews and what our service costs.
               </p>
             </div>
 
@@ -1368,7 +1586,7 @@ function page() {
       {/*gmb-reinst-banner-3*/}
       <div className="gmb-reinst-banner-3">
         <h2 className="gmb-reisnt-banner-3-heading">
-          Every Day Unverified is a Day You&apos;re Invisible on Google.
+          Every Day Unverified Is a Day Customers Can Miss You on Google.
         </h2>
         <p className="gmb-reisnt-banner-3-descrp">
           Your competitors are showing up on Google Maps right now. Get your

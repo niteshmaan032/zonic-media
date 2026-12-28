@@ -276,6 +276,16 @@ export const CONTENT: LocationContent = {
         name: "South Florida",
         cities: "Miami · Fort Lauderdale · Hialeah · Hollywood",
         focus: "Spanish pages and late-night emergency campaigns",
+        links: [
+          {
+            href: "/services/miami/digital-marketing",
+            label: "Miami marketing agency",
+          },
+          {
+            href: "/services/fort-lauderdale/digital-marketing",
+            label: "Fort Lauderdale marketing",
+          },
+        ],
       },
       {
         name: "Palm Beach and Treasure Coast",
@@ -287,21 +297,53 @@ export const CONTENT: LocationContent = {
         name: "Tampa Bay",
         cities: "Tampa · St. Petersburg · Clearwater · Brandon",
         focus: "Storm backup and leak detection ads around the bay",
+        links: [
+          {
+            href: "/services/tampa/digital-marketing",
+            label: "Tampa marketing agency",
+          },
+          {
+            href: "/services/st-petersburg/digital-marketing",
+            label: "St. Petersburg marketing",
+          },
+        ],
       },
       {
         name: "Central Florida",
         cities: "Orlando · Kissimmee · Sanford · Lakeland",
         focus: "Drain cleaning pages and service areas for new subdivisions",
+        links: [
+          {
+            href: "/services/orlando/digital-marketing",
+            label: "Orlando SEO and marketing",
+          },
+        ],
       },
       {
         name: "Northeast Florida",
         cities: "Jacksonville · St. Augustine · Orange Park",
         focus: "Cast iron drain and sewer line replacement pages",
+        links: [
+          {
+            href: "/services/jacksonville/digital-marketing",
+            label: "Jacksonville marketing agency",
+          },
+        ],
       },
       {
         name: "Southwest Gulf Coast",
         cities: "Sarasota · Fort Myers · Naples · Cape Coral",
         focus: "Post-storm repair pages and outreach to seasonal residents",
+        links: [
+          {
+            href: "/services/sarasota/digital-marketing",
+            label: "Sarasota marketing agency",
+          },
+          {
+            href: "/services/fort-myers/digital-marketing",
+            label: "Fort Myers and Cape Coral marketing",
+          },
+        ],
       },
     ],
     other: "Working in the Panhandle or a town not shown here? We cover it.",

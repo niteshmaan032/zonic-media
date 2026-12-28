@@ -45,7 +45,6 @@ const serviceJsonLd = {
     telephone: "+1-302-726-9736",
     email: "contact@zonicllc.com",
   },
-  areaServed: { "@type": "Country", name: "United States" },
   audience: {
     "@type": "BusinessAudience",
     name: "Local businesses, agencies, and multi-location brands with suspended Google Business Profiles",
@@ -152,7 +151,7 @@ const GmbResinstFaqs = [
   {
     question: "My appeal was denied (Not approved). Can you still help?",
     answer:
-      "Yes. Google's help page says an appeal can only be submitted once per issue, but after a denial Google may do an additional review, and that request accepts evidence that wasn't in the first appeal. We review Google's reason, fix anything still wrong, and prepare the additional review with you. Creating a new profile is never the answer. And if the profile isn't reinstated, you don't pay the $400 fee.",
+      "Yes. Google's help page says an appeal can only be submitted once per issue, but after a denial Google may do an additional review, and that request accepts evidence that wasn't in the first appeal. We review Google's reason, fix anything still wrong, and prepare the additional review with you. Creating a new profile is never the answer. The price stays the same for a denied appeal: $400, charged only if your profile is reinstated.",
   },
   {
     question: "Do I need to provide anything?",
@@ -173,7 +172,7 @@ const GmbResinstFaqs = [
   {
     question: "Which companies help with Google Business reinstatement, and why choose Zonic Media?",
     answer:
-      "Several companies help with Google Business Profile reinstatement. What separates them is how they find the real cause, whether the fee depends on the outcome, and proof from real clients. Zonic Media has reinstated and verified 900+ Google Business Profiles for businesses across the United States, holds a 5.0 rating on Google, and typically resolves cases in 5–7 business days. It starts with a free suspension audit and charges a flat $400 only after the profile is reinstated. Post-reinstatement optimization is included so the profile comes back stronger.",
+      "Several companies help with Google Business Profile reinstatement. What separates them is how they find the real cause, whether the fee depends on the outcome, and proof from real clients. Zonic Media has reinstated and verified 900+ Google Business Profiles, holds a 5.0 rating on Google, and typically resolves cases in 5–7 business days. It starts with a free suspension audit and charges a flat $400 only after the profile is reinstated. Post-reinstatement optimization is included so the profile comes back stronger.",
   },
   {
     question: "Which reinstatement services have the best success rates?",
@@ -239,7 +238,7 @@ const REVIEW_QUOTES = [
 // 2026/reinstatement.md §6): head term first, pay-on-success terms in the title.
 const PAGE_TITLE = "Google Business Profile Reinstatement Service | Pay Only If Reinstated";
 const PAGE_DESCRIPTION =
-  "GBP & GMB reinstatement agency for US businesses: free suspension audit, then a flat $400 charged only after your profile is reinstated. 900+ reinstated.";
+  "GBP & GMB reinstatement agency: free suspension audit, then a flat $400 charged only after your profile is reinstated. 900+ reinstated.";
 
 const webPageJsonLd = {
   "@context": "https://schema.org",
@@ -248,7 +247,7 @@ const webPageJsonLd = {
   url: "https://www.zonicllc.com/services/gbp-reinstatement-service",
   name: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
-  dateModified: "2026-12-17",
+  dateModified: "2026-12-28",
   isPartOf: { "@id": "https://www.zonicllc.com/#website" },
   about: { "@id": "https://www.zonicllc.com/services/gbp-reinstatement-service#service" },
 };
@@ -447,14 +446,14 @@ function page() {
             {/* Card 1 — positioning statement */}
             <article className="about-card about-lead">
               <span className="about-tag">
-                <b>Zonic Media</b> · United States
+                <b>Zonic Media</b>
               </span>
               <p>
                 Zonic Media is a GMB reinstatement service provider (Google
-                Business Profile reinstatement) in the United States,
+                Business Profile reinstatement)
                 specializing in restoring suspended, disabled, and
                 pending-verification Google Business Profiles for small and
-                mid-size local businesses nationwide — across the{" "}
+                mid-size local businesses — across the{" "}
                 <Link href="/industries" className="gmb-inline-link">
                   industries we serve
                 </Link>
@@ -481,7 +480,7 @@ function page() {
                   Zonic Media is a digital marketing agency that provides a
                   dedicated GMB reinstatement service — Google Business Profile
                   (GBP) reinstatement and suspension recovery — for businesses
-                  across the United States. As a Google Business Profile
+                  worldwide. As a Google Business Profile
                   reinstatement agency, it focuses specifically on GBP
                   suspensions, reinstatement appeals, and compliance audits,
                   and handles all suspension types — soft suspensions, hard
@@ -543,7 +542,7 @@ function page() {
                     <circle cx="12" cy="10" r="3" />
                   </svg>
                   <span>
-                    Serving businesses in every US state, fully remote — from
+                    Serving businesses worldwide, fully remote — from
                     contractors, towing and home-service companies to real
                     estate agents, clinics and the agencies that manage their
                     profiles.

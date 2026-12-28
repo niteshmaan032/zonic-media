@@ -176,7 +176,9 @@ export const CONTENT: LocalSeoContent = {
           "Town pages with real jobs",
           "Click-to-call on mobile",
         ],
-        links: [{ href: "/services/web-design", label: "Contractor website design" }],
+        links: [
+          { href: "/services/web-design", label: "Contractor website design" },
+        ],
       },
       {
         icon: "camera",
@@ -413,7 +415,7 @@ export const CONTENT: LocalSeoContent = {
   },
   explore: {
     title: "Contractor SEO for Every Trade",
-    lead: "Each trade has its own page with the searches, seasons and proof that matter for it.",
+    lead: "Each trade has its own page with the searches, seasons and proof that matter for it. The city pages cover license rules and local competition.",
     items: [
       {
         name: "HVAC SEO",
@@ -510,6 +512,30 @@ export const CONTENT: LocalSeoContent = {
         sub: "Sites built to win calls",
         href: "/services/web-design",
         icon: "monitor",
+      },
+      {
+        name: "Contractor SEO in Philadelphia",
+        sub: "City, Main Line and Bucks",
+        href: "/services/philadelphia/local-seo",
+        icon: "pin",
+      },
+      {
+        name: "Contractor SEO in New York",
+        sub: "All five boroughs",
+        href: "/services/nyc/local-seo",
+        icon: "pin",
+      },
+      {
+        name: "Contractor SEO in Dallas–Fort Worth",
+        sub: "Tarrant and Dallas counties",
+        href: "/services/dallas-fort-worth/local-seo-agency",
+        icon: "pin",
+      },
+      {
+        name: "Contractor SEO in Florida",
+        sub: "State license rules covered",
+        href: "/services/florida/local-seo",
+        icon: "pin",
       },
     ],
     other:

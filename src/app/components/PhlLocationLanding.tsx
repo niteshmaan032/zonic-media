@@ -45,6 +45,10 @@ export type PhlLandingData = {
     h1Highlight: string;
     /** H1 after the span (optional). */
     h1End?: string;
+    /** Wider H1 box so each half sits on one line from 576px
+        (DelawareLanding only; Philadelphia digital marketing, owner
+        28 Dec 2026: "make the heading in two lines"). */
+    h1TwoLines?: boolean;
     sub: ReactNode;
     media: PhlImage;
     floatA: { strong: string; text: string };
@@ -125,6 +129,10 @@ export type PhlLandingData = {
     banner: {
       eyebrow: string;
       h3: string;
+      /** Words that end the closing-banner heading's first line from
+          768px, giving two lines (DelawareLanding only; owner 28 Dec
+          2026). Must appear in h3. */
+      h3Break?: string;
       p: string;
       checks: string[];
       cta: string;

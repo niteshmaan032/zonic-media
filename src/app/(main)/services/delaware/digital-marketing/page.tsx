@@ -18,13 +18,13 @@ import type {
 import type { HubApp } from "@/components/rd/dfw-kit/hub";
 import {
   buildBreadcrumbJsonLd,
+  buildPlanOffers,
   SITE_URL,
 } from "@/shared/seoSchemas";
 import {
   FiBarChart2,
   FiLayout,
   FiMapPin,
-  FiSend,
   FiStar,
   FiTarget,
   FiTrendingUp,
@@ -100,7 +100,7 @@ const serviceJsonLd = {
   serviceType: "Digital Marketing",
   url: `${SITE_URL}${PAGE_PATH}`,
   description:
-    "Full-service digital marketing for Delaware businesses: local SEO and Google Business Profile work, Google Ads, social media, email, AI search visibility and conversion-focused websites, reported in calls and leads.",
+    "Full-service digital marketing for Delaware businesses: local SEO and Google Business Profile work, Google Ads, social media, reviews, AI search visibility and conversion-focused websites, reported in calls and leads.",
   provider: {
     "@type": "Organization",
     "@id": "https://www.zonicllc.com/#organization",
@@ -124,6 +124,7 @@ const serviceJsonLd = {
     "@type": "BusinessAudience",
     name: "Small and mid-size businesses in Delaware",
   },
+  offers: buildPlanOffers(PAGE_PATH),
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Delaware Digital Marketing Services",
@@ -157,7 +158,7 @@ const serviceJsonLd = {
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
-          name: "Email & Lifecycle Marketing",
+          name: "Reviews & Reputation Management",
         },
       },
       {
@@ -182,7 +183,7 @@ const DelDigitalFaqs = [
   {
     question: "How much do your digital marketing plans cost?",
     answer:
-      "Plans run $297, $950 or $1,500 a month, month to month with no long-term contract. Which fits best comes down to the channels you need and how competitive your towns are. Ad spend is separate and paid by you straight to Google or Meta, with 0% markup. Your free audit tells you which plan makes sense.",
+      "Plans run $297, $950 or $1,500 a month, month to month with no long-term contract. The smallest is an affordable start for a small business that mainly needs local visibility; the larger plans add more channels. Ad spend is separate and paid by you straight to Google or Meta, with 0% markup. Your free audit tells you which plan makes sense.",
   },
   {
     question: "How soon will I see results from digital marketing?",
@@ -198,12 +199,28 @@ const DelDigitalFaqs = [
     question:
       "Do you work with businesses in Sussex County and New Castle County?",
     answer:
-      "Yes. We market businesses in all three counties, from Wilmington, Newark and Middletown to Smyrna, Milford, Lewes, Rehoboth Beach and Seaford. We also work with companies across the Mid-Atlantic, including Philadelphia. Audits, strategy calls and reporting all run remotely.",
+      "Yes. Our services are available in all three counties, from Wilmington, Newark and Middletown to Dover, Smyrna, Milford, Lewes, Rehoboth Beach and Seaford. Philadelphia and its suburbs have their own plans. Audits, strategy calls and reporting all run remotely.",
   },
   {
-    question: "How do I choose the right marketing agency in Delaware?",
+    question: "Is your marketing team in Delaware?",
     answer:
-      "Ask who does the work, what the report measures and what happens if you leave. You want in-house people you can talk to, reports built on calls and booked jobs rather than impressions, and ad accounts, website and Business Profile kept in your name. We answer all three in writing before you sign.",
+      "Zonic Media is registered in Dover, and our team works remotely. Calls, reports and account access are all online, so there is no office to visit and no travel time in your price. You deal with the same people by phone, email and video wherever you are in the state.",
+  },
+  {
+    question: "What should a new Delaware contractor do first to get calls?",
+    answer:
+      "Finish your state contractor registration, then complete your Google Business Profile with your real services, service areas and photos. Ask every customer for an honest review. Once people can check you online, test a small ad campaign in the few towns you most want to work in.",
+  },
+  {
+    question:
+      "Do I need different marketing in Dover than in Wilmington or Lewes?",
+    answer:
+      "Usually, yes. Competition, driving distance and season are different in each place. We set separate ad areas and timing for each, and add a separate page when you have real work to show there. Your brand, website and monthly report stay the same.",
+  },
+  {
+    question: "What happens to my accounts if I leave?",
+    answer:
+      "They stay yours: the website, Google Business Profile, ad accounts and the data inside them. Everything is set up in your business name and we work as a manager on it. Plans run month to month, so you can stop without waiting for a yearly contract to end.",
   },
   {
     question:
@@ -261,7 +278,7 @@ const HeroStats = [
   {
     icon: <FiTrendingUp aria-hidden="true" />,
     num: "More leads",
-    label: "From search, ads, social and email",
+    label: "From search, Maps, ads and social",
   },
   {
     icon: <RiRobot2Line aria-hidden="true" />,
@@ -279,7 +296,7 @@ const ServiceCards = [
     points: [
       "Business Profile fully built out",
       "Listings matched across directories",
-      "Review requests after every job",
+      "Service areas set correctly",
     ],
     href: "/services/delaware/seo",
     link: "See Delaware SEO",
@@ -303,7 +320,7 @@ const ServiceCards = [
     tone: "blue" as const,
     icon: <FiUsers aria-hidden="true" />,
     title: "Facebook and Instagram Marketing",
-    desc: "Posts, ads and retargeting that keep your business in front of local customers between searches and bring past visitors back.",
+    desc: "Social media management for Delaware businesses: posts, ads and retargeting that keep you in front of local customers between searches.",
     points: [
       "Weekly posts from your real work",
       "Retargeting for site visitors",
@@ -327,22 +344,22 @@ const ServiceCards = [
   },
   {
     tone: "blue" as const,
-    icon: <FiSend aria-hidden="true" />,
-    title: "Email and Follow-Up Campaigns",
-    desc: "Reminders for open quotes, seasonal offers for past customers and win-back emails, so leads you already paid for turn into sales.",
+    icon: <FiStar aria-hidden="true" />,
+    title: "Reviews and Reputation",
+    desc: "A steady flow of honest Google reviews, with help answering them, so people comparing you with the next business see recent feedback.",
     points: [
-      "Automatic quote reminders",
-      "Seasonal offers to past buyers",
-      "Review asks after each sale",
+      "Every customer asked, not a chosen few",
+      "Help replying to good and bad reviews",
+      "New reviews counted each month",
     ],
-    href: "#de-contact",
-    link: "Plan an email program",
+    href: "/local-seo-google-business-optimization",
+    link: "See Google profile and review work",
   },
   {
     tone: "gold" as const,
     icon: <FiLayout aria-hidden="true" />,
     title: "Websites Built to Convert",
-    desc: "Fast, mobile-first sites with a page for every service and town, plus click-to-call and short forms that turn visits into leads.",
+    desc: "Fast, mobile-first sites with a clear page for each main service, plus click-to-call and short forms that turn visits into leads.",
     points: [
       "Click-to-call on every screen",
       "Core Web Vitals checked at launch",
@@ -397,10 +414,10 @@ const CompareThem = [
 ];
 
 const CompareUs = [
-  "A strategist who knows Delaware towns",
+  "A plan written around your Delaware towns",
   "Reports built on calls, forms and sales",
   "0% markup: you pay Google and Meta directly",
-  "All work done in-house by the people you meet",
+  "One team does the work and answers your calls",
   "Month to month, kept by results",
 ];
 
@@ -416,7 +433,7 @@ const WhyCards = [
   {
     icon: <FiMapPin aria-hidden="true" />,
     title: "A Registered Delaware Company",
-    desc: "Zonic Media is registered in Delaware and markets businesses in New Castle, Kent and Sussex County.",
+    desc: "Zonic Media is registered in Dover and works remotely for businesses anywhere in New Castle, Kent and Sussex County.",
   },
   {
     icon: <FiZap aria-hidden="true" />,
@@ -483,9 +500,9 @@ const EngineNodes = [
     top: "71.5%",
   },
   {
-    icon: <FiSend aria-hidden="true" />,
-    title: "Email & Lifecycle",
-    outcome: "Repeat sales",
+    icon: <FiStar aria-hidden="true" />,
+    title: "Reviews & Reputation",
+    outcome: "Chosen more often",
     tone: "gold",
     left: "50%",
     top: "93%",
@@ -539,7 +556,7 @@ const GrowCards = [
     href: "/services/philadelphia/digital-marketing",
     icon: <FiMapPin aria-hidden="true" />,
     title: "Digital Marketing in Philadelphia",
-    desc: "The same team and system for the Philadelphia metro.",
+    desc: "A separate plan for Philadelphia and its suburbs.",
     cta: "See Philadelphia",
   },
 ];
@@ -588,7 +605,7 @@ const data: DelawareData = {
         towns alike.
       </>,
       <>
-        One in-house team runs your{" "}
+        One team runs your{" "}
         <Link href="/services/delaware/seo" className="deldg-inline-link">
           local SEO
         </Link>
@@ -681,7 +698,7 @@ const data: DelawareData = {
   },
   compare: {
     h2: "Choosing Among Advertising Agencies in Delaware",
-    lead: "The invoice may look similar. The month you get does not. Here is what changes with a local, in-house team.",
+    lead: "The invoice may look similar. The month you get does not. Here is what changes when one team plans every channel.",
     themTitle: "The Usual Agency Setup",
     themSub: "Why so many campaigns stall",
     them: CompareThem,
@@ -771,6 +788,81 @@ const data: DelawareData = {
 
 const extras: DelawareExtras = {
   kind: "marketing",
+  guides: [
+    {
+      id: "counties",
+      at: "services",
+      layout: "table",
+      h2: "Where to Start Marketing in New Castle, Kent and Sussex County",
+      lead: (
+        <>
+          Start with the county that pays you most, then add the next one. Our{" "}
+          <Link href="/blog/delaware-small-business-marketing">
+            small business marketing guide
+          </Link>{" "}
+          walks through each step.
+        </>
+      ),
+      head: [
+        "Your main county",
+        "What you are up against",
+        "Do this first",
+        "Leave for later",
+      ],
+      rows: [
+        [
+          "New Castle County",
+          "Wilmington firms, plus Pennsylvania companies that work across the line.",
+          "Reviews, and ads kept to the few towns you want most.",
+          "Broad keywords that cover the whole state.",
+        ],
+        [
+          "Kent County",
+          "Long drives. Most trades work out of one base, often in Dover.",
+          "Correct service areas on your Google profile and a strong Dover page.",
+          "Ads in towns your crews rarely reach.",
+        ],
+        [
+          "Sussex County",
+          "A short summer rush at the beaches and steady year-round demand inland.",
+          "Pages, profile updates and ads live before Memorial Day, not during it.",
+          "Visitor offers, if most of your customers live here all year.",
+        ],
+      ],
+    },
+    {
+      id: "check",
+      at: "faq",
+      layout: "list",
+      h2: "How to Check a Delaware Marketing Agency",
+      lead: "A Delaware address on a website doesn't tell you who will do the work. Whether you hire a consultant or a full agency, ask the same questions and get the answers in writing.",
+      more: [
+        "Here are ours. Zonic Media is registered in Dover and the team works remotely, so there is no office to visit. Your accounts stay in your business name, ad budget goes straight from you to Google or Meta, and plans run month to month.",
+      ],
+      listTitle: "Five questions to ask first",
+      points: [
+        "Where does your team work, and who will I talk to?",
+        "Which county or town would you start with, and why?",
+        "Who owns the website, ad account and Google profile?",
+        "How do you count a lead: calls and forms, or clicks?",
+        "What do I keep, and what do I owe, if I stop?",
+      ],
+    },
+  ],
+  reading: {
+    title: "Delaware marketing guides",
+    items: [
+      {
+        href: "/blog/delaware-small-business-marketing",
+        label:
+          "Digital marketing for Delaware small businesses: a strategy guide",
+      },
+      {
+        href: "/blog/coastal-delaware-seo",
+        label: "Getting found in Lewes, Rehoboth and Long Neck",
+      },
+    ],
+  },
   pricing: {
     title: "Monthly Marketing Plans for Delaware Businesses",
     lead: "Choose the mix of local SEO, Google Ads and social that suits your business now, and add channels as you grow.",
@@ -838,7 +930,7 @@ const extras: DelawareExtras = {
       {
         label: "Google Maps",
         title: "Top Three on Maps, Town by Town",
-        body: "Dover, Newark and Rehoboth Beach each show their own top three on Google Maps, and those three take most of the calls. We build your profile, listings and reviews so you appear there in the towns that pay best.",
+        body: "Dover, Newark and Rehoboth Beach each show their own top three on Google Maps, and Google favors businesses close to the searcher. We build your profile, listings and reviews to compete near your address first, then track every other town.",
         points: [
           {
             t: "Complete profile",
@@ -850,11 +942,11 @@ const extras: DelawareExtras = {
           },
           {
             t: "Fresh reviews",
-            d: "Requests sent after each job, replies written for you.",
+            d: "Honest reviews asked for, with help on replies.",
           },
           {
             t: "Town pages",
-            d: "A landing page for each Delaware town you target.",
+            d: "Added only where you have real work to show.",
           },
         ],
         href: "/services/delaware/seo",
@@ -922,7 +1014,7 @@ const extras: DelawareExtras = {
       <>
         Map results shift with the searcher&apos;s location, so you can lead in
         Dover and barely show in Wilmington. We track your position town by
-        town, widen your reach each month and restore suspended listings through
+        town, starting from your address, and restore suspended listings through
         our{" "}
         <Link
           href="/services/gbp-reinstatement-service"
@@ -935,7 +1027,7 @@ const extras: DelawareExtras = {
     ),
     points: [
       "Rank checks from towns in every county",
-      "New town pages where you want work",
+      "New town pages where you have jobs to show",
       "Town-by-town progress each month",
     ],
     cta: {

@@ -39,7 +39,12 @@ import type {
   DelawareExtras,
 } from "@/components/rd/delaware/types";
 import type { HubApp } from "@/components/rd/dfw-kit/hub";
-import { buildBreadcrumbJsonLd, SITE_URL } from "@/shared/seoSchemas";
+import {
+  buildBreadcrumbJsonLd,
+  buildOfferCatalog,
+  buildPlanOffers,
+  SITE_URL,
+} from "@/shared/seoSchemas";
 import { FaMicrosoft } from "react-icons/fa";
 import {
   FiBarChart2,
@@ -132,6 +137,15 @@ const serviceJsonLd = {
     "@type": "BusinessAudience",
     name: "Delaware businesses advertising on Google",
   },
+  offers: buildPlanOffers(PAGE_PATH),
+  hasOfferCatalog: buildOfferCatalog("Delaware PPC Services", [
+    "Google Search Ads Management",
+    "Local Services Ads Management",
+    "Click-to-Call Search Ads",
+    "PPC Landing Pages",
+    "Microsoft Bing Ads",
+    "Call and Lead Tracking",
+  ]),
 };
 
 const DePpcFaqs = [
@@ -163,7 +177,7 @@ const DePpcFaqs = [
   {
     question: "Do you run PPC for Delaware County, Pennsylvania?",
     answer:
-      "Yes, through our Philadelphia team. Delaware County, PA (Delco) is part of the Philadelphia suburbs, so its campaigns are planned with the Main Line and the rest of the region. See our Philadelphia PPC agency page for that service.",
+      "Yes. Delaware County, PA (Delco) is part of the Philadelphia suburbs, so its campaigns are planned with the Main Line and the rest of the region. See our Philadelphia PPC agency page for that service.",
   },
   {
     question: "Should I run Local Services Ads or Google Search ads?",
@@ -193,7 +207,7 @@ const DePpcFaqs = [
   {
     question: "Do I need a PPC agency based in Delaware?",
     answer:
-      "No. Results come from search data, tight targeting and weekly testing, not a local storefront. Zonic Media is registered in Delaware and our team works remotely, running ad accounts for businesses in all three counties by phone, email, video calls and a shared report.",
+      "No. Results come from search data, tight targeting and weekly testing, not a local storefront. Zonic Media is registered in Delaware and our team works remotely. PPC management is available to businesses in New Castle, Kent and Sussex County by phone, email, video calls and a shared report.",
   },
 ];
 

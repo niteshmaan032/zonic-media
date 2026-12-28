@@ -28,8 +28,7 @@ import { CARD, Flip, Slot, inAt, run } from "./uiBits";
 import "./flFortMyers.css";
 
 /* UI for the Fort Myers digital marketing page only (18 Nov 2026); none of
-   it appears on another page. Feature panels (repair searches after a
-   storm as three stacked demand waves, a contractor estimate pipeline with
+   it appears on another page. Feature panels (roof, screen and pool searches over a year as three stacked demand waves, a contractor estimate pipeline with
    follow-ups, Lee County city pages pinned on a map of the Caloosahatchee),
    the four process steps (call handling check, service × city focus grid,
    the week's Map Pack check, calls-to-jobs funnel), the call-tracking
@@ -65,8 +64,7 @@ const HALO = {
 
 /* ------------------------------------------------------ feature panels */
 
-/* Relative search interest over the twelve months after a storm passes
-   (example shape, no figures): roofs first, then lanai screens, then
+/* Relative search interest over twelve months (example shape, no figures): roofs first, then lanai screens, then
    pools. */
 const WAVES: {
   name: string;
@@ -120,8 +118,7 @@ function wavePath(h: number[]) {
   return `${d} L${lx} ${ly}`;
 }
 
-/** Storm-recovery demand tracker: roof, screen-enclosure and pool repair
-    searches as three stacked waves over the year after a storm, a "now"
+/** Repair demand tracker: roof, screen-enclosure and pool repair searches as three stacked waves over a year, a "now"
     marker and the repair the ad budget is leaning toward. */
 function RepairWavesUi() {
   return (
@@ -195,14 +192,14 @@ function RepairWavesUi() {
         })}
       </ul>
       <div className="tw:relative tw:mt-1.5 tw:flex tw:justify-between tw:px-3 tw:text-[10px] tw:font-medium tw:text-(--muted)">
-        <span>Storm passes</span>
+        <span>Month 1</span>
         <span
           className="tw:absolute tw:-translate-x-1/2 tw:font-semibold tw:text-(--ink)"
           style={{ left: `calc(13px + (100% - 26px) * ${NOW / 11})` }}
         >
           Now
         </span>
-        <span>A year on</span>
+        <span>Month 12</span>
       </div>
       <div
         className="tw:mt-3 tw:flex tw:items-center tw:justify-between tw:gap-2 tw:rounded-[12px] tw:px-3 tw:py-2 tw:text-[12px] tw:font-medium"
@@ -220,7 +217,7 @@ function RepairWavesUi() {
 }
 
 const STAGES: [string, string, string][] = [
-  ["Inspection", PEACH, RUST],
+  ["Visit", PEACH, RUST],
   ["Estimate", LILAC, INDIGO],
   ["Booked", MINT, GREEN],
 ];
@@ -250,7 +247,7 @@ const JOBS: {
   },
   {
     name: "Dave",
-    job: "Roof inspection",
+    job: "Roof leak check",
     city: "Fort Myers",
     stage: 1,
     chip: <Chip tone="blue">Visit Thu</Chip>,
@@ -271,7 +268,7 @@ const JOBS: {
   },
 ];
 
-/** Contractor estimate pipeline: Inspection → Estimate → Booked as a
+/** Contractor estimate pipeline: Visit → Estimate → Booked as a
     three-part header, each job's progress under it, its follow-up status
     and the follow-ups queued today. */
 function EstimatePipelineUi() {

@@ -32,6 +32,7 @@ import type {
 import type { HubApp } from "@/components/rd/dfw-kit/hub";
 import {
   buildBreadcrumbJsonLd,
+  buildPlanOffers,
   SITE_URL,
 } from "@/shared/seoSchemas";
 import { FaMicrosoft } from "react-icons/fa";
@@ -115,7 +116,7 @@ const serviceJsonLd = {
   serviceType: "Local Search Engine Optimization",
   url: `${SITE_URL}${PAGE_PATH}`,
   description:
-    "Local SEO for Philadelphia businesses covering Google Business Profile optimization, citation building and cleanup, review growth, on-page SEO, and neighbourhood service-area pages — built to win the Google map pack and grow booked calls.",
+    "Local SEO for Philadelphia businesses covering Google Business Profile optimization, citation building and cleanup, review growth, on-page SEO, and service pages, for businesses that want more calls from Google Search and Maps.",
   provider: {
     "@type": "Organization",
     "@id": "https://www.zonicllc.com/#organization",
@@ -143,6 +144,7 @@ const serviceJsonLd = {
     "@type": "BusinessAudience",
     name: "Local businesses in Philadelphia and the surrounding counties",
   },
+  offers: buildPlanOffers(PAGE_PATH),
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Philadelphia Local SEO Services",
@@ -176,7 +178,7 @@ const serviceJsonLd = {
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
-          name: "On-Page SEO & Neighbourhood Pages",
+          name: "On-Page SEO & Service Pages",
         },
       },
       {
@@ -194,7 +196,7 @@ const PhilaSeoFaqs = [
   {
     question: "What does a Philadelphia SEO company do for a local business?",
     answer:
-      "The right SEO agency Philadelphia businesses hire gets them found when nearby customers search for what they sell. That means a complete Google Business Profile, accurate listings, reviews, fast pages for each service and area, local links and clear tracking. Our in-house team handles all of it and reports the rankings and calls it produces each month.",
+      "The right SEO agency Philadelphia businesses hire gets them found when nearby customers search for what they sell. That means a complete Google Business Profile, accurate listings, reviews, a fast page for each main service, local links and clear tracking. Our in-house team handles all of it and reports the rankings and calls it produces each month.",
   },
   {
     question: "Local SEO or regular SEO: which does my business need?",
@@ -209,13 +211,13 @@ const PhilaSeoFaqs = [
   {
     question: "How are your Philadelphia SEO plans priced?",
     answer:
-      "Our SEO plans cost $297, $950 or $1,500 a month, billed monthly with no annual lock-in. Which one fits depends on your locations, how competitive your trade is and how many neighborhoods you want to rank in. The free audit recommends a plan before you commit to anything.",
+      "Our SEO plans cost $297, $950 or $1,500 a month, billed monthly with no annual lock-in. Which one fits depends on your locations, how competitive your trade is and how much of the work you want us to do. The free audit recommends a plan before you commit to anything.",
   },
   {
     question:
       "Can one business rank across Center City, the Northeast and the suburbs?",
     answer:
-      "Yes, with the right setup. Map results lean heavily on distance, so one profile will not rank equally in Port Richmond, Roxborough and Conshohocken. We build area pages, set your profile's service areas and earn local signals in each part of your footprint, then track rankings by ZIP code. That covers the suburbs too: the Main Line, Bucks and Montgomery counties, and Delaware County, PA (Delco).",
+      "Yes, but not equally. Google weighs distance, so one profile will not rank the same in Port Richmond, Roxborough and Conshohocken. The map favors places near your address. Elsewhere we build a page only where you have real work to show, and that page can rank in the normal results. We track both by ZIP code. That covers the suburbs too: the Main Line, Bucks and Montgomery counties, and Delaware County, PA (Delco).",
   },
   {
     question: "Can any SEO company promise the #1 spot on Google?",
@@ -226,6 +228,31 @@ const PhilaSeoFaqs = [
     question: "Can you reinstate a suspended Philadelphia Business Profile?",
     answer:
       "Yes. Our reinstatement team has brought back 900+ suspended profiles. We find the likely cause, gather the right evidence and file the appeal, then fix whatever triggered the suspension so it is less likely to happen again. Tell us the day it happens; quick, well-documented appeals tend to go better.",
+  },
+  {
+    question: "Is there affordable SEO for a very small Philadelphia business?",
+    answer:
+      "Yes, if the scope stays narrow. Start with your Google Business Profile, a steady flow of honest reviews and one strong page for the service that pays best. Leave wider content until those are working. Our smallest plan is $297 a month with no yearly contract.",
+  },
+  {
+    question: "Do I hire an SEO consultant or an SEO company?",
+    answer:
+      "A consultant suits a business with its own team that can do the work from a plan. An SEO company suits an owner who needs the work done. We do both sides: you get the advice and the written plan, and our team carries it out each month.",
+  },
+  {
+    question: "Should I build a page for every Philadelphia neighborhood?",
+    answer:
+      "No. Build one only where you can show real work, photos or something different about the service there. Copies of one page with the neighborhood name swapped can break Google's spam rules and pull the whole site down.",
+  },
+  {
+    question: "Does my contractor registration number go on my website?",
+    answer:
+      "Pennsylvania's home improvement law requires the number in all advertisements by registered contractors. A website that promotes your work should carry it, so we place it in the footer and on quote pages. Check the exact wording with your lawyer.",
+  },
+  {
+    question: "Can I do SEO for my business myself?",
+    answer:
+      "Yes, the basics: a complete Google profile, new photos, reviews and a clear page for each service. Most owners bring in help for technical faults, content and links, because those take time every month.",
   },
   {
     question: "Will SEO help me show up in ChatGPT and AI Overviews?",
@@ -270,7 +297,7 @@ const data: DelawareData = {
     eyebrow: "",
     h1Start: "Philadelphia SEO Company for",
     h1Highlight: "Local SEO, Map Rankings and More Calls",
-    sub: "Zonic Media is an SEO company for Philadelphia businesses. Our in-house team handles local SEO, Google Business Profile work, technical fixes, content and links that move you up Google search and the Map Pack, one neighborhood at a time.",
+    sub: "Zonic Media is an SEO company for Philadelphia businesses. Our in-house team handles local SEO, Google Business Profile work, technical fixes, content and links that move you up Google search and the Map Pack, starting with the area closest to your door.",
     media: {
       src: "/images/philadelphia/phila-seo/philadelphia-local-seo-workstation.webp",
       alt: "Philadelphia local SEO workstation with rankings on screen",
@@ -310,17 +337,18 @@ const data: DelawareData = {
     h2Highlight: "at a Time.",
     leads: [
       <>
-        Google ranks local results by distance, relevance and prominence, so a
-        single citywide page rarely wins everywhere. We build pages, listings
-        and profile signals for each Philadelphia neighborhood you serve.
+        Google ranks local results by distance, relevance and prominence, so
+        your address decides where you start. We win the area around you first,
+        then add pages for the parts of Philadelphia where you already have work
+        to show.
       </>,
       <>
         {/* 18 Dec 2026: "SEO consultant" put back (owner's OK); the 16 Dec
             edit dropped it with the "named consultant" claim, and the page
             gets "philadelphia seo consultant" searches. No named person. */}
         Looking for a Philadelphia SEO consultant? You get hands-on help from
-        our team, a fixed monthly plan and a report showing
-        rankings by ZIP code and the calls they bring. Add our{" "}
+        our team, a fixed monthly plan and a report showing rankings by ZIP code
+        and the calls they bring. Add our{" "}
         <Link href="/services/philadelphia/ppc" className="phl-inline-link">
           Philadelphia PPC management
         </Link>{" "}
@@ -351,7 +379,7 @@ const data: DelawareData = {
         points: [
           "Categories and photos set",
           "Listings matched everywhere",
-          "Reviews asked after each job",
+          "Every customer asked for a review",
         ],
         href: "/local-seo-google-business-optimization",
         link: "Profile optimization",
@@ -372,8 +400,8 @@ const data: DelawareData = {
       {
         tone: "blue",
         icon: <FiFileText aria-hidden="true" />,
-        title: "Pages for Each Neighborhood and Service",
-        desc: "A page for each service and Philadelphia neighborhood you want to win, written around what people there search.",
+        title: "Service Pages and Local Content",
+        desc: "A strong page for each service you sell, and area pages only where you have real Philadelphia jobs to show.",
         points: [
           "A keyword for every page",
           "Local proof on each page",
@@ -476,13 +504,13 @@ const data: DelawareData = {
       {
         tag: "Weeks 2–4",
         title: "Match Keywords to Areas",
-        desc: "Each service and neighborhood gets its target search, and the audit's technical fixes go live first.",
+        desc: "Each service gets its own target searches and home area, and the audit's technical fixes go live first.",
       },
       {
         tag: "Monthly",
         title: "Publish Pages, Earn Links",
-        desc: "New neighborhood pages, answer-first content and local links each month, with reviews and profile posts alongside.",
-        chips: ["Area pages", "Local links", "Profile posts"],
+        desc: "Better service pages, clear answers to customer questions and local links each month, with reviews and profile posts alongside.",
+        chips: ["Service pages", "Local links", "Profile posts"],
       },
       {
         tag: "Ongoing",
@@ -514,7 +542,7 @@ const data: DelawareData = {
       "Profile worked every week",
       "Reports on calls and directions",
       "Hand-earned local links",
-      "A consultant who knows Philly",
+      "One plan written for your business",
       "Fixed plans with no hidden fees",
     ],
     scoreTitle: "Sample Local SEO Check",
@@ -618,6 +646,129 @@ const data: DelawareData = {
 
 const extras: DelawareExtras = {
   kind: "phl-seo",
+  guides: [
+    {
+      id: "affordable",
+      at: "services",
+      layout: "list",
+      h2: "What Affordable SEO in Philadelphia Should Include",
+      lead: (
+        <>
+          Affordable SEO means doing fewer things in the right order, not a
+          little of everything. For most small Philadelphia businesses that is a
+          complete Google profile, steady reviews and one strong page for the
+          service that pays best.
+        </>
+      ),
+      more: [
+        <>
+          Skip bulk links and dozens of near-identical neighborhood pages, and
+          ask to see every task done each month. Our guides explain{" "}
+          <Link href="/blog/seo-cost-philadelphia">
+            how much SEO costs in Philadelphia
+          </Link>{" "}
+          and{" "}
+          <Link href="/blog/choose-philadelphia-seo-company">
+            what to ask before you choose a company
+          </Link>
+          .
+        </>,
+      ],
+      listTitle: "A small monthly plan should cover",
+      points: [
+        "Your Google Business Profile: categories, services, photos and posts",
+        "Wrong or duplicate listings corrected",
+        "A simple way to ask every customer for a review",
+        "One main service page improved at a time",
+        "A report that lists the work done and the calls it brought",
+      ],
+    },
+    {
+      id: "where",
+      at: "band",
+      layout: "cards",
+      h2: "Should You Target Philadelphia or Your Neighborhood?",
+      lead: "Start where your customers and your address already overlap. The right first target depends on how far people travel to you, or you to them.",
+      cards: [
+        {
+          title: "Your neighborhood first",
+          body: "Best for shops, restaurants, salons and clinics. Most customers come from nearby, and the map favors close businesses. Get the profile, reviews and photos right before chasing citywide searches.",
+        },
+        {
+          title: "The whole city",
+          body: "Best for firms people will cross town for, such as lawyers, specialists and commercial contractors. These searches have the most competition, so they need strong service pages and links as well as a profile.",
+        },
+        {
+          title: "City and suburbs",
+          body: "Best for trades that drive to the job. Rank on the map near your base, then use service pages, and ads where they pay, for the Main Line, Bucks, Montgomery and Delaware County, PA.",
+          href: "/blog/philadelphia-local-seo-guide",
+          link: "Neighborhood ranking guide",
+        },
+      ],
+    },
+    {
+      id: "contractors",
+      at: "faq",
+      layout: "cards",
+      h2: "SEO for Philadelphia Contractors",
+      lead: (
+        <>
+          Plumbers, roofers, electricians and remodelers win when homeowners can
+          check them quickly. This is what we set up first in our{" "}
+          <Link href="/services/seo-for-contractors">SEO for contractors</Link>.
+        </>
+      ),
+      cards: [
+        {
+          title: "Show your registration",
+          body: (
+            <>
+              Pennsylvania requires home improvement contractors to register and
+              to put the number in their{" "}
+              <a href="https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2008/0/0132..HTM">
+                advertisements
+              </a>
+              . We add it where homeowners look: the footer, service pages and
+              quote forms.
+            </>
+          ),
+        },
+        {
+          title: "One page per trade service",
+          body: "Water heaters, rowhome roofs and panel upgrades are separate searches. Each gets its own page with photos of your finished work, what is included and how to book.",
+        },
+        {
+          title: "Calls you can trace",
+          body: "Search, map and form leads are counted separately, so you can see which service pages bring real jobs and where next month's work should go.",
+        },
+      ],
+    },
+  ],
+  reading: {
+    title: "Philadelphia SEO guides",
+    items: [
+      {
+        href: "/blog/choose-philadelphia-seo-company",
+        label: "How to choose a Philadelphia SEO company: 12 key questions",
+      },
+      {
+        href: "/blog/seo-cost-philadelphia",
+        label: "How much does SEO cost in Philadelphia?",
+      },
+      {
+        href: "/blog/philadelphia-local-seo-guide",
+        label: "Philadelphia local SEO: a neighborhood ranking guide",
+      },
+      {
+        href: "/blog/seo-vs-ppc-philadelphia",
+        label: "SEO vs PPC for Philadelphia businesses: where to spend first",
+      },
+      {
+        href: "/blog/google-ads-cost-philadelphia",
+        label: "Google Ads cost in Philadelphia: budgets by industry",
+      },
+    ],
+  },
   aboutTitle: ["Philly SEO Built", "One Neighborhood", "at a Time."],
   aboutPhoto: {
     src: "/images/philadelphia/phila-seo/philadelphia-seo-company-dashboard.webp",
@@ -639,15 +790,15 @@ const extras: DelawareExtras = {
   pillars: ["#047857", "#fef9c3", "#e0f2fe", "#7c2d12"],
   features: {
     h2: "What Our SEO Company in Philadelphia Fixes First",
-    lead: "A page for every neighborhood, links that build trust and growth you can watch in Search Console.",
+    lead: "Pages with real local detail, links that build trust and growth you can watch in Search Console.",
     items: [
       {
         label: "Local pages",
-        title: "A Useful Page for Every Neighborhood",
-        body: "One citywide page cannot rank in Fishtown, Manayunk and South Philly at once. We build a genuinely useful page for each neighborhood and service you cover, then track where each one ranks.",
+        title: "Useful Pages Where You Have Work to Show",
+        body: "If you have real jobs in Fishtown, Manayunk or South Philly, that part of the city can earn its own page with photos, prices or details people there need. Where you have nothing different to say, one strong service page does the job better.",
         points: [
           { t: "Area research", d: "What people there search." },
-          { t: "Unique pages", d: "Local detail, never copied text." },
+          { t: "Real detail", d: "Your jobs and photos, never copied text." },
           { t: "Fast indexing", d: "Pages submitted and checked." },
           { t: "Ranks per page", d: "Each page tracked on its own." },
         ],
@@ -702,8 +853,7 @@ const extras: DelawareExtras = {
     compareTitle: "Compare Philly SEO Plans",
     compareLead: "What each plan includes, line by line.",
     addOnsTitle: "SEO Add-Ons",
-    addOnsLead:
-      "Extra neighborhood pages, locations or technical work as you need it.",
+    addOnsLead: "Extra pages, locations or technical work as you need it.",
     customTitle: "Ranking several Philly locations?",
     customText: "Tell us your locations and we will scope local SEO for each.",
   },

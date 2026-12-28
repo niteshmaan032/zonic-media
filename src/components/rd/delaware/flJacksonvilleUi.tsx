@@ -705,7 +705,7 @@ function LsaRooferPhone() {
           </span>
           <span className="tw:mt-2 tw:flex tw:flex-wrap tw:gap-1.5">
             <Chip tone="blue">Source tagged</Chip>
-            <Chip tone="green">Inspection booked</Chip>
+            <Chip tone="green">Visit booked</Chip>
           </span>
         </div>
       </div>

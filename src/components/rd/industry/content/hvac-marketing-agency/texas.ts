@@ -268,6 +268,16 @@ export const CONTENT: LocationContent = {
         name: "North Texas",
         cities: "Dallas · Fort Worth · Frisco · McKinney · Denton",
         focus: "New-build suburbs and freeze-ready heat pump pages",
+        links: [
+          {
+            href: "/services/dallas-fort-worth/digital-marketing-agency",
+            label: "Fort Worth and Dallas marketing",
+          },
+          {
+            href: "/services/dallas-fort-worth/local-seo-agency",
+            label: "DFW local SEO",
+          },
+        ],
       },
       {
         name: "Central Texas",

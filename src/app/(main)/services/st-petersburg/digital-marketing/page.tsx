@@ -31,7 +31,12 @@ import type {
   DelawareExtras,
 } from "@/components/rd/delaware/types";
 import type { HubApp } from "@/components/rd/dfw-kit/hub";
-import { buildBreadcrumbJsonLd, SITE_URL } from "@/shared/seoSchemas";
+import {
+  buildBreadcrumbJsonLd,
+  buildOfferCatalog,
+  buildPlanOffers,
+  SITE_URL,
+} from "@/shared/seoSchemas";
 import {
   FiBarChart2,
   FiLayout,
@@ -134,6 +139,18 @@ const serviceJsonLd = {
     "@type": "BusinessAudience",
     name: "Small and mid-size businesses in St. Petersburg and Pinellas County",
   },
+  offers: buildPlanOffers(PAGE_PATH),
+  hasOfferCatalog: buildOfferCatalog(
+    "St. Petersburg Digital Marketing Services",
+    [
+      "Local SEO",
+      "Google Ads and PPC",
+      "Web Design",
+      "AI Search Optimization",
+      "Social Media Marketing",
+      "Review Management and Profile Reinstatement",
+    ],
+  ),
 };
 
 const StPeteDmFaqs = [
@@ -163,9 +180,14 @@ const StPeteDmFaqs = [
       "Yes. We design sites that load fast on phones, keep a call button in reach, offer booking or quote forms and give every service and town its own page. Most go live two to three weeks after kickoff. Already have a site that converts? Then we sharpen the pages that bring leads rather than rebuild.",
   },
   {
-    question: "How does hurricane season change marketing in Pinellas?",
+    question: "What should a St. Pete remodeler’s website explain?",
     answer:
-      "From June to November, wind and storm surge push searches toward roofing, flood cleanup, seawall repair and generators, and beach-town businesses may close for days. We ready storm pages, ads and Google profile updates before the season, then switch them on and adjust hours as soon as a storm nears.",
+      "Permits first: who pulls them, how long they take and what the owner has to sign. Then the 49% repair rule for homes in flood hazard areas, a realistic timeline and your license number. Link to the county or city page so readers can check the rule for their own address.",
+  },
+  {
+    question: "Do Clearwater and St. Pete need separate pages?",
+    answer:
+      "Only if you have real work in both. A useful page shows jobs, photos and customer questions from that town. If all your finished projects are in Kenwood and Old Northeast, build one strong St. Pete page and leave Clearwater for later.",
   },
   {
     question: "When are the busiest months for St. Pete businesses?",
@@ -176,22 +198,12 @@ const StPeteDmFaqs = [
     question:
       "How should I compare St. Petersburg digital marketing companies?",
     answer:
-      "Ask who actually does the work, how results are measured and how long you are tied in. Look for one team covering maps, ads, website and AI answers, reports that count calls and bookings instead of clicks, and an agreement you can leave any month.",
+      "Ask each one to show your map position in Dunedin, Largo and Gulfport, not only downtown. Then ask who does the work, what the report counts and how you leave. A consultant may stop at the advice; our team also carries it out, on month-to-month terms.",
   },
   {
     question: "Do you run social media marketing in St. Petersburg?",
     answer:
       "Yes. Each month we map out Instagram, Facebook and Google profile posts around finished work, new reviews and local moments such as Second Saturday ArtWalk, and add Meta ads when they fit your offer. Social sits in the same report as search.",
-  },
-  {
-    question: "Does AI search matter for a small business in St. Pete?",
-    answer:
-      "A growing share of buyers now start with ChatGPT, Gemini or an AI Overview before they search. Those tools favor businesses whose facts agree everywhere, so we make your website, profile and listings tell the same story, write pages that answer common questions up front, mark them up with schema and check monthly what each assistant says about you.",
-  },
-  {
-    question: "What if my Google listing in Pinellas gets suspended?",
-    answer:
-      "Hold off on creating a replacement listing, which usually deepens the problem. We’ve brought back 900+ suspended profiles, and after a recovery we keep your categories, service areas and business details inside Google’s rules.",
   },
 ];
 
@@ -271,8 +283,8 @@ const data: DelawareData = {
         Pinellas is packed tight, yet a search in Dunedin rarely shows the same
         map results as one in Gulfport. A café on Central Avenue, a seawall
         contractor in Shore Acres and a dentist in Clearwater each compete
-        inside a few miles, so digital marketing in St. Petersburg, FL has to be
-        planned town by town.
+        inside a few miles, so digital marketing in St. Petersburg, FL has to
+        start with the towns where you already have customers.
       </>,
       <>
         As a St. Pete marketing agency that works remotely, we keep your ads,
@@ -299,7 +311,7 @@ const data: DelawareData = {
         tone: "blue",
         icon: <FiMapPin aria-hidden="true" />,
         title: "Local SEO for St. Petersburg Map Results",
-        desc: "Comparing SEO companies in St. Petersburg? We start local SEO by completing your Business Profile, adding pages for the towns you serve and building a steady flow of reviews, aimed at the top three map spots.",
+        desc: "Comparing SEO companies in St. Petersburg? We start local SEO by completing your Business Profile, writing town pages backed by jobs you have finished and asking every customer for a review, aimed at the top three map spots.",
         points: [
           "Profile edits every week",
           "Ranks checked town by town",
@@ -481,7 +493,7 @@ const data: DelawareData = {
   },
   why: {
     h2: "Why Pinellas Owners Choose Zonic Media",
-    lead: "One team that answers for calls and booked jobs, without a long contract.",
+    lead: "Few Pinellas owners work in a single town, so each one you serve gets its own line in the report. You can leave any month.",
     cards: [
       {
         icon: <FiUsers aria-hidden="true" />,
@@ -566,7 +578,7 @@ const data: DelawareData = {
   faqs: {
     eyebrow: "",
     h2: "St. Pete Owners Ask, We Answer",
-    lead: "Costs, coverage, seasons, reviews and AI search, each in a few lines.",
+    lead: "Costs, remodeling pages, towns, seasons and social media, each in a few lines.",
     cta: "",
     items: StPeteDmFaqs,
   },
@@ -589,6 +601,62 @@ const data: DelawareData = {
 
 const extras: DelawareExtras = {
   kind: "fl-st-petersburg",
+  guides: [
+    {
+      id: "pinellas-remodelers",
+      at: "services",
+      layout: "cards",
+      h2: "Marketing for Pinellas Remodelers and Repair Contractors",
+      lead: "On a low-lying peninsula, homeowners often ask about flood rules and permits before they ask about price. The contractor who explains them in plain words earns the first call.",
+      cards: [
+        {
+          title: "Explain the 49% rule",
+          body: (
+            <>
+              In flood hazard areas, a damaged home whose repairs cost 49% or
+              more of its value, land not counted, must meet current flood rules
+              as a whole. We write that page with a link to{" "}
+              <a href="https://pinellas.gov/substantial-damage-substantial-improvement">
+                Pinellas County’s explanation
+              </a>{" "}
+              and tell readers inside a city to ask their own building office.
+            </>
+          ),
+        },
+        {
+          title: "Answer the permit questions",
+          body: "Who applies, how long approval takes and which work can start sooner. Those answers sit next to your license number and the estimate form. Have your licensing board confirm how the number should appear.",
+        },
+        {
+          title: "Split remodels from repairs",
+          body: "A new kitchen in Snell Isle and a soaked floor in Shore Acres are different searches with different deadlines. Each gets its own page, photos from finished Pinellas homes and one clear next step.",
+          href: "/services/kitchen-remodeling-marketing-agency",
+          link: "Kitchen remodeling marketing",
+        },
+      ],
+    },
+  ],
+  reading: {
+    title: "Reading for Pinellas home improvement firms",
+    items: [
+      {
+        href: "/services/bathroom-remodeling-marketing-agency",
+        label: "Marketing for bathroom remodelers",
+      },
+      {
+        href: "/services/general-contractor-website-design",
+        label: "Website design for general contractors",
+      },
+      {
+        href: "/services/industry/local-seo-for-kitchen-remodelers",
+        label: "Local SEO for kitchen remodelers",
+      },
+      {
+        href: "/services/hvac-marketing-agency/florida",
+        label: "Marketing for Florida HVAC companies",
+      },
+    ],
+  },
   heroChips: {
     label: "Pinellas County cities and towns",
     items: ["Clearwater", "Largo", "Pinellas Park", "Dunedin", "Seminole"],
@@ -626,7 +694,7 @@ const extras: DelawareExtras = {
     items: [
       {
         label: "Towns",
-        title: "Rank in Every Pinellas Town You Serve",
+        title: "See Where You Rank in Each Pinellas Town",
         body: (
           <>
             Map results shift every few miles along the peninsula. A plumber who
@@ -635,7 +703,8 @@ const extras: DelawareExtras = {
             <Link href="/services/plumbing-marketing-agency/florida">
               Florida plumbing marketing
             </Link>{" "}
-            plans, then add pages, posts and reviews wherever you slip.
+            plans, then work first on the weak towns where you already have
+            customers.
           </>
         ),
         points: [
@@ -666,7 +735,7 @@ const extras: DelawareExtras = {
         ),
         points: [
           { t: "Specials and events", d: "Posted before the weekend." },
-          { t: "Holiday and storm hours", d: "Changed the same day." },
+          { t: "Holiday and event hours", d: "Changed the same day." },
           { t: "Photos from the week", d: "New images on your profile." },
           { t: "Posts with a button", d: "Call, order or reserve." },
         ],

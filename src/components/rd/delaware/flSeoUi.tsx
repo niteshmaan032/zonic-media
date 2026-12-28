@@ -30,7 +30,7 @@ import "./flSeo.css";
 
 /* UI for the Florida local SEO page only (18 Nov 2026); none of it appears
    on another page. Feature panels (a numbered Map Pack rank grid over a
-   Gulf-coast map, the Business Profile through storm and snowbird season,
+   Gulf-coast map, the Business Profile through summer, holidays and snowbird season,
    the sources behind an AI answer), the four process steps (NAP audit
    matrix, service-area set-up, reviews by town, terms by position), the
    Google Maps phone, the regional rank tracker on the dark card and the
@@ -204,21 +204,21 @@ const PROFILE_YEAR: {
 }[] = [
   {
     when: "Jun 1",
-    what: "Hurricane-prep post with your emergency line",
+    what: "Summer hours set, with photos of recent jobs",
     chip: "Posted",
     dot: "#0891b2",
     tone: "blue",
   },
   {
-    when: "Storm named",
-    what: "Special hours set: closed until it passes",
+    when: "Jul 4",
+    what: "Special hours set: closed for the holiday",
     chip: "Updated",
     dot: "#dc2626",
     tone: "red",
   },
   {
-    when: "Day after",
-    what: "Reopening post and storm-repair service added",
+    when: "Jul 5",
+    what: "Regular hours back and a new service added",
     chip: "Live",
     dot: GREEN,
     tone: "green",
@@ -232,8 +232,8 @@ const PROFILE_YEAR: {
   },
 ];
 
-/** A Business Profile through Florida's year: storm closure, reopening
-    and winter hours as a timeline, the listing status flipping back to
+/** A Business Profile through Florida's year: a holiday closure,
+    reopening and winter hours as a timeline, the listing status flipping back to
     open. */
 export function FlSeoFeature2() {
   return (
@@ -257,7 +257,7 @@ export function FlSeoFeature2() {
               className="tw:col-start-1 tw:row-start-1 tw:text-[#b8352a] tw:opacity-0"
               style={run("de-swap-a3")}
             >
-              Closed today · storm closure
+              Closed today · holiday hours
             </span>
             <span
               className="tw:col-start-1 tw:row-start-1 tw:text-[#1f7a3a]"

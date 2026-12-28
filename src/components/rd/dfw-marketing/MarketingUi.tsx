@@ -50,7 +50,7 @@ export function TeamCard() {
           </span>
         </span>
       }
-      kicker="Your DFW team"
+      kicker="Your marketing team"
       title="One team for every channel"
       points={[
         "Google Business Profile",
@@ -81,8 +81,17 @@ export function LeadsDashboard() {
   return (
     <AboutUi>
       <div className="tw:relative tw:w-[min(100%,520px)] tw:pb-6 tw:max-bssm:pb-0">
-        <div className={cx(UI_CARD, "tw:grid tw:gap-4 tw:p-5 tw:max-bssm:gap-3 tw:max-bssm:p-4")}>
-          <UiHead icon={<FiTrendingUp />} title="Leads by channel" right={<Chip tone="green">This month</Chip>} />
+        <div
+          className={cx(
+            UI_CARD,
+            "tw:grid tw:gap-4 tw:p-5 tw:max-bssm:gap-3 tw:max-bssm:p-4",
+          )}
+        >
+          <UiHead
+            icon={<FiTrendingUp />}
+            title="Leads by channel"
+            right={<Chip tone="green">This month</Chip>}
+          />
           <ul className="tw:grid tw:gap-3.5 tw:max-bssm:gap-2.5">
             {CHANNELS.map(({ name, Icon, color, w }, i) => (
               <li
@@ -95,7 +104,9 @@ export function LeadsDashboard() {
                 >
                   <Icon />
                 </span>
-                <span className="tw:truncate tw:text-[13px] tw:font-medium tw:max-bssm:text-[12px]">{name}</span>
+                <span className="tw:truncate tw:text-[13px] tw:font-medium tw:max-bssm:text-[12px]">
+                  {name}
+                </span>
                 <GrowBar w={w} at={i * 0.35} color={color} />
                 <span className="tw:grid tw:size-[22px] tw:place-items-center tw:rounded-full tw:bg-(--green-soft) tw:text-xs tw:text-(--green) tw:max-bssm:size-5">
                   <FiArrowUpRight />
@@ -119,7 +130,9 @@ export function LeadsDashboard() {
               </span>
               <span>
                 <b className="tw:block tw:font-medium">{text}</b>
-                <span className="tw:text-[11.5px] tw:text-(--muted)">from {from}</span>
+                <span className="tw:text-[11.5px] tw:text-(--muted)">
+                  from {from}
+                </span>
               </span>
             </span>
           ))}
@@ -141,15 +154,32 @@ const AUDIT: [string, number, string, "amber" | "green" | "red" | "blue"][] = [
 function AuditStep() {
   return (
     <StepUi>
-      <UiHead icon={<FiSearch />} title="Metro visibility audit" right={<Chip tone="blue">Free</Chip>} />
+      <UiHead
+        icon={<FiSearch />}
+        title="Metro visibility audit"
+        right={<Chip tone="blue">Free</Chip>}
+      />
       {AUDIT.map(([label, w, status, tone], i) => (
-        <div key={label} className="tw:grid tw:grid-cols-[minmax(0,1fr)_auto] tw:items-center tw:gap-x-3 tw:gap-y-1.5">
-          <span className="tw:truncate tw:text-[12.5px] tw:font-medium">{label}</span>
+        <div
+          key={label}
+          className="tw:grid tw:grid-cols-[minmax(0,1fr)_auto] tw:items-center tw:gap-x-3 tw:gap-y-1.5"
+        >
+          <span className="tw:truncate tw:text-[12.5px] tw:font-medium">
+            {label}
+          </span>
           <Chip tone={tone}>{status}</Chip>
           <GrowBar
             w={w}
             at={i * 0.4}
-            color={tone === "green" ? "var(--green)" : tone === "red" ? "#ea4334" : tone === "amber" ? "#f0b429" : "var(--blue)"}
+            color={
+              tone === "green"
+                ? "var(--green)"
+                : tone === "red"
+                  ? "#ea4334"
+                  : tone === "amber"
+                    ? "#f0b429"
+                    : "var(--blue)"
+            }
             className="tw:col-span-2"
           />
         </div>
@@ -158,12 +188,23 @@ function AuditStep() {
   );
 }
 
-const SETUP = ["Categories", "Services", "Service area", "Matching details", "Call tracking"];
+const SETUP = [
+  "Categories",
+  "Services",
+  "Service area",
+  "Matching details",
+  "Call tracking",
+];
 
 function FoundationStep() {
   return (
     <StepUi>
-      <UiHead icon={<SiGooglemaps />} tone="green" title="Profile setup" right={<Chip tone="green">Weeks 2–4</Chip>} />
+      <UiHead
+        icon={<SiGooglemaps />}
+        tone="green"
+        title="Profile setup"
+        right={<Chip tone="green">Weeks 2–4</Chip>}
+      />
       <ul className="tw:grid tw:gap-1.5">
         {SETUP.map((item, i) => (
           <li
@@ -180,39 +221,64 @@ function FoundationStep() {
 }
 
 const SUBURBS = [
-  ["/plano", "Plano, TX"],
-  ["/frisco", "Frisco, TX"],
-  ["/mckinney", "McKinney, TX"],
+  ["/arlington", "Arlington, TX"],
+  ["/keller", "Keller, TX"],
+  ["/mansfield", "Mansfield, TX"],
 ];
 
 function SuburbsStep() {
   return (
     <StepUi>
-      <UiHead icon={<FiMapPin />} title="City pages" right={<Chip tone="muted">Month 2</Chip>} />
+      <UiHead
+        icon={<FiMapPin />}
+        title="City pages"
+        right={<Chip tone="muted">Month 2</Chip>}
+      />
       {SUBURBS.map(([path, city], i) => (
-        <div key={path} className="tw:flex tw:items-center tw:gap-2.5 tw:rounded-xl tw:border tw:border-(--line) tw:px-3 tw:py-2">
+        <div
+          key={path}
+          className="tw:flex tw:items-center tw:gap-2.5 tw:rounded-xl tw:border tw:border-(--line) tw:px-3 tw:py-2"
+        >
           <FiMapPin className="tw:flex-none tw:text-[#ea4334]" />
           <span className="tw:grid tw:min-w-0">
             <b className="tw:truncate tw:text-[13px] tw:font-medium">{city}</b>
-            <span className="tw:truncate tw:text-[11px] tw:text-(--muted)">yourbusiness.com{path}</span>
+            <span className="tw:truncate tw:text-[11px] tw:text-(--muted)">
+              yourbusiness.com{path}
+            </span>
           </span>
           <span className="tw:ml-auto">
-            <Swap at={i * 0.9} from={<Chip tone="amber">Drafting</Chip>} to={<Chip tone="green">Published</Chip>} />
+            <Swap
+              at={i * 0.9}
+              from={<Chip tone="amber">Drafting</Chip>}
+              to={<Chip tone="green">Published</Chip>}
+            />
           </span>
         </div>
       ))}
       <span className="tw:flex tw:flex-wrap tw:gap-1.5">
         <Chip tone="blue">+ local links</Chip>
-        <Chip tone="blue">+ reviews that name the town</Chip>
+        <Chip tone="blue">+ honest reviews</Chip>
       </span>
     </StepUi>
   );
 }
 
 const SERIES: [string, string, string][] = [
-  ["Calls", "var(--blue)", "M0 92 C 40 88 70 80 100 72 S 170 50 200 40 S 270 18 300 10"],
-  ["Forms", "#f0b429", "M0 100 C 50 98 80 92 120 86 S 200 70 240 60 S 280 50 300 46"],
-  ["Map views", "var(--green)", "M0 84 C 40 80 80 70 120 60 S 190 44 230 30 S 280 24 300 20"],
+  [
+    "Calls",
+    "var(--blue)",
+    "M0 92 C 40 88 70 80 100 72 S 170 50 200 40 S 270 18 300 10",
+  ],
+  [
+    "Forms",
+    "#f0b429",
+    "M0 100 C 50 98 80 92 120 86 S 200 70 240 60 S 280 50 300 46",
+  ],
+  [
+    "Map views",
+    "var(--green)",
+    "M0 84 C 40 80 80 70 120 60 S 190 44 230 30 S 280 24 300 20",
+  ],
 ];
 
 function ReportStep() {
@@ -221,11 +287,29 @@ function ReportStep() {
       <UiHead
         icon={<FiBarChart2 />}
         title="Monthly report"
-        right={<Swap from={<Chip tone="amber">Drafting</Chip>} to={<Chip tone="green">Sent</Chip>} />}
+        right={
+          <Swap
+            from={<Chip tone="amber">Drafting</Chip>}
+            to={<Chip tone="green">Sent</Chip>}
+          />
+        }
       />
-      <svg viewBox="0 0 300 110" className="tw:h-[110px] tw:w-full" preserveAspectRatio="none">
+      <svg
+        viewBox="0 0 300 110"
+        className="tw:h-[110px] tw:w-full"
+        preserveAspectRatio="none"
+      >
         {[28, 56, 84].map((y) => (
-          <line key={y} x1="0" x2="300" y1={y} y2={y} stroke="#e3e9f2" strokeDasharray="4 5" vectorEffect="non-scaling-stroke" />
+          <line
+            key={y}
+            x1="0"
+            x2="300"
+            y1={y}
+            y2={y}
+            stroke="#e3e9f2"
+            strokeDasharray="4 5"
+            vectorEffect="non-scaling-stroke"
+          />
         ))}
         {SERIES.map(([name, color, d], i) => (
           <path
@@ -245,8 +329,14 @@ function ReportStep() {
       </svg>
       <span className="tw:flex tw:flex-wrap tw:gap-1.5">
         {SERIES.map(([name, color]) => (
-          <span key={name} className="tw:flex tw:items-center tw:gap-1.5 tw:rounded-full tw:bg-(--panel) tw:px-2.5 tw:py-0.5 tw:text-[11.5px] tw:font-medium">
-            <i className="tw:size-2 tw:rounded-full" style={{ background: color }} />
+          <span
+            key={name}
+            className="tw:flex tw:items-center tw:gap-1.5 tw:rounded-full tw:bg-(--panel) tw:px-2.5 tw:py-0.5 tw:text-[11.5px] tw:font-medium"
+          >
+            <i
+              className="tw:size-2 tw:rounded-full"
+              style={{ background: color }}
+            />
             {name}
             <FiArrowUpRight className="tw:text-(--green)" />
           </span>

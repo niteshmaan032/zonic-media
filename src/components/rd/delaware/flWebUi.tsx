@@ -1,7 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import {
   FiActivity,
-  FiAlertTriangle,
   FiCamera,
   FiCheck,
   FiChevronDown,
@@ -16,9 +15,7 @@ import {
   FiPhone,
   FiPlus,
   FiShield,
-  FiSliders,
   FiSmartphone,
-  FiSun,
   FiTerminal,
   FiUploadCloud,
 } from "react-icons/fi";
@@ -30,11 +27,11 @@ import { CARD, Fill, Flip, Slot, inAt, run } from "./uiBits";
 import "./flWeb.css";
 
 /* UI for the Florida web design page only (18 Nov 2026); none of it
-   appears on another page. Feature panels (homepage mode switcher for
-   everyday / storm watch / snowbird season, service-area page tree by
+   appears on another page. Feature panels (license number in the footer,
+   contact page and estimate form, service-area page tree by
    region, mobile Core Web Vitals distribution), the four process steps
    (kickoff folder, phone-first section stack, accessibility contrast pass,
-   launch-day log), the estimate-request phone, the hurricane-season site
+   launch-day log), the estimate-request phone, the winter-season site
    status board on the dark card and the segment-meter scorecard.
    Illustrations only: "Your Company", no prices or client figures. */
 
@@ -46,27 +43,40 @@ const MINT = "#ccfbf1";
 
 /* ------------------------------------------------------ feature panels */
 
-const MODES: { label: string; cls: string }[] = [
-  { label: "Everyday", cls: "flw-ph1" },
-  { label: "Storm watch", cls: "flw-ph2" },
-  { label: "Snowbird", cls: "flw-ph3" },
+const PLACES: { label: string; cls: string }[] = [
+  { label: "Footer", cls: "flw-ph1" },
+  { label: "Contact", cls: "flw-ph2" },
+  { label: "Estimate form", cls: "flw-ph3" },
 ];
 
 const STACK = "tw:col-start-1 tw:row-start-1";
 
-/** A roofer's homepage switching between everyday, storm-watch and
-    snowbird-season modes: alert bar, headline and line under it change
-    together (resting state: storm watch). */
+/** The license line, marked the same way in each of the three places. */
+const LicenseLine = ({ className }: { className?: string }) => (
+  <span
+    className={cx(
+      "tw:flex tw:items-center tw:gap-1.5 tw:rounded-[9px] tw:border-[1.5px] tw:border-dashed tw:px-2.5 tw:py-1.5 tw:text-[11.5px] tw:font-semibold",
+      className,
+    )}
+    style={{ borderColor: PINK, background: PINK_SOFT, color: PINK }}
+  >
+    <FiShield className="tw:flex-none" /> FL License No. CGC000000
+  </span>
+);
+
+/** Where a contractor's license number sits on the site: footer, contact
+    page and estimate form, shown in turn (resting state: contact page).
+    Replaced the storm-mode switcher on 28 Dec 2026. */
 export function FlWebFeature1() {
   return (
     <div className={CARD}>
       <UiHead
-        icon={<FiSliders />}
-        title="Homepage mode"
-        right={<Chip tone="muted">One tap</Chip>}
+        icon={<FiShield />}
+        title="License placement"
+        right={<Chip tone="muted">Example</Chip>}
       />
       <div className="tw:mt-4 tw:grid tw:grid-cols-3 tw:gap-1 tw:rounded-full tw:bg-(--panel) tw:p-1 tw:text-center tw:text-[11.5px] tw:font-semibold">
-        {MODES.map((m) => (
+        {PLACES.map((m) => (
           <span
             key={m.label}
             className="tw:relative tw:rounded-full tw:py-1.5 tw:text-(--muted)"
@@ -78,6 +88,7 @@ export function FlWebFeature1() {
                 m.cls,
               )}
               style={{ background: PINK }}
+              aria-hidden="true"
             >
               {m.label}
             </span>
@@ -95,92 +106,73 @@ export function FlWebFeature1() {
           </span>
         </div>
 
-        <div className="tw:grid tw:text-[11px] tw:font-semibold">
-          <span
+        <div className="tw:grid">
+          <div
             className={cx(
               STACK,
-              "flw-ph1 tw:flex tw:items-center tw:gap-1.5 tw:px-3 tw:py-1.5",
+              "flw-ph1 tw:flex tw:flex-col tw:justify-end tw:bg-white",
             )}
-            style={{ background: "#ecfdf5", color: TEAL }}
           >
-            <FiClock className="tw:flex-none" /> Open today 7 AM to 6 PM · Free
-            estimates
-          </span>
-          <span
-            className={cx(
-              STACK,
-              "flw-ph2 tw:flex tw:items-center tw:gap-1.5 tw:px-3 tw:py-1.5",
-            )}
-            style={{ background: "#fef3c7", color: "#92400e" }}
-          >
-            <FiAlertTriangle className="tw:flex-none" /> Storm watch in effect ·
-            Emergency line open 24/7
-          </span>
-          <span
-            className={cx(
-              STACK,
-              "flw-ph3 tw:flex tw:items-center tw:gap-1.5 tw:px-3 tw:py-1.5",
-            )}
-            style={{ background: MINT, color: TEAL }}
-          >
-            <FiSun className="tw:flex-none" /> Seasonal residents: October
-            check-ups now open
-          </span>
-        </div>
-
-        <div className="tw:bg-[linear-gradient(165deg,#fff1f2_0%,#fff_70%)] tw:px-4 tw:pt-3.5 tw:pb-4">
-          <span className="tw:grid">
-            <b
-              className={cx(
-                STACK,
-                "flw-ph1 tw:text-[17px]/[1.2] tw:tracking-[-0.01em]",
-              )}
-            >
-              Roof Repair and Replacement in Southwest Florida
-            </b>
-            <b
-              className={cx(
-                STACK,
-                "flw-ph2 tw:text-[17px]/[1.2] tw:tracking-[-0.01em]",
-              )}
-            >
-              Storm Damage? Emergency Tarping Today
-            </b>
-            <b
-              className={cx(
-                STACK,
-                "flw-ph3 tw:text-[17px]/[1.2] tw:tracking-[-0.01em]",
-              )}
-            >
-              Back for the Season? Book a Roof Check
-            </b>
-          </span>
-          <span className="tw:mt-1.5 tw:grid tw:text-[11.5px]/[1.45] tw:text-(--text)">
-            <span className={cx(STACK, "flw-ph1")}>
-              Licensed, insured and local, with written estimates.
+            <span className="tw:grid tw:gap-2 tw:px-4 tw:pb-4">
+              <i className="tw:block tw:h-2 tw:w-3/4 tw:rounded-full tw:bg-(--panel)" />
+              <i className="tw:block tw:h-2 tw:w-1/2 tw:rounded-full tw:bg-(--panel)" />
             </span>
-            <span className={cx(STACK, "flw-ph2")}>
-              Crews on standby, with claim-ready photo reports.
-            </span>
-            <span className={cx(STACK, "flw-ph3")}>
-              Inspections while you settle in, results sent by text.
-            </span>
-          </span>
-          <span className="tw:mt-3 tw:flex tw:gap-2">
             <span
-              className="tw:flex-1 tw:rounded-full tw:py-1.5 tw:text-center tw:text-[11.5px] tw:font-semibold tw:text-white"
+              className="tw:grid tw:gap-2 tw:px-4 tw:py-4 tw:text-white"
+              style={{ background: TEAL }}
+            >
+              <b className="tw:text-[14px]">Your Company LLC</b>
+              <LicenseLine />
+              <span className="tw:text-[11px]/[1.45] tw:text-white/80">
+                Serving Lee and Collier counties
+              </span>
+            </span>
+          </div>
+
+          <div
+            className={cx(
+              STACK,
+              "flw-ph2 tw:grid tw:content-start tw:gap-2 tw:bg-[linear-gradient(165deg,#fff1f2_0%,#fff_70%)] tw:px-4 tw:py-4",
+            )}
+          >
+            <b className="tw:text-[16px]/[1.2] tw:tracking-[-0.01em]">
+              Contact Your Company
+            </b>
+            <span className="tw:flex tw:items-center tw:gap-2 tw:text-[11.5px] tw:text-(--text)">
+              <FiPhone className="tw:flex-none" /> Call or text, answered in
+              office hours
+            </span>
+            <span className="tw:flex tw:items-center tw:gap-2 tw:text-[11.5px] tw:text-(--text)">
+              <FiClock className="tw:flex-none" /> Monday to Friday, 7 AM to 6
+              PM
+            </span>
+            <LicenseLine className="tw:mt-1" />
+          </div>
+
+          <div
+            className={cx(
+              STACK,
+              "flw-ph3 tw:grid tw:content-start tw:gap-2 tw:bg-white tw:px-4 tw:py-4",
+            )}
+          >
+            <b className="tw:text-[16px]/[1.2] tw:tracking-[-0.01em]">
+              Tell us about the job
+            </b>
+            <span className="tw:flex tw:items-center tw:justify-between tw:rounded-[9px] tw:border tw:border-(--line) tw:px-2.5 tw:py-1.5 tw:text-[11.5px]">
+              Kitchen remodel <FiChevronDown className="tw:text-(--muted)" />
+            </span>
+            <LicenseLine />
+            <span
+              className="tw:mt-1 tw:rounded-full tw:py-1.5 tw:text-center tw:text-[11.5px] tw:font-semibold tw:text-white"
               style={{ background: PINK }}
             >
               Request an estimate
             </span>
-            <span className="tw:grid tw:size-[30px] tw:place-items-center tw:rounded-full tw:border tw:border-(--line) tw:bg-white tw:text-(--ink)">
-              <FiPhone className="tw:size-3.5" />
-            </span>
-          </span>
+          </div>
         </div>
       </div>
       <p className="tw:mt-3 tw:text-[11.5px] tw:text-(--muted)">
-        Changed from your phone. The rest of the site stays as it is.
+        One number, the same in every spot a customer looks.
       </p>
     </div>
   );
@@ -337,7 +329,7 @@ export function FlWebFeature3() {
     <div className={CARD}>
       <UiHead
         icon={<FiSmartphone />}
-        title="Core Web Vitals · phones"
+        title="Core Web Vitals · example"
         right={
           <Flip
             n={2}
@@ -410,7 +402,7 @@ const FILES: { icon: ReactNode; name: string }[] = [
 ];
 
 const SECTIONS: { name: string; tag?: string; moving?: boolean }[] = [
-  { name: "Alert bar", tag: "Storm / season" },
+  { name: "Notice bar", tag: "Hours / season" },
   { name: "Hero and call button", tag: "Sticky" },
   { name: "Google reviews", tag: "Moved up", moving: true },
   { name: "Services and areas" },
@@ -765,17 +757,17 @@ export function FlWebPhone() {
 
 /* --------------------------------------------------------- dark card */
 
-const STATUS_MONTHS = ["Jun", "Jul", "Aug", "Sep", "Oct", "Nov"];
-/* Bars are every third day; "month-bar" keys mark days the storm notice
+const STATUS_MONTHS = ["Oct", "Nov", "Dec", "Jan", "Feb", "Mar"];
+/* Bars are every third day; "month-bar" keys mark days the holiday notice
    was showing. */
-const NOTICE = new Set(["2-7", "3-1", "3-2"]);
+const NOTICE = new Set(["2-8", "2-9", "3-0"]);
 const NOTICE_LOG: [string, string][] = [
-  ["Sep 4", "Storm notice switched on from a phone"],
-  ["Sep 7", "Notice off, regular hours back"],
+  ["Dec 24", "Holiday notice switched on from a phone"],
+  ["Jan 2", "Notice off, regular hours back"],
 ];
 
-/** Hurricane-season status board: the site online every day from June to
-    November, the days the storm notice showed, its log and the console's
+/** Winter-season status board: the site online every day from October to
+    March, the days the holiday notice showed, its log and the console's
     three numbers. Decorative. */
 export function FlWebDarkUi({
   console: c,
@@ -839,7 +831,7 @@ export function FlWebDarkUi({
             className="tw:size-2 tw:rounded-[2px]"
             style={{ background: PINK }}
           />{" "}
-          Storm notice showing
+          Holiday notice showing
         </span>
       </span>
       <ul className="tw:mt-3 tw:grid tw:gap-1.5">

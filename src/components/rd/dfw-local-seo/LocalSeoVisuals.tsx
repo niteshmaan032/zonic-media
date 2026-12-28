@@ -13,7 +13,11 @@ import {
 } from "react-icons/fi";
 import { SiGooglegemini, SiGooglemaps, SiOpenai } from "react-icons/si";
 import { FloatChip, PanelShell, cx } from "@/components/rd/dfw-kit/primitives";
-import { GoogleG, PhoneFrame, PhoneScreen } from "@/components/rd/dfw-kit/visuals";
+import {
+  GoogleG,
+  PhoneFrame,
+  PhoneScreen,
+} from "@/components/rd/dfw-kit/visuals";
 
 /* Local SEO UI pieces for /services/dallas-fort-worth/local-seo-agency
    (19 Oct 2026), built on the DFW kit. Keyframes ls-* live in localSeo.css.
@@ -30,7 +34,10 @@ function Stars({ className }: { className?: string }) {
   return (
     <span className={cx("tw:flex tw:gap-0.5", className)} aria-hidden="true">
       {[0, 1, 2, 3, 4].map((n) => (
-        <FiStar key={n} className="tw:size-3 tw:fill-(--gold) tw:text-(--gold)" />
+        <FiStar
+          key={n}
+          className="tw:size-3 tw:fill-(--gold) tw:text-(--gold)"
+        />
       ))}
     </span>
   );
@@ -66,7 +73,7 @@ export function GbpProfilePanel({ flip }: { flip?: boolean }) {
               Your Business
             </b>
             <span className="tw:mt-1.5 tw:flex tw:items-center tw:gap-1.5 tw:text-xs tw:text-(--muted)">
-              5.0 <Stars /> · Dallas, TX
+              5.0 <Stars /> · Fort Worth, TX
             </span>
             <span className="tw:mt-1 tw:block tw:text-xs tw:font-medium tw:text-(--green)">
               Open · Closes 6 PM
@@ -79,7 +86,10 @@ export function GbpProfilePanel({ flip }: { flip?: boolean }) {
 
         <div className="tw:mt-4 tw:grid tw:grid-cols-4 tw:gap-2 tw:text-center tw:text-[11px] tw:font-medium tw:text-(--blue-dark)">
           {ACTIONS.map(({ Icon, label }) => (
-            <span key={label} className="tw:grid tw:justify-items-center tw:gap-1">
+            <span
+              key={label}
+              className="tw:grid tw:justify-items-center tw:gap-1"
+            >
               <span className="tw:grid tw:size-9 tw:place-items-center tw:rounded-full tw:bg-(--blue-soft) tw:text-[15px]">
                 <Icon />
               </span>
@@ -100,10 +110,15 @@ export function GbpProfilePanel({ flip }: { flip?: boolean }) {
           </div>
           <ul className="tw:mt-3.5 tw:grid tw:grid-cols-2 tw:gap-x-3 tw:gap-y-2">
             {PROFILE_CHECKS.map((item, i) => (
-              <li key={item} className="tw:flex tw:items-center tw:gap-2 tw:text-[12.5px] tw:text-(--ink-2)">
+              <li
+                key={item}
+                className="tw:flex tw:items-center tw:gap-2 tw:text-[12.5px] tw:text-(--ink-2)"
+              >
                 <span
                   className="tw:grid tw:size-[18px] tw:flex-none tw:place-items-center tw:rounded-full tw:bg-(--green) tw:text-[11px] tw:text-white"
-                  style={{ animation: `ls-tick-${i + 1} 8s ease infinite both` }}
+                  style={{
+                    animation: `ls-tick-${i + 1} 8s ease infinite both`,
+                  }}
                 >
                   <FiCheck className="tw:[stroke-width:3.5]" />
                 </span>
@@ -113,7 +128,12 @@ export function GbpProfilePanel({ flip }: { flip?: boolean }) {
           </ul>
         </div>
       </div>
-      <FloatChip tone="blue" side={flip ? "left" : "right"} value="Top 3" label="spots in the Map Pack" />
+      <FloatChip
+        tone="blue"
+        side={flip ? "left" : "right"}
+        value="Top 3"
+        label="spots in the Map Pack"
+      />
     </PanelShell>
   );
 }
@@ -139,8 +159,8 @@ export function ReviewsPanel({ flip }: { flip?: boolean }) {
             <FiMessageSquare /> Text sent after the job
           </span>
           <p className="tw:mt-1.5 tw:text-[13px]/[1.45] tw:text-(--ink-2)">
-            Thanks for choosing Your Business! Could you share how it went in
-            a quick Google review?
+            Thanks for choosing Your Business! Could you share how it went in a
+            quick Google review?
           </p>
         </div>
 
@@ -158,8 +178,12 @@ export function ReviewsPanel({ flip }: { flip?: boolean }) {
           <i className="tw:mt-3 tw:block tw:h-1.5 tw:w-[92%] tw:rounded-full tw:bg-[#e2e8f0]" />
           <i className="tw:mt-1.5 tw:block tw:h-1.5 tw:w-[70%] tw:rounded-full tw:bg-[#e2e8f0]" />
           <span className="tw:mt-2.5 tw:flex tw:flex-wrap tw:gap-1.5 tw:text-[11px] tw:font-medium tw:text-(--blue-dark)">
-            <span className="tw:rounded-full tw:bg-(--blue-soft) tw:px-2 tw:py-0.5">names the service</span>
-            <span className="tw:rounded-full tw:bg-(--blue-soft) tw:px-2 tw:py-0.5">names the town</span>
+            <span className="tw:rounded-full tw:bg-(--blue-soft) tw:px-2 tw:py-0.5">
+              honest review
+            </span>
+            <span className="tw:rounded-full tw:bg-(--blue-soft) tw:px-2 tw:py-0.5">
+              in their own words
+            </span>
           </span>
         </div>
 
@@ -174,7 +198,13 @@ export function ReviewsPanel({ flip }: { flip?: boolean }) {
           <i className="tw:mt-1.5 tw:block tw:h-1.5 tw:w-[55%] tw:rounded-full tw:bg-white" />
         </div>
       </div>
-      <FloatChip tone="gold" side={flip ? "left" : "right"} edge="bottom" value="Every" label="review answered" />
+      <FloatChip
+        tone="gold"
+        side={flip ? "left" : "right"}
+        edge="bottom"
+        value="Every"
+        label="review answered"
+      />
     </PanelShell>
   );
 }
@@ -236,24 +266,41 @@ export function AiAnswerPanel({ flip }: { flip?: boolean }) {
               </span>
               <span className="tw:mt-2 tw:flex tw:flex-wrap tw:gap-1 tw:text-[10.5px] tw:font-medium tw:text-(--muted)">
                 {["Google reviews", "yourbusiness.com", "Yelp"].map((s) => (
-                  <span key={s} className="tw:rounded-full tw:bg-white tw:px-2 tw:py-0.5">
+                  <span
+                    key={s}
+                    className="tw:rounded-full tw:bg-white tw:px-2 tw:py-0.5"
+                  >
                     {s}
                   </span>
                 ))}
               </span>
             </div>
             {[2, 3].map((n) => (
-              <span key={n} className="tw:flex tw:items-center tw:gap-2 tw:px-3">
+              <span
+                key={n}
+                className="tw:flex tw:items-center tw:gap-2 tw:px-3"
+              >
                 <b className="tw:grid tw:size-5 tw:place-items-center tw:rounded-full tw:bg-(--panel) tw:text-[11px] tw:font-semibold tw:text-(--muted)">
                   {n}
                 </b>
-                <i className={cx("tw:block tw:h-1.5 tw:rounded-full tw:bg-[#e2e8f0]", n === 2 ? "tw:w-3/5" : "tw:w-2/5")} />
+                <i
+                  className={cx(
+                    "tw:block tw:h-1.5 tw:rounded-full tw:bg-[#e2e8f0]",
+                    n === 2 ? "tw:w-3/5" : "tw:w-2/5",
+                  )}
+                />
               </span>
             ))}
           </div>
         </div>
       </div>
-      <FloatChip tone="ink" side={flip ? "left" : "right"} edge="bottom" value="Named" label="in AI answers" />
+      <FloatChip
+        tone="ink"
+        side={flip ? "left" : "right"}
+        edge="bottom"
+        value="Named"
+        label="in AI answers"
+      />
     </PanelShell>
   );
 }
@@ -268,18 +315,44 @@ const PINS: [number, number, boolean][] = [
   [30, 72, false],
 ];
 
-function MiniMap({ className, pins = true }: { className?: string; pins?: boolean }) {
+function MiniMap({
+  className,
+  pins = true,
+}: {
+  className?: string;
+  pins?: boolean;
+}) {
   return (
-    <div className={cx("tw:relative tw:overflow-hidden tw:rounded-2xl tw:bg-[#eaf0fa]", className)}>
-      <svg viewBox="0 0 200 160" preserveAspectRatio="none" className="tw:absolute tw:inset-0 tw:size-full">
-        <path d="M150 20 C 170 18 182 34 176 50 C 170 64 150 62 146 48 C 142 36 136 24 150 20 Z" fill="#c9dcf6" />
+    <div
+      className={cx(
+        "tw:relative tw:overflow-hidden tw:rounded-2xl tw:bg-[#eaf0fa]",
+        className,
+      )}
+    >
+      <svg
+        viewBox="0 0 200 160"
+        preserveAspectRatio="none"
+        className="tw:absolute tw:inset-0 tw:size-full"
+      >
+        <path
+          d="M150 20 C 170 18 182 34 176 50 C 170 64 150 62 146 48 C 142 36 136 24 150 20 Z"
+          fill="#c9dcf6"
+        />
         {[
           "M0 110 C 60 104 120 106 200 98",
           "M0 60 C 70 70 140 52 200 58",
           "M70 0 C 80 50 96 110 92 160",
           "M140 0 C 132 60 150 120 170 160",
         ].map((d) => (
-          <path key={d} d={d} fill="none" stroke="#fff" strokeWidth={6} strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+          <path
+            key={d}
+            d={d}
+            fill="none"
+            stroke="#fff"
+            strokeWidth={6}
+            strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
+          />
         ))}
       </svg>
       {pins
@@ -288,7 +361,9 @@ function MiniMap({ className, pins = true }: { className?: string; pins?: boolea
               key={`${x}-${y}`}
               className={cx(
                 "tw:absolute tw:-translate-1/2 tw:rounded-full tw:border-2 tw:border-white",
-                you ? "tw:z-2 tw:size-4 tw:bg-(--blue) tw:shadow-[0_0_0_5px_rgba(37,103,232,0.2)]" : "tw:size-3 tw:bg-(--red)",
+                you
+                  ? "tw:z-2 tw:size-4 tw:bg-(--blue) tw:shadow-[0_0_0_5px_rgba(37,103,232,0.2)]"
+                  : "tw:size-3 tw:bg-(--red)",
               )}
               style={{ left: `${x}%`, top: `${y}%` }}
             />
@@ -305,7 +380,8 @@ function MapsSearch({ typing }: { typing?: boolean }) {
       <span
         className={cx(
           "tw:overflow-hidden tw:whitespace-nowrap tw:text-(--ink)",
-          typing && "tw:w-[18ch] tw:border-r-2 tw:border-(--blue) tw:animate-[ls-type_12s_steps(18)_infinite_both]",
+          typing &&
+            "tw:w-[18ch] tw:border-r-2 tw:border-(--blue) tw:animate-[ls-type_12s_steps(18)_infinite_both]",
         )}
       >
         contractor near me
@@ -325,7 +401,10 @@ export function MapsJourneyPhone() {
         <MiniMap className="tw:flex-1" />
         <span className="tw:flex tw:gap-1.5 tw:text-[11px] tw:font-medium">
           {["Open now", "Top rated", "Nearby"].map((c) => (
-            <span key={c} className="tw:rounded-full tw:border tw:border-(--line) tw:px-2.5 tw:py-1">
+            <span
+              key={c}
+              className="tw:rounded-full tw:border tw:border-(--line) tw:px-2.5 tw:py-1"
+            >
               {c}
             </span>
           ))}
@@ -343,25 +422,34 @@ export function MapsJourneyPhone() {
             key={i}
             className={cx(
               "tw:relative tw:mt-2 tw:grid tw:grid-cols-[22px_minmax(0,1fr)] tw:items-center tw:gap-2.5 tw:rounded-[14px] tw:border tw:p-2.5",
-              i === 0 ? "tw:border-[#bcd2fb] tw:bg-(--blue-soft)" : "tw:border-(--line)",
+              i === 0
+                ? "tw:border-[#bcd2fb] tw:bg-(--blue-soft)"
+                : "tw:border-(--line)",
             )}
           >
             <b
               className={cx(
                 "tw:grid tw:size-[22px] tw:place-items-center tw:rounded-full tw:text-[11px] tw:font-semibold",
-                i === 0 ? "tw:bg-(--blue) tw:text-white" : "tw:bg-(--panel) tw:text-(--muted)",
+                i === 0
+                  ? "tw:bg-(--blue) tw:text-white"
+                  : "tw:bg-(--panel) tw:text-(--muted)",
               )}
             >
               {i + 1}
             </b>
             <span className="tw:grid tw:gap-1">
-              {i === 0 ? <b className="tw:text-[13px]">Your Business</b> : <i className="tw:block tw:h-1.5 tw:w-3/4 tw:rounded-full tw:bg-[#dfe5ee]" />}
+              {i === 0 ? (
+                <b className="tw:text-[13px]">Your Business</b>
+              ) : (
+                <i className="tw:block tw:h-1.5 tw:w-3/4 tw:rounded-full tw:bg-[#dfe5ee]" />
+              )}
               <span className="tw:flex tw:items-center tw:gap-1 tw:text-[10.5px] tw:text-(--muted)">
                 <Stars /> {i === 0 ? "· Open now" : ""}
               </span>
             </span>
             {i === 0 ? (
-              <span className="tw:absolute tw:top-1/2 tw:left-[60%] tw:-mt-5 tw:-ml-5 tw:size-10 tw:rounded-full tw:border-2 tw:border-(--blue) tw:opacity-0 tw:animate-[dk-tap_12s_ease-out_infinite_both]"
+              <span
+                className="tw:absolute tw:top-1/2 tw:left-[60%] tw:-mt-5 tw:-ml-5 tw:size-10 tw:rounded-full tw:border-2 tw:border-(--blue) tw:opacity-0 tw:animate-[dk-tap_12s_ease-out_infinite_both]"
                 style={{ animationDelay: "3.6s" }}
               />
             ) : null}
@@ -375,11 +463,15 @@ export function MapsJourneyPhone() {
             <span key={c} style={{ background: c }} />
           ))}
         </div>
-        <b className="tw:mt-3 tw:block tw:text-[17px] tw:tracking-[-0.01em]">Your Business</b>
+        <b className="tw:mt-3 tw:block tw:text-[17px] tw:tracking-[-0.01em]">
+          Your Business
+        </b>
         <span className="tw:mt-1 tw:flex tw:items-center tw:gap-1.5 tw:text-[11.5px] tw:text-(--muted)">
           5.0 <Stars /> · Local service
         </span>
-        <span className="tw:mt-0.5 tw:block tw:text-[11.5px] tw:font-medium tw:text-(--green)">Open now</span>
+        <span className="tw:mt-0.5 tw:block tw:text-[11.5px] tw:font-medium tw:text-(--green)">
+          Open now
+        </span>
         <div className="tw:relative tw:mt-3 tw:grid tw:grid-cols-3 tw:gap-1.5 tw:text-[11px] tw:font-medium">
           <span className="tw:flex tw:items-center tw:justify-center tw:gap-1 tw:rounded-full tw:bg-(--blue) tw:py-2 tw:text-white">
             <FiPhone /> Call
@@ -390,7 +482,8 @@ export function MapsJourneyPhone() {
           <span className="tw:flex tw:items-center tw:justify-center tw:gap-1 tw:rounded-full tw:border tw:border-(--line) tw:py-2 tw:text-(--blue-dark)">
             <FiGlobe /> Site
           </span>
-          <span className="tw:absolute tw:top-1/2 tw:left-[16%] tw:-mt-5 tw:-ml-5 tw:size-10 tw:rounded-full tw:border-2 tw:border-(--blue) tw:opacity-0 tw:animate-[dk-tap_12s_ease-out_infinite_both]"
+          <span
+            className="tw:absolute tw:top-1/2 tw:left-[16%] tw:-mt-5 tw:-ml-5 tw:size-10 tw:rounded-full tw:border-2 tw:border-(--blue) tw:opacity-0 tw:animate-[dk-tap_12s_ease-out_infinite_both]"
             style={{ animationDelay: "6.6s" }}
           />
         </div>
@@ -400,17 +493,24 @@ export function MapsJourneyPhone() {
           </span>
           <i className="tw:mt-2 tw:block tw:h-1.5 tw:w-[90%] tw:rounded-full tw:bg-[#e2e8f0]" />
           <i className="tw:mt-1.5 tw:block tw:h-1.5 tw:w-[65%] tw:rounded-full tw:bg-[#e2e8f0]" />
-          <span className="tw:mt-2.5 tw:block tw:text-[10.5px] tw:text-(--muted)">Response from the owner</span>
+          <span className="tw:mt-2.5 tw:block tw:text-[10.5px] tw:text-(--muted)">
+            Response from the owner
+          </span>
           <i className="tw:mt-1.5 tw:block tw:h-1.5 tw:w-[75%] tw:rounded-full tw:bg-(--blue-soft)" />
         </div>
       </PhoneScreen>
 
-      <PhoneScreen i={3} className="tw:flex tw:flex-col tw:items-center tw:bg-[linear-gradient(180deg,#1d2a44,#0c1526)] tw:text-white">
+      <PhoneScreen
+        i={3}
+        className="tw:flex tw:flex-col tw:items-center tw:bg-[linear-gradient(180deg,#1d2a44,#0c1526)] tw:text-white"
+      >
         <span className="tw:mt-10 tw:grid tw:size-20 tw:place-items-center tw:rounded-full tw:bg-white/10 tw:text-3xl">
           <FiPhone />
         </span>
         <b className="tw:mt-5 tw:text-lg">Your Business</b>
-        <span className="tw:mt-1 tw:text-[12.5px] tw:text-white/70">Calling from Google Maps…</span>
+        <span className="tw:mt-1 tw:text-[12.5px] tw:text-white/70">
+          Calling from Google Maps…
+        </span>
         <span className="tw:mt-6 tw:flex tw:items-center tw:gap-1.5 tw:rounded-full tw:bg-white/10 tw:px-3 tw:py-1.5 tw:text-[11.5px] tw:text-white/80">
           <FiMapPin /> Counted in your monthly report
         </span>
@@ -426,24 +526,27 @@ export function MapsJourneyPhone() {
 
 /* Each city's marker steps Month 1 → 3 → 6 across three zones (left = not
    in the top 20, middle = top 10, right = top 3). No position numbers: an
-   illustration of how reach spreads, with Fort Worth slower because of
+   illustration for a Fort Worth address, with Dallas slower because of
    distance. a/b/c = marker position (%), ca/cb/cc = its colour. */
 const RED = "#ea4334";
 const AMBER = "#f0b429";
 const GREEN = "#34a852";
 const RANK_ROWS: { city: string; a: number; b: number; c: number }[] = [
-  { city: "Dallas", a: 24, b: 58, c: 88 },
-  { city: "Plano", a: 30, b: 64, c: 90 },
-  { city: "Frisco", a: 16, b: 52, c: 84 },
-  { city: "Richardson", a: 28, b: 62, c: 86 },
-  { city: "Arlington", a: 12, b: 40, c: 70 },
-  { city: "Fort Worth", a: 8, b: 26, c: 56 },
+  { city: "Fort Worth", a: 24, b: 58, c: 88 },
+  { city: "Keller", a: 20, b: 56, c: 86 },
+  { city: "Arlington", a: 18, b: 52, c: 82 },
+  { city: "Mansfield", a: 14, b: 48, c: 78 },
+  { city: "Irving", a: 10, b: 32, c: 62 },
+  { city: "Dallas", a: 8, b: 26, c: 56 },
 ];
 const zone = (p: number) => (p > 66 ? GREEN : p > 33 ? AMBER : RED);
 
 export function RankBoard() {
   return (
-    <div className="tw:rounded-[28px] tw:bg-white tw:p-6 tw:text-(--ink) tw:max-bssm:rounded-[20px] tw:max-bssm:p-4" aria-hidden="true">
+    <div
+      className="tw:rounded-[28px] tw:bg-white tw:p-6 tw:text-(--ink) tw:max-bssm:rounded-[20px] tw:max-bssm:p-4"
+      aria-hidden="true"
+    >
       <div className="tw:flex tw:flex-wrap tw:items-center tw:justify-between tw:gap-3">
         <span className="tw:flex tw:items-center tw:gap-2 tw:text-[14px] tw:font-medium">
           <GoogleG className="tw:size-5" /> Map Pack reach by city
@@ -472,8 +575,13 @@ export function RankBoard() {
 
       <ul className="tw:mt-2 tw:grid tw:gap-2.5">
         {RANK_ROWS.map((row, i) => (
-          <li key={row.city} className="tw:grid tw:grid-cols-[92px_minmax(0,1fr)] tw:items-center tw:gap-x-3 tw:max-bssm:grid-cols-[76px_minmax(0,1fr)]">
-            <span className="tw:truncate tw:text-[13.5px] tw:font-medium tw:max-bssm:text-[12.5px]">{row.city}</span>
+          <li
+            key={row.city}
+            className="tw:grid tw:grid-cols-[92px_minmax(0,1fr)] tw:items-center tw:gap-x-3 tw:max-bssm:grid-cols-[76px_minmax(0,1fr)]"
+          >
+            <span className="tw:truncate tw:text-[13.5px] tw:font-medium tw:max-bssm:text-[12.5px]">
+              {row.city}
+            </span>
             <span className="tw:relative tw:grid tw:h-8 tw:grid-cols-3 tw:overflow-hidden tw:rounded-full tw:bg-(--panel)">
               <span className="tw:border-r tw:border-dashed tw:border-[#d3dae6]" />
               <span className="tw:border-r tw:border-dashed tw:border-[#d3dae6]" />
@@ -506,7 +614,11 @@ export function RankBoard() {
           [GREEN, "Map Pack top 3"],
         ].map(([c, l]) => (
           <span key={l} className="tw:flex tw:items-center tw:gap-1.5">
-            <i className="tw:size-2.5 tw:rounded-full" style={{ background: c }} /> {l}
+            <i
+              className="tw:size-2.5 tw:rounded-full"
+              style={{ background: c }}
+            />{" "}
+            {l}
           </span>
         ))}
       </div>

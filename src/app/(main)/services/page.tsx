@@ -65,13 +65,6 @@ const serviceJsonLd = {
   description:
     "Digital marketing services from Zonic Media for small and mid-size businesses: SEO and local SEO, AI search optimization, Google Business Profile optimization, verification and reinstatement, web design, Google Ads management, branding, UI/UX and automation.",
   provider: { "@id": `${SITE_URL}/#organization` },
-  areaServed: [
-    "United States",
-    "Canada",
-    "United Kingdom",
-    "Australia",
-    "United Arab Emirates",
-  ],
   serviceType: SERVICE_GROUPS.map((g) => g.label),
   hasOfferCatalog: {
     "@type": "OfferCatalog",

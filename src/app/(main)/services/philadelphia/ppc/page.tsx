@@ -16,6 +16,11 @@
  * philadelphia 110 · ppc management philadelphia 90 · google ads management
  * philadelphia 90.
  *
+ * 28 Dec 2026 (approved location page plan): weekly Google Ads work,
+ * suburb block (names Delaware County, PA; before this those searches landed
+ * on the Delaware state page), 2027 Google Ads changes. No call-only ads as
+ * a current format, no CPC wording, ZIP targeting exception stated.
+ *
  * Hub structure kept from the live pages: digital-marketing owns the broad
  * "digital marketing agency philadelphia" terms and links down to local-seo,
  * ppc and sem; those link back with narrow anchors only.
@@ -31,6 +36,7 @@ import type {
 import type { HubApp } from "@/components/rd/dfw-kit/hub";
 import {
   buildBreadcrumbJsonLd,
+  buildPlanOffers,
   SITE_URL,
 } from "@/shared/seoSchemas";
 import { FaMicrosoft } from "react-icons/fa";
@@ -106,7 +112,7 @@ const serviceJsonLd = {
   serviceType: "Pay Per Click Advertising Management",
   url: `${SITE_URL}${PAGE_PATH}`,
   description:
-    "Google Ads and paid search management for Philadelphia businesses — account structure and rebuilds, keyword and negative keyword management, bid and budget strategy, landing page optimization, remarketing, and full conversion tracking with no markup on ad spend.",
+    "Google Ads and paid search management for Philadelphia businesses: account structure and rebuilds, keyword and negative keyword management, bid and budget strategy, landing page optimization, remarketing, and full conversion tracking with no markup on ad spend.",
   provider: {
     "@type": "Organization",
     "@id": "https://www.zonicllc.com/#organization",
@@ -122,18 +128,23 @@ const serviceJsonLd = {
       addressCountry: "US",
     },
   },
-  areaServed: {
-    "@type": "City",
-    name: "Philadelphia",
-    containedInPlace: {
-      "@type": "State",
-      name: "Pennsylvania",
+  areaServed: [
+    {
+      "@type": "City",
+      name: "Philadelphia",
+      containedInPlace: { "@type": "State", name: "Pennsylvania" },
     },
-  },
+    ...["Bucks", "Montgomery", "Delaware"].map((county) => ({
+      "@type": "AdministrativeArea",
+      name: `${county} County`,
+      containedInPlace: { "@type": "State", name: "Pennsylvania" },
+    })),
+  ],
   audience: {
     "@type": "BusinessAudience",
     name: "Small and mid-size businesses in Philadelphia and the Delaware Valley",
   },
+  offers: buildPlanOffers(PAGE_PATH),
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Philadelphia PPC Services",
@@ -182,7 +193,7 @@ const PhilaPpcFaqs = [
   {
     question: "Can my ads show only in the Philadelphia neighborhoods I serve?",
     answer:
-      "Yes. We target by ZIP code, radius or neighborhood, exclude the areas you don't cover and give busy areas their own ad groups, so each one gets its own ads and bids. Ad schedules keep your ads on during the hours your team can answer the phone.",
+      "Yes, for most businesses. We target by ZIP code, radius or neighborhood, exclude places you don't cover and run ads in the hours your team can answer. The exception is housing, job and credit ads: Google blocks ZIP code targeting for those, so we use wider areas and clear wording instead.",
   },
   {
     question: "Will the Google Ads account be in my name?",
@@ -215,6 +226,22 @@ const PhilaPpcFaqs = [
       "Yes. Once Google Search is steady, Microsoft Ads reaches searchers on Bing and Edge, while YouTube and display remarketing keep you in front of people who visited but did not call. All of it runs from accounts you own and appears in the same monthly report.",
   },
   {
+    question:
+      "Do you manage Google Ads in Bucks, Montgomery and Delaware County, PA?",
+    answer:
+      "Yes, remotely, along with Main Line towns such as Ardmore and Wayne. Each area can have its own campaign, budget and landing page, so you can see what a lead from Doylestown costs next to one from Media. You can also start with a single county and add others later.",
+  },
+  {
+    question: "What happens to call-only ads in 2027?",
+    answer:
+      "Google stops showing them in February 2027, and new ones can no longer be created. We replace them with search ads that carry a call button, keep the keywords that already bring calls, and check that call tracking works before the old ads are switched off.",
+  },
+  {
+    question: "Do my ads need my Pennsylvania contractor registration number?",
+    answer:
+      "Yes, if the state's home improvement law covers you. Registered contractors must include the number in their advertisements, so we place it on ads or landing pages where it fits. Send us the number before launch, and check the exact wording with your lawyer.",
+  },
+  {
     question: "How do you track which ads bring customers?",
     answer:
       "Each call, form and chat is tagged with the campaign and keyword behind it. We use call tracking numbers, form tracking in Google Ads and, where your booking tool allows, imported booked jobs. Your monthly report shows leads by campaign, what we changed and what we test next.",
@@ -237,13 +264,13 @@ const philaPpcFaqJsonLd = {
 
 /* ---------------------------------------------------------------- content */
 
-const CHIPS_LABEL = "Running ads for Philadelphia businesses in";
+const CHIPS_LABEL = "Google Ads for Philadelphia businesses in";
 
 const hubLeft: HubApp[] = [
   { icon: FiSearch, name: "Search ads", tone: "google" },
   { icon: FiShield, name: "Local Services Ads", tone: "emerald" },
   { icon: FiZap, name: "Performance Max", tone: "amber" },
-  { icon: FiPhone, name: "Call ads", tone: "calls" },
+  { icon: FiPhone, name: "Search ads with a call button", tone: "calls" },
 ];
 const hubRight: HubApp[] = [
   { icon: FiRepeat, name: "Remarketing", tone: "indigo" },
@@ -527,7 +554,7 @@ const data: DelawareData = {
   },
   why: {
     h2: "Why Philly Advertisers Switch to Our Google Ads Agency",
-    lead: "Most accounts we take over were paying for clicks nobody reviewed. Three things change on day one.",
+    lead: "Three things are settled on day one: who owns the account, who gets paid and what gets reported.",
     cards: [
       {
         icon: <FiKey aria-hidden="true" />,
@@ -617,6 +644,119 @@ const data: DelawareData = {
 
 const extras: DelawareExtras = {
   kind: "phl-ppc",
+  guides: [
+    {
+      id: "weekly",
+      at: "services",
+      layout: "list",
+      h2: "Google Ads Management in Philadelphia: What We Do Each Week",
+      lead: "Managing Google Ads is mostly small jobs done on time. This is what happens in your account between monthly reports, so you know what you're paying for.",
+      more: [
+        "A PPC consultant can tell you what to change. We tell you, then do it, which suits a small business with nobody in-house to run the ads.",
+        <>
+          Still deciding what to spend? Our guide to{" "}
+          <Link href="/blog/google-ads-cost-philadelphia">
+            Google Ads costs in Philadelphia
+          </Link>{" "}
+          explains what moves the price.
+        </>,
+      ],
+      listTitle: "On the weekly list",
+      points: [
+        "Searches: new ones read, poor matches blocked",
+        "Budget: spending checked so it lasts the whole month",
+        "Ads: the weakest one paused and a new version written",
+        "Leads: call and form tracking checked for gaps",
+        "Hours and areas: bids moved toward the times and places that bring work",
+      ],
+    },
+    {
+      id: "suburbs",
+      at: "band",
+      layout: "cards",
+      h2: "PPC for the Main Line, Bucks, Montgomery and Delaware County, PA",
+      lead: "Suburban ads work better apart from the city. Each area can have its own budget, ads and landing page, so a busy week in one doesn't use up the money for another.",
+      cards: [
+        {
+          title: "Main Line",
+          body: "Ardmore, Bryn Mawr and Wayne sit close together but fall in different counties. We target them by town, not by county line, with ads written for work such as remodeling, dental care and legal help.",
+        },
+        {
+          title: "Bucks County",
+          body: "Doylestown, Yardley and Bensalem are a real drive apart. Contractors usually start with a radius around their base, then add a second campaign if crews can reach further on time.",
+        },
+        {
+          title: "Montgomery County",
+          body: "King of Prussia, Lansdale and Norristown mix offices with homes. We split business searches from homeowner searches and run each one in the hours those people call.",
+        },
+        {
+          title: "Delaware County, PA",
+          body: "Media, Havertown and Upper Darby share a name with a whole state. We exclude the state of Delaware from the campaign, so your money stays in Delco.",
+        },
+      ],
+    },
+    {
+      id: "changes-2027",
+      at: "faq",
+      layout: "table",
+      h2: "What Is Changing in Google Ads in 2027",
+      lead: "If your account still runs call-only ads, plan the switch now. We check all four points below in your audit and move working campaigns before the deadline, so your phone keeps ringing.",
+      head: ["What", "When", "What we do about it"],
+      rows: [
+        [
+          "Call-only ads end",
+          <>
+            <a href="https://support.google.com/google-ads/answer/16598240?hl=en">
+              February 2027
+            </a>
+          </>,
+          "Rebuild them as search ads with a call button and keep the keywords that work.",
+        ],
+        [
+          "Local Services Ads move into Google Ads",
+          <>
+            <a href="https://support.google.com/google-ads/answer/17213585?hl=en">
+              In stages
+            </a>
+            , already under way
+          </>,
+          "Check your leads, budget and settings after your account is moved.",
+        ],
+        [
+          "No ZIP code targeting for housing, job and credit ads",
+          <>
+            <a href="https://support.google.com/google-ads/answer/9997419?hl=en">
+              In force now
+            </a>
+          </>,
+          "Use wider areas, careful wording and a landing page for each service.",
+        ],
+        [
+          "Contractor registration number in advertisements",
+          <>
+            <a href="https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2008/0/0132..HTM">
+              Pennsylvania law
+            </a>
+            , in force now
+          </>,
+          "Add your number to ads or landing pages before anything goes live.",
+        ],
+      ],
+    },
+  ],
+  reading: {
+    title: "Philadelphia paid search guides",
+    items: [
+      {
+        href: "/blog/google-ads-cost-philadelphia",
+        label: "Google Ads cost in Philadelphia: budgets by industry",
+      },
+      {
+        href: "/blog/seo-vs-ppc-philadelphia",
+        label: "Ads or SEO first? A guide for Philadelphia businesses",
+      },
+    ],
+  },
   aboutTitle: ["Ads That Reach", "Philly Buyers,", "Not Browsers."],
   aboutPhoto: {
     src: "/images/philadelphia/phila-ppc/philadelphia-ppc-agency-dashboard.webp",
@@ -628,7 +768,7 @@ const extras: DelawareExtras = {
     kicker: "Paid search, Philly",
     title: "What we manage",
     points: [
-      "Google Search and call ads",
+      "Search ads with a call button",
       "Local Services Ads",
       "YouTube and display remarketing",
       "Microsoft Ads",
@@ -648,7 +788,7 @@ const extras: DelawareExtras = {
           { t: "Themed ad groups", d: "One service in each." },
           { t: "Match types", d: "Exact and phrase, on purpose." },
           { t: "Matching headlines", d: "Ads that echo the search." },
-          { t: "Area targeting", d: "Only the ZIP codes you serve." },
+          { t: "Area targeting", d: "Only the places you serve." },
         ],
         href: "/services/google-ads",
         link: "Google Ads management",

@@ -14,6 +14,13 @@
  * client claims; there is no NYC web design case study yet.
  * About photo: the owner's NYC web design studio image (25 Oct 2026).
  *
+ * 28 Dec 2026 (approved location page plan): title, description and H1 lead
+ * with small business; price table, contractor and Brooklyn/Queens sections
+ * added. Accessibility wording follows ada.gov (no detailed federal standard
+ * for private sites; no lawsuit claims). Price facts only as the owner
+ * confirmed them: extra pages, locations and booking, estimate or payment
+ * tools are quoted separately.
+ *
  * Keywords (Semrush US, 23 Oct 2026; no API units left on 24 Oct): web
  * design new york 1,600 (KD 46) · web design nyc 880 (KD 42) · nyc web
  * design 880 · web design agency nyc 880 (KD 46) · website design nyc 880 ·
@@ -34,6 +41,8 @@ import type {
 import type { HubApp } from "@/components/rd/dfw-kit/hub";
 import {
   buildBreadcrumbJsonLd,
+  buildOfferCatalog,
+  buildWebsiteOffer,
   SITE_URL,
 } from "@/shared/seoSchemas";
 import {
@@ -64,9 +73,9 @@ import {
 
 const PAGE_PATH = "/services/nyc/web-design";
 
-const TITLE = "NYC Web Design Agency | Web Design New York & Brooklyn";
+const TITLE = "Small Business Web Design NYC | Brooklyn, Queens, Manhattan";
 const DESCRIPTION =
-  "Web design in NYC for small businesses: fast, accessible websites with booking, payments and local SEO built in, for Manhattan, Brooklyn, Queens and beyond.";
+  "Small business web design in NYC: fast, accessible websites with booking and local SEO built in. Live in 2-3 weeks, and you own the site. Free review.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -100,7 +109,7 @@ export const metadata: Metadata = {
     ],
     title: TITLE,
     description:
-      "Phone-first, accessible websites with booking and payments for New York small businesses.",
+      "Phone-first, accessible websites for New York small businesses and contractors, live in 2 to 3 weeks and yours to keep.",
     url: PAGE_PATH,
     type: "website",
   },
@@ -120,7 +129,7 @@ const serviceJsonLd = {
   serviceType: "Web Design",
   url: `${SITE_URL}${PAGE_PATH}`,
   description:
-    "Website design and development for New York City small businesses: phone-first, accessible (WCAG 2.2 AA) sites with online booking, payments and local SEO set up at launch.",
+    "Website design and development for New York City small businesses: phone-first, accessible (WCAG 2.2 AA) sites with click-to-call and local SEO set up at launch, and online booking and payments where needed.",
   provider: {
     "@type": "Organization",
     "@id": `${SITE_URL}/#organization`,
@@ -137,13 +146,32 @@ const serviceJsonLd = {
     "@type": "BusinessAudience",
     name: "Small and mid-size businesses across the five boroughs",
   },
+  offers: buildWebsiteOffer(PAGE_PATH),
+  hasOfferCatalog: buildOfferCatalog("NYC Web Design Services", [
+    "Custom Website Design",
+    "Web Development",
+    "E-commerce Stores",
+    "Accessible Web Design (WCAG 2.2 AA)",
+    "Website Redesign",
+    "Local SEO Setup",
+  ]),
 };
 
 const NycWebFaqs = [
   {
     question: "How much does a small business website cost in NYC?",
     answer:
-      "Small business websites in NYC start at $950, paid once as a development fee. You don't pay for hosting each month or rent the site, and both the domain and the finished build belong to you. Page count, booking or an online store, and copywriting set the final figure, given as a fixed quote after a free review, never billed hourly. Monthly plans after launch are optional.",
+      "Our small business websites in NYC start at $950, paid once as a development fee. You don't rent it by the month or year, we add no monthly hosting charge, and the domain and website belong to you. Extra service or city pages, several locations, and booking, estimate or payment tools are quoted separately before work starts.",
+  },
+  {
+    question: "Does a NYC contractor's website have to show a license number?",
+    answer:
+      "City rules require the license number in home improvement advertising. Your website promotes your work, so we show the number on every page, in the footer and next to the quote form. Send us the exact licensed business name too, and confirm the wording with your lawyer.",
+  },
+  {
+    question: "Can my contractor website offer financing?",
+    answer:
+      "Be careful. The city's checklist says a home improvement contractor cannot arrange financing for a customer or help them get it. Ask your lawyer before you add a financing button, a lender's logo or a monthly payment calculator. We leave them off unless you have that advice.",
   },
   {
     question: "How long does a new website take to build?",
@@ -153,7 +181,7 @@ const NycWebFaqs = [
   {
     question: "Does my New York business website need to be ADA compliant?",
     answer:
-      "It should be. Courts treat WCAG as the benchmark for website accessibility, and New York sees more of these lawsuits than almost any state. We design and test every page to WCAG 2.2 AA, and care plans re-check new content each month.",
+      "The ADA applies to many businesses open to the public, but there is no detailed federal technical standard for private websites. We build and test to WCAG 2.2 AA, a widely used guideline, so more people can use your site. This is not legal advice; ask your lawyer about your own duties.",
   },
   {
     question: "Can my team update the website without a developer?",
@@ -173,12 +201,12 @@ const NycWebFaqs = [
   {
     question: "Do you build websites for Brooklyn and Queens businesses?",
     answer:
-      "Yes, and for businesses in Manhattan, the Bronx and Staten Island too. Projects run over video calls and shared drafts, so you review every page from your desk or phone, and each site gets neighborhood pages for the areas you serve.",
+      "Yes, and for businesses in Manhattan, the Bronx and Staten Island too. Projects run over video calls and shared drafts, so you review every page from your desk or phone. If you want separate pages for several neighborhoods, we quote them as extra pages.",
   },
   {
     question: "Does a new website come with SEO?",
     answer:
-      "Every site launches with the SEO groundwork done: fast pages, clean structure, titles, LocalBusiness markup and neighborhood pages. Ongoing ranking work, like Map Pack growth and reviews, is a separate monthly local SEO plan.",
+      "Every site launches with the SEO groundwork done: fast pages, clean structure, titles and LocalBusiness markup. Ongoing ranking work, like Map Pack growth and reviews, is a separate monthly local SEO plan.",
   },
 ];
 
@@ -218,9 +246,9 @@ const NO_PHOTO = {
 const data: DelawareData = {
   hero: {
     eyebrow: "",
-    h1Start: "NYC Web Design Agency",
-    h1Highlight: "Building Sites That Turn Searches Into Bookings",
-    sub: "We design and build websites for New York small businesses: quick on a phone, accessible to every visitor, with booking, click-to-call and local SEO set up at launch. You own the domain, the design and the content.",
+    h1Start: "NYC Web Design",
+    h1Highlight: "for Small Businesses and Contractors",
+    sub: "Zonic Media is a web design agency for New York small businesses and contractors. We build sites that are quick on a phone and easy for everyone to use, with click-to-call and local SEO set up at launch and booking added when you need it. You own the domain, the design and the content.",
     media: NO_PHOTO,
     floatA: { strong: "", text: "" },
     floatB: { strong: "", text: "" },
@@ -257,9 +285,9 @@ const data: DelawareData = {
     h2Highlight: "Phone-First City.",
     leads: [
       <>
-        Most people find a New York business on their phone, often mid-commute
-        on a weak signal. We design for that moment: pages that load fast, an
-        obvious next step and booking or calling one tap away.
+        Many visitors will open your site on a phone, in a hurry, with one bar
+        of signal. We design for that moment: pages that load fast, an obvious
+        next step and a call or booking one tap away.
       </>,
       <>
         Every site launches accessible, search-ready and connected to your
@@ -329,8 +357,8 @@ const data: DelawareData = {
       {
         tone: "gold",
         icon: <FiEye aria-hidden="true" />,
-        title: "ADA-Compliant Design",
-        desc: "Built and tested to WCAG 2.2 AA so every customer can use your site, including people on screen readers.",
+        title: "Accessible, ADA-Minded Design",
+        desc: "Built and tested to WCAG 2.2 AA, so more customers can use your site, including people on screen readers.",
         points: [
           "Contrast and alt text",
           "Keyboard-friendly menus",
@@ -358,7 +386,7 @@ const data: DelawareData = {
         title: "Local SEO Built In",
         desc: "Each site launches with the essentials Google needs to rank you locally, in your borough and the next.",
         points: [
-          "Neighborhood service pages",
+          "Clear service pages",
           "LocalBusiness markup",
           "Linked to your Google profile",
         ],
@@ -460,7 +488,7 @@ const data: DelawareData = {
       "Lean pages built for phones",
       "Calls, forms and bookings tracked",
       "Tested to WCAG 2.2 AA",
-      "Neighborhood pages written to rank",
+      "Pages written around your services",
       "Domain and files in your name",
     ],
     scoreTitle: "Sample Site Health Check",
@@ -563,6 +591,111 @@ const data: DelawareData = {
 
 const extras: DelawareExtras = {
   kind: "nyc-web",
+  guides: [
+    {
+      id: "price",
+      at: "services",
+      layout: "table",
+      h2: "What Your $950 Website Includes",
+      lead: "Comparing web design? New York quotes can be hard to read. Ask any NYC web design agency these five questions. An affordable website should still be yours to keep, and these are our answers.",
+      head: ["Your question", "Our answer"],
+      rows: [
+        [
+          "What do I pay to start?",
+          "Websites start at $950. It’s a one-time development fee, not a subscription.",
+        ],
+        [
+          "What do I pay each month?",
+          "Nothing for the website itself: no monthly hosting charge and no rental fee, monthly or yearly.",
+        ],
+        ["Who owns it?", "You do, both the domain and the website."],
+        ["How long does it take?", "Most sites go live in two to three weeks."],
+        [
+          "What costs extra?",
+          "Extra service or city pages, several locations, and booking, estimate or payment tools. We quote them separately, in writing, before work starts.",
+        ],
+      ],
+    },
+    {
+      id: "contractors",
+      at: "band",
+      layout: "cards",
+      h2: "Websites for NYC Contractors",
+      lead: "Homeowners check a contractor before they call. Your site has to answer three things quickly: are you licensed, do you do this job, and do you work in their borough?",
+      cards: [
+        {
+          title: "License number in plain sight",
+          body: (
+            <>
+              The city’s{" "}
+              <a href="https://www.nyc.gov/assets/dca/downloads/pdf/businesses/DCAInspectionChecklist_HomeImprovement.pdf">
+                home improvement checklist
+              </a>{" "}
+              requires it in advertising. We put the number and your licensed
+              business name in the footer and beside each quote form.
+            </>
+          ),
+        },
+        {
+          title: "A page for each job you want",
+          body: "Bathrooms, boilers and panel upgrades are separate searches. Each page shows your own photos, what the job includes and how to ask for a price.",
+          href: "/services/general-contractor-website-design",
+          link: "Contractor website design",
+        },
+        {
+          title: "No risky extras",
+          body: "Financing buttons and badges you can’t back up cause trouble for a licensed contractor. We leave them off, and your lawyer can confirm what is safe to say.",
+        },
+      ],
+    },
+    {
+      id: "brooklyn-queens",
+      at: "faq",
+      layout: "list",
+      h2: "Brooklyn and Queens Websites",
+      lead: "A café in Park Slope and an electrician in Flushing shouldn’t get the same website. One sells with photos and opening hours. The other needs a phone number, a license number and a quote form.",
+      more: [
+        <>
+          So a Brooklyn web design project and a Queens one both start with how
+          your customers choose, then connect to your Google profile. For map
+          rankings as well, see{" "}
+          <Link href="/services/nyc/local-seo">
+            local SEO in Brooklyn and Queens
+          </Link>
+          .
+        </>,
+      ],
+      listTitle: "Settle these before design starts",
+      points: [
+        "The neighborhoods you want work from, in order",
+        "The one thing each page should lead to: a call, a booking or a visit",
+        "Real photos of your work, your shop or your team",
+        "Your business name, hours and phone exactly as they appear on Google",
+        "How people reach you: by subway, by car, or you go to them",
+      ],
+    },
+  ],
+  reading: {
+    title: "Web design by trade",
+    items: [
+      {
+        href: "/services/hvac-website-design",
+        label: "HVAC website design",
+      },
+      {
+        href: "/services/plumbing-website-design",
+        label: "Plumbing website design",
+      },
+      {
+        href: "/services/electrical-website-design",
+        label: "Website design for electricians",
+      },
+      {
+        href: "/services/roofing-website-design",
+        label: "Roofing website design",
+      },
+    ],
+  },
   aboutTitle: ["Web Design for", "New York’s", "Phone-First City."],
   aboutPhoto: {
     src: "/images/nyc/nyc-web-design-agency-studio.webp",
@@ -574,7 +707,7 @@ const extras: DelawareExtras = {
     kicker: "Every NYC build includes",
     title: "Made for the phone first",
     points: [
-      "Booking and secure payments",
+      "Tap-to-call on every page",
       "WCAG 2.2 AA accessibility",
       "Local SEO set up at launch",
       "An editor your team can use",
@@ -589,7 +722,17 @@ const extras: DelawareExtras = {
       {
         label: "Accessibility",
         title: "Usable by Every Visitor",
-        body: "New York sees more website accessibility lawsuits than almost anywhere. We design and test each page to WCAG 2.2 AA, so people using screen readers or keyboards can browse and book like everyone else.",
+        body: (
+          <>
+            People using a screen reader or only a keyboard should be able to
+            browse and book like everyone else. The federal{" "}
+            <a href="https://www.ada.gov/resources/web-guidance/">
+              ADA web guidance
+            </a>{" "}
+            sets no detailed technical standard for private businesses, so we
+            design and test each page to WCAG 2.2 AA.
+          </>
+        ),
         points: [
           { t: "Contrast and type", d: "Easy to read for all." },
           { t: "Alt text", d: "Every image described." },
@@ -632,14 +775,14 @@ const extras: DelawareExtras = {
   },
   platforms: {
     h2: "Plugged Into How You Get Booked and Paid",
-    lead: "Your site takes bookings and payments, then sends every lead to the tools you already use, from Stripe and Square to Calendly and HubSpot.",
+    lead: "Your site can take bookings and payments, then send every lead to the tools you already use, from Stripe and Square to Calendly and HubSpot. We quote these connections with your build.",
     left: hubLeft,
     right: hubRight,
     leftLabel: "Payments",
     rightLabel: "Booking, CRM and email",
     centerIcon: <FiSmartphone aria-hidden="true" />,
     centerTitle: "Your website",
-    centerSub: "booking and payments built in",
+    centerSub: "booking and payments if you need them",
   },
   pricing: {
     title: "NYC Web Design Pricing With No Monthly Rent",

@@ -57,7 +57,17 @@ import {
 } from "@/components/rd/dfw-web/DfwWebVisuals";
 import { BuildCard, webStepUi } from "@/components/rd/dfw-web/WebUi";
 import { SITE_CONTACT } from "@/shared/siteConfig";
-import { SITE_URL, buildBreadcrumbJsonLd } from "@/shared/seoSchemas";
+import {
+  GuideSlot,
+  RelatedReading,
+  type GuideBlock,
+  type ReadingLinks,
+} from "@/components/rd/dfw-kit/guide";
+import {
+  SITE_URL,
+  buildBreadcrumbJsonLd,
+  buildWebsiteOffer,
+} from "@/shared/seoSchemas";
 
 const ServiceLeadForm = dynamic(
   () => import("@/app/components/ServiceLeadForm"),
@@ -81,10 +91,10 @@ const ServiceLeadForm = dynamic(
    stay in /public/images/dfw/web/ until the final clean-up.
 
    FACTS come from the existing /services/web-design page and the home
-   page: 120+ websites shipped, 2–3 week builds, WordPress / Shopify /
-   custom builds, flat project quote after a free call, on-page SEO + Core
-   Web Vitals + lead forms in every build, 5.0 on Clutch from 21 reviews,
-   20+ niches. Never claim a Dallas office or address.
+   page: 2–3 week builds, WordPress / Shopify / custom builds, from $950
+   one time, client owns the domain and website, no monthly hosting charge,
+   flat project quote after a free call, 5.0 on Google, 20+ niches. No count
+   of websites built (no source). Never claim a Dallas office or address.
 --------------------------------------------------------------------------- */
 
 const PAGE_PATH = "/services/dallas-fort-worth/web-design-agency";
@@ -222,10 +232,10 @@ const services = [
     tone: "soft",
     title: "Websites with local SEO",
     note: "SEO from $297/mo",
-    body: "Launch your new site with local SEO so it ranks across Dallas, Fort Worth, Plano and Frisco, not just looks good.",
+    body: "Launch your new site with local SEO, so people searching in Fort Worth, Dallas, Plano and Frisco can find it, not just admire it.",
     points: [
       "Linked to your Google Business Profile",
-      "City pages built to rank",
+      "Service and city pages planned together",
       "Rankings tracked by city every month",
     ],
     href: "/services/dallas-fort-worth/local-seo-agency",
@@ -263,15 +273,15 @@ const features = [
   {
     label: "Speed",
     title: "Fast on Every Phone in the Metroplex",
-    body: "Most DFW customers find a local business on their phone, often from a job site or the car. We plan page speed into the build, size every image and keep the code lean, so your site passes Google’s Core Web Vitals at launch.",
+    body: "Most DFW customers find a local business on their phone, often from a job site or the car. We plan page speed into the build, size every image, keep the code lean and test the site on phones before it goes live.",
     points: [
       {
         t: "Mobile-first layouts",
         d: "Designed for the phone first, then scaled up to desktop.",
       },
       {
-        t: "Core Web Vitals passed",
-        d: "Checked before launch on every build.",
+        t: "Speed tested",
+        d: "Core Web Vitals measures checked before launch.",
       },
       { t: "Optimized images", d: "Compressed and sized for each screen." },
       {
@@ -285,12 +295,12 @@ const features = [
   },
   {
     label: "SEO built in",
-    title: "Built to Rank in Every DFW Suburb",
-    body: "One “service area” page won’t rank in Frisco and Fort Worth at the same time. We build a page for each city and service you want work from, with on-page SEO and structured data, so your new website is ready to rank across Dallas–Fort Worth.",
+    title: "Ready for Local Search From Day One",
+    body: "A bare list of cities gives Google little to work with. We plan a clear page for each main service, then city pages where you have real jobs to show, with on-page SEO and structured data on every one.",
     points: [
       {
         t: "City and service pages",
-        d: "A dedicated page for each suburb you serve.",
+        d: "Services first, then the cities you already work in.",
       },
       {
         t: "On-page SEO included",
@@ -334,7 +344,7 @@ const journey = [
   },
   {
     t: "It loads fast and looks right",
-    d: "Your homepage opens in a blink on their phone, with your services, reviews and service area right up front.",
+    d: "Your homepage loads quickly on their phone, with your services, reviews and service area right up front.",
   },
   {
     t: "They ask for a quote",
@@ -355,14 +365,14 @@ const steps = [
     tone: "blue",
   },
   {
-    when: "Weeks 1–2",
+    when: "Week 1",
     title: "Sitemap, Wireframes and Copy",
     body: "We plan every page, sketch the layout and write copy around what your customers search for, and you approve it all before design starts.",
     href: "/services/web-design",
     tone: "gold",
   },
   {
-    when: "Weeks 2–4",
+    when: "Weeks 2–3",
     title: "Design and Build",
     body: "Your site is designed for your brand, built mobile-first and tuned for speed, with click-to-call, quote forms and on-page SEO on every page.",
     href: "/services/launchpad",
@@ -398,19 +408,27 @@ const faqs: { q: string; a: string; link?: { href: string; label: string } }[] =
   [
     {
       q: "How much does it cost to design a website in Dallas?",
-      a: "Dallas website design with Zonic Media starts at $950, a one-time development fee. No monthly hosting charge or site rental applies, and your business keeps the domain and finished site. Every build includes on-page SEO, Core Web Vitals optimization and lead forms; larger projects get a flat quote after a free strategy call. Service businesses can also bundle a site into a qualifying marketing plan, with no upfront fee.",
+      a: "Dallas website design with Zonic Media starts at $950, a one-time development fee. There is no monthly hosting charge or site rental, and your business owns the domain and the finished website. Extra pages, booking and payment tools are quoted separately before work starts. Service businesses can also bundle a site into a qualifying marketing plan, with no upfront fee.",
       link: {
         href: "/website-design-agency-us/offer",
         label: "See our free website offer",
       },
     },
     {
-      q: "What affects the cost of a website?",
-      a: "The biggest factors are the number of pages, custom design versus a template, e-commerce or booking features, integrations with the tools you already use, and whether you need copy written for you. A few well-planned pages for each service and city usually beat a large site that nobody updates.",
+      q: "How much does it cost to redesign a website in Dallas?",
+      a: "A redesign also starts at $950, one time. The final quote depends on how many pages you keep, how many need rebuilding and any extra tools. We review your existing website on a free call, and you approve the price first. Old addresses are redirected to the new pages to protect the rankings you have.",
     },
     {
       q: "How long does it take to build a website?",
       a: "Most websites take 2 to 3 weeks from kickoff to launch, depending on the number of pages, any custom features and how quickly content is approved.",
+    },
+    {
+      q: "Can you hand the finished website to our own marketing team?",
+      a: "Yes. Your business owns the domain and the website, so your own team or another agency can take it over after launch. No rental agreement or monthly hosting charge ties it to us. Tell us on the strategy call who will look after the site, so we choose a platform they already know.",
+    },
+    {
+      q: "What does a contractor website need in Texas?",
+      a: "Your services, the cities you really serve, photos of your own jobs, click-to-call and a short quote form. Air conditioning, electrical and plumbing companies should also show their license details, because state rules ask for them in most advertising. Check the exact wording with your lawyer or the state board.",
     },
     {
       q: "Do you build WordPress or Shopify websites?",
@@ -418,7 +436,7 @@ const faqs: { q: string; a: string; link?: { href: string; label: string } }[] =
     },
     {
       q: "Will my new website be mobile-friendly and fast?",
-      a: "Yes. Every website is designed mobile-first and built to pass Google’s Core Web Vitals at launch, because most Dallas–Fort Worth customers find local businesses on their phones.",
+      a: "Yes. Every website is designed for phones first, and we test its speed before launch, including the Core Web Vitals measures. Google’s own rating comes later, because it uses data from real visitors once the site is live.",
     },
     {
       q: "Can I update the website myself after launch?",
@@ -426,7 +444,7 @@ const faqs: { q: string; a: string; link?: { href: string; label: string } }[] =
     },
     {
       q: "Is SEO included with my website?",
-      a: "On-page SEO is included in every build: page titles, headings, structured data and a page for each city and service you serve. To keep climbing in Google after launch, pair your site with a local SEO plan, from $297 a month.",
+      a: "On-page SEO is included in every build: page titles, headings and structured data. Extra service and city pages are quoted separately. To keep improving in Google after launch, pair your site with a local SEO plan, from $297 a month.",
       link: {
         href: "/services/local-seo-packages",
         label: "Local SEO packages",
@@ -441,31 +459,157 @@ const faqs: { q: string; a: string; link?: { href: string; label: string } }[] =
       },
     },
     {
-      q: "Can you redesign my existing website?",
-      a: "Yes. We rebuild outdated websites to be faster, clearer and easier to contact, and we redirect your old URLs to the new pages to protect the rankings you already have.",
-    },
-    {
       q: "Do you design websites for businesses in Fort Worth, Plano and Frisco?",
-      a: "Yes. We design websites for businesses across the whole Dallas–Fort Worth metro, including Fort Worth, Arlington, Plano, Frisco, McKinney, Irving and Denton, and we can build a dedicated page for each city you serve.",
+      a: "Yes. We design websites for businesses across the whole Dallas–Fort Worth metro, including Fort Worth, Arlington, Grapevine, Grand Prairie, Plano, Frisco, The Colony, McKinney, Irving and Denton. Calls happen on video, and you approve each stage before we move on.",
     },
     {
       q: "What industries do you design websites for?",
       a: "Mostly local service businesses: roofers, HVAC and plumbing companies, home inspectors, cleaners, landscapers, dentists, law firms and real estate agents, across 20+ niches in all.",
       link: { href: "/industries", label: "See every industry we work with" },
     },
-    {
-      q: "How do you work with Dallas–Fort Worth businesses?",
-      a: "You get one dedicated team from strategy call to launch. Calls happen on video at times that suit Central Time, and you review and approve each stage (sitemap, design and the finished site) before we move on.",
-    },
-    {
-      q: "Can you also manage my Google Business Profile and ads?",
-      a: "Yes. Many DFW clients pair a new website with Google Business Profile management, local SEO or Google Ads, so the site has customers coming in from day one.",
-      link: {
-        href: "/services/dallas-fort-worth/digital-marketing-agency",
-        label: "Our Dallas–Fort Worth digital marketing services",
-      },
-    },
   ];
+
+/* ---------------------------------------------------------------- guides */
+
+/* Answer sections and supporting links (28 Dec 2026). Handover states only
+   the owner-confirmed facts (domain and website owned by the client, no
+   rental or hosting charge, one-time fee); no prices here, they live in the
+   FAQ. */
+const guides: GuideBlock[] = [
+  {
+    id: "handover",
+    at: "services",
+    layout: "list",
+    h2: "Website Handover: What You Own on Launch Day",
+    lead: "An affordable website for a small business shouldn’t turn into a monthly rental. On launch day the domain and the finished website belong to your business, not to us.",
+    more: [
+      <>
+        That means you can keep working with us, pass the site to your own
+        marketing team or move to another agency later. Ongoing work, such as{" "}
+        <Link href="/services/dallas-fort-worth/digital-marketing-agency">
+          marketing in Dallas–Fort Worth
+        </Link>
+        , is a separate choice.
+      </>,
+    ],
+    listTitle: "Clear before the build starts",
+    points: [
+      "Your business owns the domain",
+      "Your business owns the website",
+      "No monthly or yearly rental fee",
+      "No monthly hosting charge",
+      "One development fee, paid once",
+      "Extra pages, locations and tools quoted separately",
+    ],
+  },
+  {
+    id: "contractors",
+    at: "band",
+    layout: "table",
+    h2: "Contractor and HVAC Websites in Fort Worth and Dallas",
+    lead: (
+      <>
+        A contractor website should turn a homeowner with a problem into a call.
+        Texas rules ask{" "}
+        <a href="https://www.law.cornell.edu/regulations/texas/16-Tex-Admin-Code-SS-75-71">
+          air conditioning
+        </a>
+        ,{" "}
+        <a href="https://www.law.cornell.edu/regulations/texas/16-Tex-Admin-Code-SS-73-51">
+          electrical
+        </a>{" "}
+        and{" "}
+        <a href="https://www.law.cornell.edu/regulations/texas/22-Tex-Admin-Code-SS-367-10">
+          plumbing
+        </a>{" "}
+        companies for license details in most ads, so plan their place early.
+      </>
+    ),
+    head: ["Trade", "Services that need their own page", "What to show there"],
+    rows: [
+      [
+        <Link key="t" href="/services/hvac-website-design">
+          HVAC website design
+        </Link>,
+        "AC repair, replacement, heating and maintenance plans",
+        "License number, brands you service and the hours you answer",
+      ],
+      [
+        <Link key="t" href="/services/plumbing-website-design">
+          Plumbing websites
+        </Link>,
+        "Drains, water heaters, leaks and emergency calls",
+        "The Responsible Master Plumber’s license number and a call button at the top",
+      ],
+      [
+        <Link key="t" href="/services/electrical-website-design">
+          Electrician websites
+        </Link>,
+        "Panel upgrades, EV chargers, lighting and repairs",
+        "Company name with license number, and photos of finished work",
+      ],
+      [
+        <Link key="t" href="/services/roofing-website-design">
+          Roofing websites
+        </Link>,
+        "Roof repair, replacement and gutters",
+        "Before-and-after photos, materials and a short estimate form",
+      ],
+      [
+        <Link key="t" href="/services/general-contractor-website-design">
+          General contractor websites
+        </Link>,
+        "Kitchens, additions and whole-home remodels",
+        "Project galleries with the scope, the timeline and the city",
+      ],
+    ],
+  },
+  {
+    id: "redesign",
+    at: "faq",
+    layout: "cards",
+    h2: "Redesigning a Dallas Website Without Losing Traffic",
+    lead: "A new look rarely hurts rankings by itself. Changed addresses and deleted pages do. A careful website redesign in Dallas or Fort Worth follows this order.",
+    cards: [
+      {
+        title: "Before: list what works",
+        body: "Save every old address and note which pages bring visits, calls and links. Those pages keep their topic and main headings, even when the design around them changes.",
+      },
+      {
+        title: "Launch: redirect page by page",
+        body: "Each old address should lead to its closest new page, not to the homepage. Saved links, Google results and ads then still land in the right place.",
+      },
+      {
+        title: "After: watch four weeks",
+        body: "Look in Search Console for missing pages and compare calls with the month before. A small dip can settle on its own; a page that drops out needs fixing at once.",
+      },
+    ],
+  },
+];
+
+const reading: ReadingLinks = {
+  title: "Websites and marketing by business type",
+  items: [
+    {
+      href: "/services/dallas-fort-worth/digital-marketing-agency",
+      label: "Digital marketing for Fort Worth and Dallas",
+    },
+    {
+      href: "/services/landscaping-website-design",
+      label: "Landscaping websites",
+    },
+    { href: "/services/dental-website-design", label: "Dental websites" },
+    { href: "/services/law-firm-website-design", label: "Law firm websites" },
+    {
+      href: "/services/real-estate-agent-website-design",
+      label: "Real estate agent websites",
+    },
+    {
+      href: "/services/seo-for-contractors",
+      label: "SEO for contractors after launch",
+    },
+  ],
+};
 
 /* ---------------------------------------------------------------- schema */
 
@@ -556,16 +700,18 @@ const jsonLd = [
       "@type": "BusinessAudience",
       audienceType: "Local businesses in Dallas–Fort Worth",
     },
-    // The only published price: the strategy call is free (as on
-    // /services/web-design). Builds are quoted flat after it.
-    offers: {
-      "@type": "Offer",
-      name: "Free website strategy call",
-      price: "0",
-      priceCurrency: "USD",
-      description:
-        "Free strategy call covering your goals, site structure and a flat project quote.",
-    },
+    // The one-time website price (shown in the FAQ) and the free call.
+    offers: [
+      { ...buildWebsiteOffer(PAGE_PATH), url: `${PAGE_URL}#dfw-faq-h` },
+      {
+        "@type": "Offer",
+        name: "Free website strategy call",
+        price: "0",
+        priceCurrency: "USD",
+        description:
+          "Free strategy call covering your goals, site structure and a flat project quote.",
+      },
+    ],
     areaServed: [
       ...servedCities.map((name) => ({
         "@type": "City",
@@ -577,8 +723,8 @@ const jsonLd = [
       })),
       { "@type": "AdministrativeArea", name: "Dallas–Fort Worth metroplex" },
     ],
-    // Prices aren't published for builds (flat quote after a free call),
-    // so only the local SEO add-on carries one.
+    // Larger builds are quoted after the free call, so in the catalog only
+    // the local SEO add-on carries a price.
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Web design services for DFW businesses",
@@ -645,10 +791,13 @@ function Strip({
 export default function DallasFortWorthWebDesignPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      {jsonLd.map((entry) => (
+        <script
+          key={entry["@id"]}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(entry) }}
+        />
+      ))}
 
       <main className="dw-root loc-page tw:[--bg:#eef1f6] tw:[--ink:#0c1526] tw:[&&]:[--ink-2:#1d2a44] tw:[--blue:#2567e8] tw:[&&]:[--blue-dark:#1c4fc4] tw:[&&]:[--blue-soft:#eaf0fe] tw:[--gold:#fdc115] tw:[&&]:[--gold-dark:#b98a00] tw:[&&]:[--gold-soft:#fff6db] tw:[--green:#34a852] tw:[&&]:[--green-soft:#e7f6ec] tw:[--red:#ea4334] tw:[--text:#47546e] tw:[--muted:#7a869e] tw:[--line:#e3e9f2] tw:[--panel:#f1f4f9] tw:[--inset:100px] tw:[--sec-y:36px] tw:[--r-xl:40px] tw:[--lift:0_26px_50px_-26px_rgba(12,_21,_38,_0.3)] tw:[background:var(--bg)] tw:[color:var(--ink)] tw:[line-height:1.6] tw:[overflow-x:clip] tw:[-webkit-font-smoothing:antialiased] tw:[box-sizing:border-box] tw:max-bsxl:[--inset:30px] tw:max-bsxl:[--sec-y:32px] tw:max-bsxl:[--r-xl:32px] tw:max-bslg:[--inset:40px] tw:max-bslg:[--sec-y:30px] tw:max-bssm:[--inset:20px] tw:max-bssm:[--sec-y:26px] tw:max-bssm:[--r-xl:24px]">
         {/* ============================================================ HERO */}
@@ -749,8 +898,8 @@ export default function DallasFortWorthWebDesignPage() {
                 </span>
               </span>
               <div>
-                <p>Websites shipped for local businesses</p>
-                <b>120+</b>
+                <p>Your share of the website and domain after launch</p>
+                <b>100%</b>
               </div>
             </div>
 
@@ -761,7 +910,7 @@ export default function DallasFortWorthWebDesignPage() {
               >
                 <FiZap />
               </span>
-              <b>2–6</b>
+              <b>2–3</b>
               <p>Weeks from kickoff to launch for most sites</p>
             </div>
 
@@ -854,11 +1003,11 @@ export default function DallasFortWorthWebDesignPage() {
                   they decide.
                 </p>
                 <p>
-                  With 120+ websites shipped for local businesses, we know what
-                  turns a visitor into a lead. You get one dedicated web design
-                  and development team from strategy call to launch, a flat
-                  project quote, and a website you’ll be proud to send customers
-                  to.
+                  Our team has also optimized 1,500+ Google Business Profiles,
+                  so we know what local customers check before they call. You
+                  get one dedicated web design and development team from
+                  strategy call to launch, a flat project quote and a website
+                  your business owns.
                 </p>
                 <Link
                   href="/about"
@@ -952,6 +1101,8 @@ export default function DallasFortWorthWebDesignPage() {
             </div>
           </div>
         </section>
+
+        <GuideSlot blocks={guides} at="services" />
 
         {/* ======================================================== FEATURES */}
         <section
@@ -1112,6 +1263,8 @@ export default function DallasFortWorthWebDesignPage() {
           </div>
         </section>
 
+        <GuideSlot blocks={guides} at="band" />
+
         {/* =========================================================== BUILD */}
         <section
           className="dw-sec dw-coverage tw:[padding:var(--sec-y)_0]"
@@ -1240,8 +1393,8 @@ export default function DallasFortWorthWebDesignPage() {
           <div className="dw-wrap tw:[width:100%] tw:[padding:0_var(--inset)] tw:max-bssm:[.dw-journey_&]:[padding:0] tw:max-bssm:[.dw-coverage_&]:[padding:0] tw:max-bssm:[.dw-contact_&]:[padding:0]">
             <div className="dw-row-head dw-row-head--top tw:[display:flex] tw:[flex-wrap:wrap] tw:[justify-content:space-between] tw:[gap:24px] tw:[margin-bottom:36px] tw:[align-items:flex-start] tw:max-bssm:[margin-bottom:36px]">
               <Strip id="dfw-love-h">
-                120+ Websites <br />
-                Shipped and Counting
+                Google Reviews From <br />
+                Zonic Media Clients
               </Strip>
               <div className="dw-love-aside tw:[position:relative] tw:[max-width:470px] tw:[padding-top:8px] tw:[&_p]:[margin-top:22px] tw:[&_p]:[color:var(--ink-2)] tw:[&_p]:[font-size:18px] tw:[&_p]:[line-height:1.65] tw:max-bsmd:[max-width:none]">
                 <span className="dw-avas dw-avas--lg tw:[display:flex] tw:[align-items:center] tw:[&>:first-child]:[margin-left:0]">
@@ -1252,8 +1405,8 @@ export default function DallasFortWorthWebDesignPage() {
                 </span>
                 <Sparks className="dw-love-sparks" />
                 <p>
-                  Our clients say it better than we can. Real reviews from Zonic
-                  Media clients, straight from Google.
+                  We’re rated 5.0 on Google. The reviews below load straight
+                  from our Google profile, in each client’s own words.
                 </p>
               </div>
             </div>
@@ -1378,6 +1531,8 @@ export default function DallasFortWorthWebDesignPage() {
           </div>
         </section>
 
+        <GuideSlot blocks={guides} at="faq" />
+
         {/* ============================================================= FAQ */}
         <section
           className="dw-sec dw-faq-sec tw:[padding:var(--sec-y)_0]"
@@ -1397,7 +1552,9 @@ export default function DallasFortWorthWebDesignPage() {
                   className="dw-faq-item tw:[.dw-faq-item+&]:[border-top:1px_solid_var(--line)] tw:[&_summary]:[display:flex] tw:[&_summary]:[align-items:center] tw:[&_summary]:[justify-content:space-between] tw:[&_summary]:[gap:20px] tw:[&_summary]:[padding:22px_0] tw:[&_summary]:[color:var(--ink)] tw:[&_summary]:[font-size:20px] tw:[&_summary]:[font-weight:500] tw:[&_summary]:[letter-spacing:-0.01em] tw:[&_summary]:[list-style:none] tw:[&_summary]:[cursor:pointer] tw:[&_summary::-webkit-details-marker]:[display:none] tw:[&_summary_svg]:[flex:none] tw:[&_summary_svg]:[width:22px] tw:[&_summary_svg]:[height:22px] tw:[&_summary_svg]:[transition:transform_0.25s_ease] tw:[&[open]_summary_svg]:[transform:rotate(45deg)] tw:[&_p]:[max-width:76ch] tw:[&_p]:[padding-bottom:22px] tw:[&_p]:[color:var(--text)] tw:[&_p_a]:[color:var(--blue)] tw:[&_p_a]:[font-weight:500] tw:[&_p_a]:[text-decoration:underline] tw:[&_p_a]:[text-underline-offset:3px] tw:[&_p]:[font-size:18px] tw:[&_p]:[line-height:1.65] tw:max-bsmd:[&_summary]:[font-size:17.5px] tw:max-bsmd:[&_summary]:[padding:22px_0]"
                 >
                   <summary>
-                    {item.q}
+                    <h3 className="tw:[font:inherit] tw:[letter-spacing:inherit]">
+                      {item.q}
+                    </h3>
                     <FiPlus aria-hidden="true" />
                   </summary>
                   <p>
@@ -1412,6 +1569,7 @@ export default function DallasFortWorthWebDesignPage() {
                 </details>
               ))}
             </div>
+            <RelatedReading reading={reading} />
           </div>
         </section>
 
@@ -1481,8 +1639,10 @@ export default function DallasFortWorthWebDesignPage() {
         </section>
 
         {/* ============================================================ BAND */}
+        {/* Heading smaller, as on every location page (owner, 28 Dec
+            2026; was clamp(38px, 5.4vw, 82px)). */}
         <section
-          className="dw-band tw:[padding:64px_0] tw:[background:radial-gradient(45%_120%_at_22%_110%,_rgba(234,_67,_52,_0.18)_0%,_transparent_60%),_radial-gradient(40%_120%_at_78%_100%,_rgba(253,_193,_21,_0.32)_0%,_transparent_60%),_linear-gradient(100deg,_#e4ecfb_0%,_#f3eef6_55%,_#fde9df_100%)] tw:[&_h2]:[max-width:16ch] tw:[&_h2]:[font-size:clamp(38px,_5.4vw,_82px)] tw:[&_h2]:[letter-spacing:-0.04em] tw:[&_h2]:[line-height:1] tw:[&_h2_span]:[color:var(--blue)] tw:max-bssm:[padding:60px_0]"
+          className="dw-band tw:[padding:64px_0] tw:[background:radial-gradient(45%_120%_at_22%_110%,_rgba(234,_67,_52,_0.18)_0%,_transparent_60%),_radial-gradient(40%_120%_at_78%_100%,_rgba(253,_193,_21,_0.32)_0%,_transparent_60%),_linear-gradient(100deg,_#e4ecfb_0%,_#f3eef6_55%,_#fde9df_100%)] tw:[&_h2]:[max-width:16ch] tw:[&_h2]:[font-size:clamp(32px,_4vw,_60px)] tw:[&_h2]:[letter-spacing:-0.04em] tw:[&_h2]:[line-height:1] tw:[&_h2_span]:[color:var(--blue)] tw:max-bssm:[padding:60px_0]"
           aria-labelledby="dfw-band-h"
         >
           <div className="dw-wrap dw-band-inner tw:[width:100%] tw:[padding:0_var(--inset)] tw:[display:flex] tw:[flex-wrap:wrap] tw:[align-items:center] tw:[justify-content:space-between] tw:[gap:32px_56px] tw:max-bslg:[flex-direction:column] tw:max-bslg:[align-items:flex-start] tw:max-bssm:[.dw-journey_&]:[padding:0] tw:max-bssm:[.dw-coverage_&]:[padding:0] tw:max-bssm:[.dw-contact_&]:[padding:0]">

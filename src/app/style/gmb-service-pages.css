@@ -1068,3 +1068,51 @@
   color: var(--ink);
   font-weight: 500;
 }
+
+/* 28 Dec 2026: package price line and the postcard checklist */
+.gmb-verify-page .gmb-verify-price {
+  margin: 14px 0 0;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.gmb-verify-page .gmb-verify-price b {
+  margin-right: 4px;
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.gmb-verify-page .gmb-verify-list.gmb-verify-list-lg {
+  margin-top: 0;
+  gap: 12px;
+  font-size: 17px;
+}
+
+/* two-column table stacks on phones, so nothing is cut off at the side */
+@media (max-width: 767.98px) {
+  .gmb-verify-page .gmb-verify-table.gmb-verify-stack {
+    min-width: 0;
+  }
+  .gmb-verify-page .gmb-verify-stack thead {
+    display: none;
+  }
+  .gmb-verify-page .gmb-verify-stack tbody tr {
+    display: block;
+    padding: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .gmb-verify-page .gmb-verify-stack tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .gmb-verify-page .gmb-verify-stack tbody th,
+  .gmb-verify-page .gmb-verify-stack tbody td {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    white-space: normal;
+  }
+  .gmb-verify-page .gmb-verify-stack tbody td {
+    margin-top: 6px;
+  }
+}

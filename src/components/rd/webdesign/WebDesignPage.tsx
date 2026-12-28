@@ -798,7 +798,7 @@ export function WebDesignPage() {
                     "tw:mt-6 tw:max-w-[56ch] tw:text-lg/[1.65] tw:text-[#b7c4dd]",
                   )}
                 >
-                  Based near us? See{" "}
+                  Looking for a local plan? See{" "}
                   <Link href="/services/delaware/web-design">
                     Delaware web design
                   </Link>{" "}
@@ -806,8 +806,16 @@ export function WebDesignPage() {
                   or our{" "}
                   <Link href="/services/dallas-fort-worth/web-design-agency">
                     Dallas–Fort Worth web design agency
+                  </Link>
+                  ,{" "}
+                  <Link href="/services/nyc/web-design">
+                    small business web design in NYC
                   </Link>{" "}
-                  page. Need a site for your trade? Browse the{" "}
+                  and{" "}
+                  <Link href="/services/florida/web-design">
+                    Florida web design
+                  </Link>{" "}
+                  pages. Need a site for your trade? Browse the{" "}
                   <Link href="/industries">industries we work with</Link>.
                 </p>
                 <Pill
@@ -970,9 +978,7 @@ export function WebDesignPage() {
                 <div>
                   <ul className="tw:grid tw:gap-3 tw:max-bslg:grid-cols-2 tw:max-bssm:grid-cols-1">
                     {CONTACT_TILES.map((t) => (
-                      <li
-                        key={t.small}
-                      >
+                      <li key={t.small}>
                         <a
                           href={t.href}
                           className="tw:flex tw:h-full tw:items-center tw:gap-3.5 tw:rounded-[20px] tw:bg-(--panel) tw:p-4 tw:transition tw:hover:-translate-y-0.5 tw:hover:bg-(--blue-soft)"

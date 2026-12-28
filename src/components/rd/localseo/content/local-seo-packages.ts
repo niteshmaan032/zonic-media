@@ -439,6 +439,30 @@ export const CONTENT: LocalSeoContent = {
         href: "/services/philadelphia/local-seo",
         icon: "pin",
       },
+      {
+        name: "New York Local SEO",
+        sub: "Borough by borough",
+        href: "/services/nyc/local-seo",
+        icon: "pin",
+      },
+      {
+        name: "Dallas–Fort Worth Local SEO",
+        sub: "Fort Worth, Dallas and suburbs",
+        href: "/services/dallas-fort-worth/local-seo-agency",
+        icon: "pin",
+      },
+      {
+        name: "Florida Local SEO",
+        sub: "Small towns and big metros",
+        href: "/services/florida/local-seo",
+        icon: "pin",
+      },
+      {
+        name: "Delaware Local SEO",
+        sub: "Three counties, one plan",
+        href: "/services/delaware/seo",
+        icon: "pin",
+      },
     ],
     other:
       "Need custom SEO packages for franchises or several brands? We scope those after the audit.",

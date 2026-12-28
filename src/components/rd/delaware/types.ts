@@ -4,6 +4,7 @@ import type {
   PhlLandingData,
 } from "@/app/components/PhlLocationLanding";
 import type { HubApp } from "@/components/rd/dfw-kit/hub";
+import type { GuideBlock, ReadingLinks } from "@/components/rd/dfw-kit/guide";
 import type { PricingCopy } from "@/components/rd/home/HomePricing";
 
 /* Data for the Delaware redesign drafts (22 Oct 2026). Same shape as the
@@ -116,6 +117,7 @@ export type DelawareFeature = {
     | "lsa"
     | "reviews"
     | "social"
+    | "phl-ai"
     | "hoods"
     | "funnel"
     | "pages"
@@ -261,6 +263,12 @@ export type DelawareExtras = {
       desc: string;
     }[];
   };
+  /** Answer sections (28 Dec 2026): the questions people have before they
+      hire, each placed after the services, after the feature rows ("band")
+      or before the FAQ. */
+  guides?: GuideBlock[];
+  /** Supporting articles and pages, linked under the FAQ. */
+  reading?: ReadingLinks;
   /** Chips on the last hero card when its stat isn't the industry count
       (Florida pages, 19 Nov 2026: county or town names). `more` adds the
       "+ more" chip; leave it off when the list is complete. */

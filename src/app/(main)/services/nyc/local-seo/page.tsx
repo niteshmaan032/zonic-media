@@ -25,6 +25,11 @@
  * brooklyn 590 (KD 11) · local seo manhattan 110 · seo agency new york
  * 3,600 (KD 41, secondary).
  *
+ * 28 Dec 2026 (approved location page plan): borough table, contractor
+ * section and proposal checklist added; Map Pack answer corrected (distance
+ * is measured from the address, pages don't extend it); reviews asked for in
+ * the customer's own words; "consultant" added in the about text.
+ *
  * NYC silo: digital-marketing is the hub (broad "digital marketing agency
  * nyc" terms) and links down to local-seo and web-design; the children link
  * back with narrow anchors.
@@ -40,6 +45,8 @@ import type {
 import type { HubApp } from "@/components/rd/dfw-kit/hub";
 import {
   buildBreadcrumbJsonLd,
+  buildOfferCatalog,
+  buildPlanOffers,
   SITE_URL,
 } from "@/shared/seoSchemas";
 import { FaMicrosoft } from "react-icons/fa";
@@ -69,7 +76,7 @@ const PAGE_PATH = "/services/nyc/local-seo";
 
 const TITLE = "Local SEO Services NYC | New York Local SEO Company";
 const DESCRIPTION =
-  "Local SEO services in NYC: Google Business Profile, reviews, citations and neighborhood pages that rank New York businesses in the Map Pack, borough by borough.";
+  "Local SEO services in NYC: Google Business Profile, reviews, citations and neighborhood pages for Manhattan, Brooklyn, Queens, the Bronx and Staten Island.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -139,13 +146,22 @@ const serviceJsonLd = {
     "@type": "BusinessAudience",
     name: "Local businesses across the five boroughs of New York City",
   },
+  offers: buildPlanOffers(PAGE_PATH),
+  hasOfferCatalog: buildOfferCatalog("NYC Local SEO Services", [
+    "Google Business Profile Optimization",
+    "Spam Listing Reporting",
+    "Service & Neighborhood Pages",
+    "Review Growth & Replies",
+    "Citations & Local Links",
+    "ZIP-Code Rank Tracking & Reporting",
+  ]),
 };
 
 const NycSeoFaqs = [
   {
     question: "What does a local SEO company do for NYC businesses?",
     answer:
-      "It gets you into the Google Map Pack for the searches your customers make nearby. We complete and update your Business Profile, report spam competitors, grow genuine reviews, fix your directory listings, write neighborhood pages and track rankings by ZIP code. You own every account we work in.",
+      "It helps you show up in the Google Map Pack and normal results when customers search nearby. We complete and update your Business Profile, report spam competitors, ask for genuine reviews, fix your directory listings, improve your service pages and track rankings by ZIP code. You own every account we work in.",
   },
   {
     question: "How fast can local SEO get results in New York City?",
@@ -155,17 +171,32 @@ const NycSeoFaqs = [
   {
     question: "How much are local SEO services in NYC?",
     answer:
-      "Local SEO starts at $297 a month, with $950 and $1,500 plans for busier categories, all on month-to-month terms. Which one fits depends on how crowded your category and neighborhoods are, and the free audit shows that before you choose.",
+      "Local SEO starts at $297 a month, with $950 and $1,500 plans for busier categories, all on month-to-month terms. Three things change which one fits: how many locations you have, how crowded your category is nearby and what state your profile is in. The free audit checks all three before you choose.",
   },
   {
     question: "How do I get my business into the Google Map Pack in NYC?",
     answer:
-      "Google ranks local results on relevance, distance and prominence, and you can’t pay for a better spot. So we sharpen relevance with the right categories and services, cover distance with neighborhood pages, and build prominence with reviews, local links and accurate listings.",
+      "Google uses relevance, distance and prominence, and you can’t pay for a better spot. Distance is fixed: it is measured from your address. We work on the other two, with the right categories and services, honest reviews, local links and accurate listings. Outside your area, pages and ads do the job instead.",
   },
   {
-    question: "Can one business rank in more than one borough?",
+    question: "Can a Queens contractor show up on the map in Manhattan?",
     answer:
-      "In organic results, yes: give each borough you serve its own strong page. The Map Pack favors businesses close to the searcher, so a Queens address won’t top Manhattan searches by itself. We win Maps near your location first, then widen your reach with pages, reviews and service areas.",
+      "Sometimes, but do not plan on it. The Map Pack favors businesses close to the searcher, so your listing is strongest near your verified address. A useful Manhattan page can still rank in the normal results, and search ads can cover the borough while that page builds.",
+  },
+  {
+    question: "Do I need a separate page for each borough?",
+    answer:
+      "Only for boroughs where you really work and can show jobs, photos or details that differ. One page copied five times with the borough name swapped can break Google’s spam policies. A single strong service page usually does more than five thin ones.",
+  },
+  {
+    question: "Can I use a virtual office in Manhattan to rank there?",
+    answer:
+      "No. Google does not allow a virtual office unless your own staff work there during your stated opening hours, and it can get the profile suspended. Use your real address, or hide it and list service areas if customers don’t come to you.",
+  },
+  {
+    question: "Does my business name on Google have to match my license?",
+    answer:
+      "The city does not let a home improvement contractor trade under a name other than the licensed one, and Google wants the real name too, with no extra keywords. Matching both is safest. Ask your lawyer if you use more than one name.",
   },
   {
     question: "Can you get fake listings that outrank me removed?",
@@ -222,7 +253,7 @@ const data: DelawareData = {
     eyebrow: "",
     h1Start: "NYC Local SEO Company",
     h1Highlight: "Ranking New York Businesses on Google Maps",
-    sub: "We put New York businesses in the Map Pack with a complete Google profile, spam competitors reported, steady reviews and neighborhood pages that rank from Astoria and the Upper West Side to Park Slope. Every result is tracked by ZIP code.",
+    sub: "We help New York businesses show up in the Map Pack with a complete Google profile, fake competitors reported and steady reviews. Where you have work to show, from Astoria and the Upper West Side to Park Slope, neighborhood pages bring in searches from the normal results too.",
     media: {
       src: "/images/geo/nyc-local-seo/nyc-local-seo-storefront-owner.webp",
       alt: "New York storefront owner checking local search visibility on a phone",
@@ -268,9 +299,9 @@ const data: DelawareData = {
         them.
       </>,
       <>
-        A dedicated strategist works on your profile every week and reports
-        calls and rankings by ZIP code each month. Need leads before rankings
-        land? Our{" "}
+        Looking for a local SEO consultant? New York owners get the advice and
+        the work together here: weekly profile updates, then a monthly report on
+        calls and rankings by ZIP code. Need leads before rankings land? Our{" "}
         <Link
           href="/services/nyc/digital-marketing"
           className="phl-inline-link"
@@ -326,9 +357,9 @@ const data: DelawareData = {
         tone: "blue",
         icon: <FiFileText aria-hidden="true" />,
         title: "Neighborhood Service Pages",
-        desc: "A genuinely useful page for each area and service, written the way locals search for it.",
+        desc: "A useful page for each main service, plus neighborhood pages where you have real jobs, photos or details to show.",
         points: [
-          "One page per neighborhood",
+          "Built only where you work",
           "Local photos and proof",
           "Linked from your profile",
         ],
@@ -339,7 +370,7 @@ const data: DelawareData = {
         tone: "gold",
         icon: <FiStar aria-hidden="true" />,
         title: "Review Growth & Replies",
-        desc: "A steady stream of genuine reviews that mention the service and the neighborhood, with replies drafted for you.",
+        desc: "Every customer asked for an honest review, in their own words, with replies drafted for you.",
         points: [
           "Requests sent by text",
           "Replies within a day",
@@ -435,13 +466,13 @@ const data: DelawareData = {
       {
         tag: "Monthly",
         title: "Grow Reviews and Links",
-        desc: "Review requests, new neighborhood pages and local links each month, plus fresh posts on your profile every week.",
+        desc: "Review requests, better service pages and local links each month, plus fresh posts on your profile every week.",
         chips: ["Reviews", "Local links", "Profile posts"],
       },
       {
         tag: "Ongoing",
-        title: "Win the Next Neighborhood",
-        desc: "Once one area holds the top three, the plan extends to the next neighborhood and borough.",
+        title: "Add the Next Neighborhood",
+        desc: "Once your home area is steady, we add a page, or ads, for the next neighborhood where you already have customers.",
         chips: ["Next borough", "ZIP tracking", "Monthly report"],
       },
     ],
@@ -503,7 +534,7 @@ const data: DelawareData = {
     banner: {
       eyebrow: "",
       h3: "Check Where You Rank Across NYC",
-      p: "We grid-check your Map Pack position across your neighborhoods, review your profile and the spam around you, then show the quickest path into the top three. No cost, no obligation.",
+      p: "We grid-check your Map Pack position across your neighborhoods, review your profile and the spam around you, then show what to fix first. No cost, no obligation.",
       checks: [
         "ZIP-level ranking map",
         "Spam listings flagged",
@@ -530,7 +561,7 @@ const data: DelawareData = {
     coreSub: "",
     coreCta: "",
     nodes: [],
-    chipsLabel: "Industries we rank on Google Maps",
+    chipsLabel: "Local SEO for New York businesses in",
     chips: [
       "Home Services",
       "Dentists & Doctors",
@@ -555,7 +586,7 @@ const data: DelawareData = {
   form: {
     eyebrow: "",
     h2: "Request a Free NYC Local SEO Audit",
-    lead: "Share your services and service area, and we’ll send a ranking audit by ZIP code with a plan to reach the top three.",
+    lead: "Share your services and service area, and we’ll send a ranking audit by ZIP code with a list of what to fix first.",
     formType: "nyc-local-seo",
     badge: "Free Audit",
     title: "Get Your Free NYC Rankings Audit",
@@ -572,6 +603,146 @@ const data: DelawareData = {
 
 const extras: DelawareExtras = {
   kind: "nyc-seo",
+  guides: [
+    {
+      id: "boroughs",
+      at: "services",
+      layout: "table",
+      h2: "Local SEO by Borough: Manhattan, Brooklyn, Queens, the Bronx, Staten Island",
+      lead: "Start with the streets around your verified address, not the whole city. After that, each borough asks for something a little different.",
+      head: ["Borough", "What to know", "Where we start"],
+      rows: [
+        [
+          "Manhattan",
+          "Many businesses compete within a few blocks, so Google can fill the map without looking far.",
+          "A grid check around your address, then categories and services. Neighborhood pages come after that.",
+        ],
+        [
+          "Brooklyn",
+          "Williamsburg and Bay Ridge are both Brooklyn, but far enough apart to show different map results.",
+          "The side you’re based in, with photos of real jobs or products from there.",
+        ],
+        [
+          "Queens",
+          "Astoria, Flushing and Jamaica each have their own shops, trades and searches.",
+          "One strong page for your main service, then an area page wherever crews already have finished jobs.",
+        ],
+        [
+          "The Bronx",
+          "Riverdale, Fordham and Hunts Point are very different places, so one message won’t suit all three.",
+          "The part you’re based in, with correct hours, an answered phone and a full service list.",
+        ],
+        [
+          "Staten Island",
+          "It sits across the water from the other boroughs, so an off-island address is usually far from the searcher.",
+          "A complete profile for island businesses. For everyone else, one good page and ads.",
+        ],
+      ],
+    },
+    {
+      id: "contractors",
+      at: "band",
+      layout: "cards",
+      h2: "Local SEO for NYC Contractors and Home Services",
+      lead: (
+        <>
+          Plumbers, electricians, roofers and remodelers often have no
+          storefront, so the profile has to be set up differently. It’s the part
+          of{" "}
+          <Link href="/services/seo-for-contractors">SEO for contractors</Link>{" "}
+          that goes wrong most easily.
+        </>
+      ),
+      cards: [
+        {
+          title: "Hide a home address",
+          body: (
+            <>
+              If customers don’t come to you, Google asks you to remove the
+              address and list the areas you serve instead, up to{" "}
+              <a href="https://support.google.com/business/answer/9157481?hl=en">
+                20 service areas
+              </a>
+              . Those areas inform customers. They don’t move you up the map.
+            </>
+          ),
+        },
+        {
+          title: "Use your licensed name",
+          body: (
+            <>
+              A home improvement contractor can’t trade under another name in
+              the city, and its{" "}
+              <a href="https://www.nyc.gov/assets/dca/downloads/pdf/businesses/DCAInspectionChecklist_HomeImprovement.pdf">
+                home improvement checklist
+              </a>{" "}
+              also calls for the license number in advertising. We match both on
+              your profile and website. Confirm the wording with your lawyer.
+            </>
+          ),
+        },
+        {
+          title: "Get ready before heat season",
+          body: (
+            <>
+              Building owners must provide heat from{" "}
+              <a href="https://www.nyc.gov/site/hpd/services-and-information/heat-and-hot-water-information.page">
+                October 1 to May 31
+              </a>
+              . Heating and plumbing companies should have boiler and no-heat
+              pages live by the end of summer, not in the first cold week.
+            </>
+          ),
+        },
+      ],
+    },
+    {
+      id: "proposal",
+      at: "faq",
+      layout: "list",
+      h2: "How to Check a Local SEO Proposal",
+      lead: "You don’t need to know SEO to spot a bad offer. Whether it comes from a consultant or an agency, read it against this list before you sign.",
+      more: [
+        <>
+          Affordable local SEO can still be good work if the scope is narrow and
+          every task is shown to you. Compare any quote with{" "}
+          <Link href="/services/local-seo-packages">
+            what our local SEO packages include
+          </Link>
+          .
+        </>,
+      ],
+      listTitle: "Say no if the proposal",
+      points: [
+        "Guarantees a fixed spot on Google Maps",
+        "Suggests a rented or virtual address",
+        "Adds keywords or a borough to your business name",
+        "Sells one page copied for all five boroughs",
+        "Keeps your Google profile in the agency’s account",
+      ],
+    },
+  ],
+  reading: {
+    title: "Related help for New York businesses",
+    items: [
+      {
+        href: "/services/industry/local-seo-services-for-hvac",
+        label: "SEO for heating and cooling companies",
+      },
+      {
+        href: "/services/industry/seo-services-for-plumber",
+        label: "SEO for plumbing companies",
+      },
+      {
+        href: "/services/industry/local-seo-for-general-contractors",
+        label: "SEO for general contractors",
+      },
+      {
+        href: "/services/nyc/web-design",
+        label: "A new website for your New York business",
+      },
+    ],
+  },
   aboutTitle: ["Map Pack Results", "Change Every", "Few Blocks."],
   aboutPhoto: {
     src: "/images/nyc/nyc-local-seo-company-dashboard.webp",
@@ -580,8 +751,8 @@ const extras: DelawareExtras = {
     position: "50% 0%",
   },
   aboutCard: {
-    kicker: "Where we rank you",
-    title: "Top 3 across the boroughs",
+    kicker: "Neighborhoods we cover",
+    title: "All five boroughs, planned apart",
     points: [
       "Manhattan, Midtown to Harlem",
       "Brooklyn, Williamsburg to Bay Ridge",
@@ -593,17 +764,17 @@ const extras: DelawareExtras = {
   pillars: ["#be123c", "#d1fae5", "#ede9fe", "#164e63"],
   features: {
     h2: "Local SEO in NYC: What Puts You in the Map Pack",
-    lead: "Reach past your own block, categories chosen against rivals and markup Google can read.",
+    lead: "A clear map of your reach, categories chosen against rivals and markup Google can read.",
     items: [
       {
         label: "Proximity",
-        title: "Stretch Your Reach Past Your Block",
-        body: "Google leans toward the business nearest each searcher, so many NYC shops rank only on their own street. We build the relevance and review strength that widens your top-three reach, block by block.",
+        title: "See Where Your Map Reach Ends",
+        body: "Google leans toward the business nearest each searcher, so every shop has a point where its map results fade. We find that edge on a grid, strengthen the profile and reviews that count inside it, and use pages or ads for the streets beyond.",
         points: [
           { t: "Grid rank checks", d: "Positions mapped across the area." },
-          { t: "Local relevance", d: "Content tied to each neighborhood." },
-          { t: "Review strength", d: "More recent reviews than rivals." },
-          { t: "Reach tracking", d: "Coverage growth, month by month." },
+          { t: "Local relevance", d: "Services and details kept complete." },
+          { t: "Review strength", d: "Recent, honest and answered." },
+          { t: "Reach tracking", d: "The same grid checked each month." },
         ],
         href: "#de-contact",
         link: "Check my coverage",

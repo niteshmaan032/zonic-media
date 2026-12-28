@@ -181,10 +181,12 @@ export const BLOG_SEO_OVERRIDES: Record<string, BlogSeoOverride> = {
     description:
       "How long Google Business Profile reinstatement takes in 2026 by suspension type: typical timelines, what causes delays, and when to escalate.",
   },
+  // 28 Dec 2026: ranks about 10 for "gbp reinstatement" with no clicks, so the
+  // title now starts with that phrase and the description names the answers.
   "after-gbp-reinstatement-request": {
-    title: "GBP Reinstatement Request Submitted: What Happens Next?",
+    title: "GBP Reinstatement: What Happens After You Submit It?",
     description:
-      "What happens after you submit a Google Business Profile reinstatement request: the review stages, typical wait times, and what to do while you wait.",
+      "Submitted a GBP reinstatement request? See what each appeal status means, how long Google takes, what to avoid while you wait and what to do if it's denied.",
   },
   "what-happens-after-you-submit-a-gbp-reinstatement-request": {
     title: "How to Write a GBP Reinstatement Appeal That Gets Approved",

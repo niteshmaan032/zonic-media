@@ -258,7 +258,7 @@ export const STEPS = {
 
 export const CITIES = {
   title: "SEO Services Near You, City by City",
-  lead: "Local teams for the markets we know best, and the same playbook for businesses anywhere in the US.",
+  lead: "Local plans for these markets, and the same playbook for businesses anywhere else.",
   items: [
     {
       name: "Delaware SEO",
@@ -276,12 +276,32 @@ export const CITIES = {
       sub: "All five boroughs",
     },
     {
+      name: "Dallas–Fort Worth Local SEO",
+      href: "/services/dallas-fort-worth/local-seo-agency",
+      sub: "Fort Worth · Dallas · Arlington",
+    },
+    {
+      name: "Florida SEO",
+      href: "/services/florida/local-seo",
+      sub: "Statewide, metro by metro",
+    },
+    {
+      name: "Orlando SEO",
+      href: "/services/orlando/digital-marketing",
+      sub: "Winter Park · Lake Nona",
+    },
+    {
+      name: "Fort Lauderdale SEO",
+      href: "/services/fort-lauderdale/digital-marketing",
+      sub: "Broward County",
+    },
+    {
       name: "Small Business Local SEO",
       href: "/services/local-seo-for-small-business",
-      sub: "Any town in the US",
+      sub: "Any town or city",
     },
   ],
-  other: "Somewhere else? We run SEO for businesses in all 50 states.",
+  other: "Somewhere else? We work remotely with businesses wherever they are.",
 };
 
 export const REVIEWS = {
