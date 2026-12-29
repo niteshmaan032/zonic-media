@@ -40,6 +40,7 @@ import {
   FAQ,
   HERO,
   HIRE,
+  MOVE,
   PAGE_URL,
   PLAYS,
   PRICING,
@@ -48,6 +49,7 @@ import {
   REVIEW,
   REVIEW_ID,
   REVIEWS,
+  RHYTHM,
   SERVICES,
   TRADES,
   WHAT,
@@ -58,6 +60,8 @@ import {
   CompareTable,
   HealthCheck,
   HeroBento,
+  MoveTable,
+  RhythmTable,
   SERVICE_ICONS,
   STEP_MINIS,
   SerpMock,
@@ -75,8 +79,9 @@ import {
    no section reveals, the 26 Nov readable-text floor, phone and email
    only beside the form.
 
-   Order: hero → what LSA is → management services → what changed in
-   2026 → LSA vs Google Ads vs Business Profile → trades and badge checks
+   Order: hero → what LSA is → management services → who does what each
+   month → what changed in 2026 → what moves into Google Ads (both 29 Dec
+   2026) → LSA vs Google Ads vs Business Profile → trades and badge checks
    → HVAC, plumbing and roofing → questions to ask an LSA agency (both
    16 Dec 2026) → launch steps → ranking
    factors → Google reviews → pricing
@@ -147,7 +152,9 @@ function SectionCta({
       </Pill>
       {call ? <CallPill /> : null}
       {note ? (
-        <p className="tw:max-w-[36ch] tw:text-[16px]/[1.5] tw:text-(--text)">{note}</p>
+        <p className="tw:max-w-[36ch] tw:text-[16px]/[1.5] tw:text-(--text)">
+          {note}
+        </p>
       ) : null}
     </div>
   );
@@ -223,12 +230,17 @@ export function LsaPage() {
                 <Strip id="lsa-what-h" className="tw:text-balance">
                   {WHAT.title}
                 </Strip>
-                <p className={cx(LEAD, "tw:mt-6 tw:max-w-[60ch]")}>{WHAT.answer}</p>
+                <p className={cx(LEAD, "tw:mt-6 tw:max-w-[60ch]")}>
+                  {WHAT.answer}
+                </p>
                 <ul className="tw:mt-8 tw:grid tw:divide-y tw:divide-(--line) tw:border-y tw:border-(--line)">
                   {WHAT.facts.map((f, i) => {
                     const Icon = FACT_ICONS[i];
                     return (
-                      <li key={f.title} className="tw:flex tw:items-start tw:gap-4 tw:py-5">
+                      <li
+                        key={f.title}
+                        className="tw:flex tw:items-start tw:gap-4 tw:py-5"
+                      >
                         <span
                           className="tw:grid tw:size-11 tw:flex-none tw:place-items-center tw:rounded-[14px] tw:bg-(--blue-soft) tw:text-(--blue)"
                           aria-hidden="true"
@@ -237,7 +249,9 @@ export function LsaPage() {
                         </span>
                         <span>
                           <h3 className="tw:text-[19px]/[1.3]">{f.title}</h3>
-                          <p className="tw:mt-1.5 tw:text-[16.5px]/[1.6] tw:text-(--text)">{f.body}</p>
+                          <p className="tw:mt-1.5 tw:text-[16.5px]/[1.6] tw:text-(--text)">
+                            {f.body}
+                          </p>
                         </span>
                       </li>
                     );
@@ -288,15 +302,23 @@ export function LsaPage() {
                       >
                         <Icon />
                       </span>
-                      <span className="tw:text-[15px] tw:font-semibold tw:text-(--muted)" aria-hidden="true">
+                      <span
+                        className="tw:text-[15px] tw:font-semibold tw:text-(--muted)"
+                        aria-hidden="true"
+                      >
                         {String(i + 1).padStart(2, "0")}
                       </span>
                     </span>
                     <h3 className="tw:mt-6 tw:text-[21px]/[1.25]">{s.title}</h3>
-                    <p className="tw:mt-3 tw:mb-5 tw:text-[16.5px]/[1.6] tw:text-(--text)">{s.desc}</p>
+                    <p className="tw:mt-3 tw:mb-5 tw:text-[16.5px]/[1.6] tw:text-(--text)">
+                      {s.desc}
+                    </p>
                     <ul className="tw:mt-auto tw:grid tw:gap-2 tw:border-t tw:border-(--line) tw:pt-5">
                       {s.points.map((pt) => (
-                        <li key={pt} className="tw:flex tw:items-center tw:gap-2.5 tw:text-[16px] tw:text-(--ink-2)">
+                        <li
+                          key={pt}
+                          className="tw:flex tw:items-center tw:gap-2.5 tw:text-[16px] tw:text-(--ink-2)"
+                        >
                           <FiCheck
                             aria-hidden="true"
                             className="tw:size-5 tw:flex-none tw:rounded-full tw:bg-(--green-soft) tw:p-1 tw:text-(--green) tw:[stroke-width:3]"
@@ -312,8 +334,34 @@ export function LsaPage() {
           </Wrap>
         </Section>
 
+        {/* ============================================ MONTHLY WORK, WHO DOES WHAT */}
+        <Section labelledBy="lsa-month-h" tone="white">
+          <Wrap>
+            <RowHead align="start">
+              <div className="tw:min-w-0 tw:max-w-[780px] tw:flex-[1_1_560px]">
+                <Strip id="lsa-month-h" className="tw:text-balance">
+                  {RHYTHM.title}
+                </Strip>
+              </div>
+              <p
+                className={cx(
+                  LEAD,
+                  "tw:max-w-[440px] tw:flex-[0_1_440px] tw:bslg:pt-2",
+                )}
+              >
+                {RHYTHM.lead}
+              </p>
+            </RowHead>
+            <RhythmTable />
+            <p className="tw:mt-6 tw:text-[16.5px]/[1.6] tw:text-(--text)">
+              {RHYTHM.note}
+            </p>
+            <SectionCta label={RHYTHM.cta.label} />
+          </Wrap>
+        </Section>
+
         {/* ===================================================== 2026 CHANGES */}
-        <Section labelledBy="lsa-new-h" tone="white">
+        <Section labelledBy="lsa-new-h">
           <Wrap>
             <RowHead align="start">
               <div className="tw:min-w-0 tw:max-w-[760px] tw:flex-[1_1_560px]">
@@ -321,12 +369,17 @@ export function LsaPage() {
                   {CHANGES.title}
                 </Strip>
               </div>
-              <p className={cx(LEAD, "tw:max-w-[440px] tw:flex-[0_1_440px] tw:bslg:pt-2")}>
+              <p
+                className={cx(
+                  LEAD,
+                  "tw:max-w-[440px] tw:flex-[0_1_440px] tw:bslg:pt-2",
+                )}
+              >
                 {CHANGES.lead}
               </p>
             </RowHead>
             <ChangeRail />
-            <p className="tw:mt-6 tw:flex tw:items-start tw:gap-3 tw:rounded-[22px] tw:bg-(--blue-soft) tw:px-6 tw:py-4 tw:text-[16.5px]/[1.6] tw:font-medium tw:text-(--ink)">
+            <p className="tw:mt-6 tw:flex tw:items-start tw:gap-3 tw:rounded-[22px] tw:bg-white tw:px-6 tw:py-4 tw:text-[16.5px]/[1.6] tw:font-medium tw:text-(--ink)">
               <FiCheck
                 aria-hidden="true"
                 className="tw:mt-1 tw:size-5 tw:flex-none tw:text-(--blue) tw:[stroke-width:3]"
@@ -351,7 +404,37 @@ export function LsaPage() {
                 </span>
               ))}
             </p>
-            <SectionCta label={CHANGES.cta.label} note={CHANGES.cta.note} tone="blue" />
+            <SectionCta
+              label={CHANGES.cta.label}
+              note={CHANGES.cta.note}
+              tone="blue"
+            />
+          </Wrap>
+        </Section>
+
+        {/* ============================================ MOVE INTO GOOGLE ADS */}
+        <Section labelledBy="lsa-move-h" tone="white">
+          <Wrap>
+            <RowHead align="start">
+              <div className="tw:min-w-0 tw:max-w-[780px] tw:flex-[1_1_560px]">
+                <Strip id="lsa-move-h" className="tw:text-balance">
+                  {MOVE.title}
+                </Strip>
+              </div>
+              <p
+                className={cx(
+                  LEAD,
+                  "tw:max-w-[440px] tw:flex-[0_1_440px] tw:bslg:pt-2",
+                )}
+              >
+                {MOVE.lead}
+              </p>
+            </RowHead>
+            <MoveTable />
+            <p className="tw:mt-6 tw:text-[16.5px]/[1.6] tw:text-(--text)">
+              {MOVE.note}
+            </p>
+            <SectionCta label={MOVE.cta} call />
           </Wrap>
         </Section>
 
@@ -364,12 +447,22 @@ export function LsaPage() {
                   {COMPARE.title}
                 </Strip>
               </div>
-              <p className={cx(LEAD, "tw:max-w-[440px] tw:flex-[0_1_440px] tw:bslg:pt-2")}>
+              <p
+                className={cx(
+                  LEAD,
+                  "tw:max-w-[440px] tw:flex-[0_1_440px] tw:bslg:pt-2",
+                )}
+              >
                 {COMPARE.lead}
               </p>
             </RowHead>
             <CompareTable />
-            <p className={cx("tw:mt-6 tw:max-w-[900px] tw:text-[16.5px]/[1.65] tw:text-(--text)", LINKS)}>
+            <p
+              className={cx(
+                "tw:mt-6 tw:max-w-[900px] tw:text-[16.5px]/[1.65] tw:text-(--text)",
+                LINKS,
+              )}
+            >
               <RichText value={COMPARE.note} />
             </p>
             <div className="tw:mt-8 tw:flex tw:flex-wrap tw:items-center tw:justify-between tw:gap-x-10 tw:gap-y-5 tw:rounded-[28px] tw:bg-white tw:px-8 tw:py-7 tw:max-bssm:rounded-3xl tw:max-bssm:px-5 tw:max-bssm:py-6">
@@ -427,7 +520,9 @@ export function LsaPage() {
               <div className="tw:rounded-[32px] tw:bg-(--panel) tw:p-8 tw:max-bssm:rounded-3xl tw:max-bssm:p-6">
                 <span className="tw:flex tw:items-center tw:gap-3">
                   <VerifiedMark className="tw:size-10 tw:flex-none" />
-                  <h3 className="tw:text-[21px]/[1.3]">{TRADES.checks.title}</h3>
+                  <h3 className="tw:text-[21px]/[1.3]">
+                    {TRADES.checks.title}
+                  </h3>
                 </span>
                 <CheckList items={TRADES.checks.items} />
                 <p className="tw:mt-6 tw:border-t tw:border-(--line) tw:pt-5 tw:text-[15px]/[1.6] tw:text-(--text)">
@@ -452,7 +547,12 @@ export function LsaPage() {
                   {PLAYS.title}
                 </Strip>
               </div>
-              <p className={cx(LEAD, "tw:max-w-[440px] tw:flex-[0_1_440px] tw:bslg:pt-2")}>
+              <p
+                className={cx(
+                  LEAD,
+                  "tw:max-w-[440px] tw:flex-[0_1_440px] tw:bslg:pt-2",
+                )}
+              >
                 {PLAYS.lead}
               </p>
             </RowHead>
@@ -464,7 +564,9 @@ export function LsaPage() {
                 >
                   <TradeListing trade={p.trade} meta={p.meta} tone={p.tone} />
                   <h3 className="tw:mt-6 tw:text-[21px]/[1.25]">{p.title}</h3>
-                  <p className="tw:mt-3 tw:text-[16.5px]/[1.6] tw:text-(--text)">{p.body}</p>
+                  <p className="tw:mt-3 tw:text-[16.5px]/[1.6] tw:text-(--text)">
+                    {p.body}
+                  </p>
                   <p className="tw:mt-5 tw:text-[13px] tw:font-semibold tw:tracking-[0.14em] tw:text-(--muted) tw:uppercase">
                     Job types we set up
                   </p>
@@ -553,8 +655,12 @@ export function LsaPage() {
                           {st.tag}
                         </span>
                       </span>
-                      <h3 className="tw:mt-5 tw:text-[22px]/[1.25]">{st.title}</h3>
-                      <p className="tw:mt-2.5 tw:text-[16.5px]/[1.6] tw:text-(--text)">{st.body}</p>
+                      <h3 className="tw:mt-5 tw:text-[22px]/[1.25]">
+                        {st.title}
+                      </h3>
+                      <p className="tw:mt-2.5 tw:text-[16.5px]/[1.6] tw:text-(--text)">
+                        {st.body}
+                      </p>
                     </div>
                     <Mini />
                   </li>
@@ -575,10 +681,15 @@ export function LsaPage() {
                 <Strip id="lsa-rank-h" className="tw:text-balance">
                   {RANKING.title}
                 </Strip>
-                <p className={cx(LEAD, "tw:mt-5 tw:max-w-[60ch]")}>{RANKING.lead}</p>
+                <p className={cx(LEAD, "tw:mt-5 tw:max-w-[60ch]")}>
+                  {RANKING.lead}
+                </p>
                 <ol className="tw:mt-7 tw:grid tw:gap-4">
                   {RANKING.factors.map((f, i) => (
-                    <li key={f.title} className="tw:grid tw:grid-cols-[36px_minmax(0,1fr)] tw:gap-4">
+                    <li
+                      key={f.title}
+                      className="tw:grid tw:grid-cols-[36px_minmax(0,1fr)] tw:gap-4"
+                    >
                       <span
                         className="tw:grid tw:size-9 tw:place-items-center tw:rounded-full tw:border-[1.5px] tw:border-(--line) tw:text-[15px] tw:font-semibold tw:text-(--blue)"
                         aria-hidden="true"
@@ -587,7 +698,9 @@ export function LsaPage() {
                       </span>
                       <span>
                         <h3 className="tw:text-[19px]/[1.3]">{f.title}</h3>
-                        <p className="tw:mt-1 tw:text-[16.5px]/[1.6] tw:text-(--text)">{f.body}</p>
+                        <p className="tw:mt-1 tw:text-[16.5px]/[1.6] tw:text-(--text)">
+                          {f.body}
+                        </p>
                       </span>
                     </li>
                   ))}
@@ -671,7 +784,12 @@ export function LsaPage() {
                 {FAQ.cta}
               </p>
               <CallPill />
-              <Pill href={SITE_CONTACT.emailHref} tone="outline" size="md" fullOnPhone>
+              <Pill
+                href={SITE_CONTACT.emailHref}
+                tone="outline"
+                size="md"
+                fullOnPhone
+              >
                 <FiMail aria-hidden="true" /> Email Our Team
               </Pill>
             </div>
@@ -679,17 +797,28 @@ export function LsaPage() {
         </Section>
 
         {/* ===================================================== FREE REVIEW */}
-        <Section id={REVIEW_ID} labelledBy="lsa-review-h" className="tw:scroll-mt-24">
+        <Section
+          id={REVIEW_ID}
+          labelledBy="lsa-review-h"
+          className="tw:scroll-mt-24"
+        >
           <Wrap flushOnPhone>
             <div className="tw:grid tw:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] tw:items-start tw:gap-12 tw:rounded-[48px] tw:bg-white tw:px-12 tw:py-14 tw:max-bslg:grid-cols-1 tw:max-bslg:gap-10 tw:max-bslg:px-10 tw:max-bssm:rounded-[28px] tw:max-bssm:px-4 tw:max-bssm:py-10">
               <div>
-                <Strip id="lsa-review-h" size="card" className="tw:text-balance">
+                <Strip
+                  id="lsa-review-h"
+                  size="card"
+                  className="tw:text-balance"
+                >
                   {REVIEW.title}
                 </Strip>
                 <p className={cx(LEAD, "tw:mt-5")}>{REVIEW.lead}</p>
                 <ul className="tw:mt-7 tw:grid tw:grid-cols-2 tw:gap-x-6 tw:gap-y-3 tw:max-bssm:grid-cols-1">
                   {REVIEW.points.map((t) => (
-                    <li key={t} className="tw:flex tw:items-center tw:gap-3 tw:text-[16px]/[1.35] tw:text-(--ink-2)">
+                    <li
+                      key={t}
+                      className="tw:flex tw:items-center tw:gap-3 tw:text-[16px]/[1.35] tw:text-(--ink-2)"
+                    >
                       <FiCheck
                         aria-hidden="true"
                         className="tw:size-6 tw:flex-none tw:rounded-full tw:bg-(--green-soft) tw:p-[5px] tw:text-(--green) tw:[stroke-width:3]"
@@ -715,7 +844,9 @@ export function LsaPage() {
                           {t.icon}
                         </span>
                         <span className="tw:min-w-0">
-                          <small className="tw:block tw:text-[13.5px] tw:text-(--muted)">{t.small}</small>
+                          <small className="tw:block tw:text-[13.5px] tw:text-(--muted)">
+                            {t.small}
+                          </small>
                           <strong className="tw:mt-0.5 tw:block tw:text-[16px]/[1.4] tw:font-medium tw:break-words tw:text-(--ink)">
                             {t.strong}
                           </strong>

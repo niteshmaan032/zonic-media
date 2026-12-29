@@ -81,7 +81,8 @@ type ServiceOptions = {
   /** e.g. "Digital Marketing", "Local SEO", "Web Design". */
   serviceType?: string;
   /** State name, "United States" (default), or explicit type+name. */
-  areaServed?: string | { type: "State" | "Country" | "City"; name: string };
+  /** Leave out for the United States; null for no place at all. */
+  areaServed?: string | { type: "State" | "Country" | "City"; name: string } | null;
 };
 
 /**
@@ -98,7 +99,9 @@ export function buildServiceJsonLd({
 }: ServiceOptions) {
   const url = pageUrl.startsWith("http") ? pageUrl : `${SITE_URL}${pageUrl}`;
   const area =
-    typeof areaServed === "string"
+    areaServed === null
+      ? undefined
+      : typeof areaServed === "string"
       ? areaServed === "United States"
         ? { "@type": "Country", name: "United States" }
         : { "@type": "State", name: areaServed }
@@ -113,7 +116,7 @@ export function buildServiceJsonLd({
     description,
     url,
     ...(serviceType ? { serviceType } : {}),
-    areaServed: area,
+    ...(area ? { areaServed: area } : {}),
     provider: {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,

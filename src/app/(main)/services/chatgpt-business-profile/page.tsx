@@ -10,10 +10,10 @@ import type { Metadata } from "next";
 import { ChatgptBusinessPage } from "@/components/rd/chatgpt/ChatgptBusinessPage";
 import {
   FAQ,
-  HOWTO,
   META,
   PAGE_URL,
   SERVICE_NAME,
+  STEPS,
   UPDATED,
   plain,
 } from "@/components/rd/chatgpt/content";
@@ -70,7 +70,6 @@ const SCHEMA = [
       url: SITE_URL,
       telephone: "+1-302-726-9736",
     },
-    areaServed: { "@type": "Country", name: "United States" },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: SERVICE_NAME,
@@ -103,13 +102,13 @@ const SCHEMA = [
   {
     "@context": "https://schema.org",
     "@type": "HowTo",
-    name: HOWTO.name,
+    name: STEPS.title,
     url,
-    step: HOWTO.steps.map((s, i) => ({
+    step: STEPS.items.map((s, i) => ({
       "@type": "HowToStep",
       position: i + 1,
-      name: s.name,
-      text: s.text,
+      name: s.title,
+      text: plain(s.body),
     })),
   },
   {

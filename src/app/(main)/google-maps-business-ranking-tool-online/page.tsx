@@ -4,7 +4,6 @@ import { Metadata } from "next";
 import {
   FiArrowRight,
   FiBarChart2,
-  FiAward,
   FiCamera,
   FiCheck,
   FiClock,
@@ -17,7 +16,6 @@ import {
   FiPieChart,
   FiSearch,
   FiStar,
-  FiTarget,
   FiTrendingUp,
   FiUser,
   FiX,
@@ -26,7 +24,6 @@ import {
 import "@/app/style/rankChecker.css";
 
 import Footer from "@/app/components/Footer";
-import ClutchWidget from "@/app/components/ClutchWidget";
 import LenisIframeGuard from "@/app/components/LenisIframeGuard";
 import {
   AnimOnView,
@@ -48,8 +45,7 @@ import { SITE_URL, buildBreadcrumbJsonLd } from "@/shared/seoSchemas";
      · "google maps ranking tool" (90) / "google business rank checker"
 
    /local-seo-google-business-optimization owns "how to rank in the Map Pack".
-   The ranking-factors block here is the short version from the design file;
-   link UP to the hub for the full treatment.
+   No ranking-factors block here (removed 29 Dec 2026); link UP to the hub.
 
    THE WIDGET (since 12 Oct 2026) is the Local Marketing Reports
    (BrightLocal) lead-gen widget c6bf81ed…: the visitor types a business
@@ -57,7 +53,7 @@ import { SITE_URL, buildBreadcrumbJsonLd } from "@/shared/seoSchemas";
    report (search rankings, listings, reviews, on-site SEO, social). It is
    mounted by LeadGenWidget. Copy about the widget must describe that —
    the geo-grid sections below are general education, not the widget's
-   output. The old myservice.report iframe is commented out in the hero.
+   output, and must say so. The old myservice.report iframe is commented out in the hero.
 
    DESIGN: colours and type come from the hero of the supplied design file
    (zonic-google-business-rank-checker.html): Manrope 800 headings, Inter
@@ -187,7 +183,7 @@ const readCards = [
 
 /* Distance demo: five plumbers, four searcher positions. `at` is each
    listing's row (0–3 visible, 4 = pushed off the list) at each position. */
-const distanceStops = ["0.3 km", "2 km", "5 km", "9 km"];
+const distanceStops = ["0.2 mi", "1 mi", "3 mi", "6 mi"];
 const yourRankAtStop = ["#1", "#2", "#4", "#14"];
 const listings = [
   {
@@ -270,22 +266,75 @@ const keywordPatterns: KeywordPattern[] = [
   },
 ];
 
-/* Ranking factors: copy from the supplied design file. */
-const factors = [
+/* What the BrightLocal report covers (the five parts named in the widget)
+   and what to do about each. */
+const reportRows: { part: string; look: string; next: ReactNode }[] = [
   {
-    name: "Relevance",
-    icon: FiTarget,
-    body: "How closely your Business Profile matches what the customer is searching for. Accurate categories, services, and complete business information help Google understand the match.",
+    part: "Search rankings",
+    look: "Do you turn up for the services you sell, or only for your own name?",
+    next: (
+      <>
+        Start with{" "}
+        <Link href="/local-seo-google-business-optimization">
+          your Google Business Profile
+        </Link>
+        : main category, services and photos.
+      </>
+    ),
   },
   {
-    name: "Distance",
-    icon: FiNavigation,
-    body: "How far the business is from the searcher, or from the location included in the search. Local visibility naturally changes as the search point changes.",
+    part: "Local listings",
+    look: "Is your name, address and phone number the same on every site?",
+    next: "Correct old numbers and duplicate listings on the site that shows them.",
   },
   {
-    name: "Prominence",
-    icon: FiAward,
-    body: "How established and well known the business appears. Reviews, links, references across the web, and organic visibility can all contribute to local prominence.",
+    part: "Reviews",
+    look: "How recent is the last one, and did you reply to it?",
+    next: "Ask every customer for an honest review and answer each one.",
+  },
+  {
+    part: "On-site SEO",
+    look: "Does each main service have its own page with a clear title?",
+    next: (
+      <>
+        Fix those pages first. Our{" "}
+        <Link href="/services/seo-services">SEO services</Link> page shows how
+        we do it.
+      </>
+    ),
+  },
+  {
+    part: "Social media",
+    look: "Are your profiles live, with the right phone number and website?",
+    next: "Correct the details, then go back to the four parts above.",
+  },
+];
+
+/* Checking a Maps position without any tool. */
+const handSteps = [
+  {
+    title: "Open a private window",
+    body: "Stay signed out, so your Google account and past clicks don’t shape the list. It won’t hide where you are.",
+  },
+  {
+    title: "Move the map",
+    body: "In Google Maps, drag the map to an area you want work from and zoom in close. Google searches the part you can see.",
+  },
+  {
+    title: "Search the service",
+    body: "Type what a customer would, like “drain cleaning”. Searching your own name only shows that Google knows you exist.",
+  },
+  {
+    title: "Count down to your listing",
+    body: "Skip results marked Sponsored. If you’re not in the first 20, write down “not found” and move on.",
+  },
+  {
+    title: "Repeat in four more places",
+    body: "Try each edge of your service area. Five numbers from five places tell you far more than one from your desk.",
+  },
+  {
+    title: "Compare with Google Search",
+    body: "Run the same words in normal search. The three map results there can be in a different order from the Maps app.",
   },
 ];
 
@@ -316,11 +365,6 @@ const WEEK_12 = [
 const compareRows: { label: string; checker: ReactNode; tracker: ReactNode }[] =
   [
     {
-      label: "What it answers",
-      checker: "Where do I rank right now?",
-      tracker: "Am I moving, and why?",
-    },
-    {
       label: "How often",
       checker: "On demand, one run",
       tracker: "Weekly or monthly, automatically",
@@ -334,11 +378,6 @@ const compareRows: { label: string; checker: ReactNode; tracker: ReactNode }[] =
       label: "Competitors",
       checker: "Who holds the 3-Pack today",
       tracker: "Who is gaining on you over time",
-    },
-    {
-      label: "Best for",
-      checker: "A first diagnosis before spending money",
-      tracker: "Proving work is paying off",
     },
     {
       label: "Cost",
@@ -441,19 +480,19 @@ const levers = ["Category", "Service pages", "Reviews", "Local links"];
 const faqs = [
   {
     q: "Is this Google Maps rank checker free?",
-    a: "Yes. There’s no charge and no contract. Type your business name into the tool at the top of this page, pick your listing from the suggestions and request your free report.",
+    a: "Yes. There’s no charge and no contract. Type your business name into the tool at the top of this page and pick your listing from the suggestions. It then asks for your contact details so the report can reach you. We see that request too, so we may get in touch about it.",
   },
   {
     q: "What does the free report cover?",
-    a: "Your local search rankings, plus how your business shows up across local listings, reviews, on-site SEO and social media, so you can see where you stand before deciding what to fix.",
+    a: "Your local search rankings, plus your local listings, reviews, on-site SEO and social media. It’s an overview of the whole business, not a street-by-street map grid. Use it to find the weakest part, then check your Maps position from a few places by hand.",
   },
   {
     q: "How do I check my Google Maps ranking?",
-    a: "Start with the free report at the top of this page: type your business name, choose your listing and request it. To see how your ranking changes across your area, check the keywords a customer would type (the service, not your business name) from several points around you, read where the green stops first, then the averages, and check again with the same keywords in about 30 days.",
+    a: "Request the free report for an overview, or check by hand. Open Google Maps in a private window, move the map to an area you serve, search your service and count down to your listing. Do that from about five places, then again with the same words in 30 days.",
   },
   {
     q: "Why does my ranking look different when I search on my own phone?",
-    a: "Because you are searching from your own location, usually your own address, and Google orders Map Pack results heavily by distance from the searcher. Your search history plays a part too. A rank checker runs the same search from many points around your area, which is how customers actually see you.",
+    a: "Because you are searching from your own location, usually your own address, and Google weighs how close each business is to the searcher. Your search history can play a part too. A customer five miles away sees a different list, so one search from your desk isn’t your ranking.",
   },
   {
     q: "Will checking my ranking affect my Google Business Profile?",
@@ -481,7 +520,19 @@ const faqs = [
   },
   {
     q: "Does the checker work for service-area businesses without a storefront?",
-    a: "Yes. Map Pack rankings are measured from where the searcher is, so the same scan applies whether your address is shown on the profile or hidden.",
+    a: "Yes. Your position depends on where the searcher is, so you can check it the same way whether your address is shown on the profile or hidden. Check the towns you drive to as well as your base, and expect to do best near the base.",
+  },
+  {
+    q: "Can I pay for a higher Google Maps ranking?",
+    a: "No. Google says there’s no way to request or pay for a better local ranking. You can buy ads, which carry a Sponsored label. A Google Maps ranking service can only improve what Google reads about you: your profile, website, reviews and listings. Be careful with anyone who sells a fixed position.",
+  },
+  {
+    q: "Is the Google Maps ranking the same as the Map Pack?",
+    a: "Not always. The Map Pack is the short list of three businesses on the Google Search page. Google Maps shows a longer list in the app or on its site. Both use Business Profiles, but the order can differ, so check each one before you decide you have a problem.",
+  },
+  {
+    q: "Does the report show whether ChatGPT recommends my business?",
+    a: "No. It covers Google’s local results, listings, reviews, your website and social media. To test an AI assistant, ask what a customer would ask, such as “who repairs water heaters in Dover, Delaware?” Note which businesses and websites it names. Answers change, so ask on different days.",
   },
 ];
 
@@ -511,6 +562,7 @@ const jsonLd = [
   // and the tool has no genuine user ratings. Semrush flagged the missing
   // field as an error (14 Oct 2026). Service carries the same facts with no
   // rating requirement. Never add an invented aggregateRating here.
+  // No isAccessibleForFree: schema.org does not define it for Service.
   {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -525,10 +577,9 @@ const jsonLd = [
     url: PAGE_URL,
     description:
       "A free online tool that produces a local SEO report for a Google Business Profile, covering local search rankings, listings, reviews, on-site SEO and social media.",
-    isAccessibleForFree: true,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     provider: { "@id": `${SITE_URL}/#organization` },
-    areaServed: "United States",
+    areaServed: null,
   },
   { ...breadcrumbJsonLd, "@id": `${PAGE_URL}#breadcrumb` },
   {
@@ -626,13 +677,11 @@ function DotGrid({
 }
 
 function SectionHead({
-  kicker,
   id,
   title,
   children,
   center = false,
 }: {
-  kicker: string;
   id: string;
   title: ReactNode;
   children?: ReactNode;
@@ -640,7 +689,6 @@ function SectionHead({
 }) {
   return (
     <div className={`grc-head${center ? " grc-head--center" : ""}`}>
-      <p className="grc-kicker">{kicker}</p>
       <h2 id={id} className="grc-h2">
         {title}
       </h2>
@@ -680,59 +728,10 @@ export default function GoogleMapsRankCheckerPage() {
               </h1>
               <h2 className="grc-hx__h2">Check your Google Maps Ranking</h2>
               <p className="grc-hx__lede">
-                Run a quick local search scan to see how visible your business
-                is on Google. Use the results to understand where you stand
-                before you invest in local SEO, profile optimization, or a
-                bigger growth plan.
+                Type your business name, pick your listing and request a free
+                report on how visible your business is in local search, from
+                rankings to reviews.
               </p>
-
-              <ul className="grc-hx__chips" aria-label="Tool benefits">
-                <li>
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path
-                      d="M12 21s7-4.45 7-11A7 7 0 1 0 5 10c0 6.55 7 11 7 11Z"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                    />
-                    <circle
-                      cx="12"
-                      cy="10"
-                      r="2.5"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                    />
-                  </svg>
-                  Local search visibility
-                </li>
-                <li>
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path
-                      d="M4 19V9m5 10V5m5 14v-7m5 7V3"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                  Ranking insight
-                </li>
-                <li>
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path
-                      d="M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0Z"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                    />
-                    <path
-                      d="m9.3 12.2 1.8 1.8 3.9-4.2"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                  Actionable next step
-                </li>
-              </ul>
             </div>
 
             <div className="grc-hx__shell" id="scan">
@@ -746,10 +745,10 @@ export default function GoogleMapsRankCheckerPage() {
                   <span className="grc-hx__g" aria-hidden="true">
                     G
                   </span>
-                  Local Search Quick Scan
+                  Google Maps Rank Checker
                 </div>
                 <div className="grc-hx__live">
-                  <b aria-hidden="true" /> Live scan
+                  <b aria-hidden="true" /> Free
                 </div>
               </div>
 
@@ -774,6 +773,18 @@ export default function GoogleMapsRankCheckerPage() {
                 />
               </LenisIframeGuard>
             </div>
+
+            <ul className="grc-hx__chips" aria-label="Good to know">
+              <li>
+                <FiCheck aria-hidden="true" /> Free, no contract
+              </li>
+              <li>
+                <FiCheck aria-hidden="true" /> No login to your Google profile
+              </li>
+              <li>
+                <FiCheck aria-hidden="true" /> One report, five parts
+              </li>
+            </ul>
           </div>
         </section>
 
@@ -819,7 +830,7 @@ export default function GoogleMapsRankCheckerPage() {
               </span>
               <div>
                 <strong>900+</strong>
-                <span>Profiles reinstated and verified</span>
+                <span>Profiles reinstated or verified</span>
               </div>
             </li>
             <li>
@@ -833,8 +844,8 @@ export default function GoogleMapsRankCheckerPage() {
                 </svg>
               </span>
               <div>
-                <strong>Nationwide</strong>
-                <span>Built for US local and service-area businesses</span>
+                <strong>20+ industries</strong>
+                <span>Local and service-area businesses</span>
               </div>
             </li>
             <li>
@@ -866,20 +877,65 @@ export default function GoogleMapsRankCheckerPage() {
           </ul>
         </div>
 
+        {/* ====================================================== REPORT */}
+        <section className="grc-sec grc-sec--soft" aria-labelledby="grc-rep-h">
+          <div className="grc-in">
+            <SectionHead
+              id="grc-rep-h"
+              title="What Your Free Local SEO Report Covers"
+              center
+            >
+              <p className="grc-copy">
+                One report, five parts. Look for the weakest one first: that’s
+                usually where the next customer is being lost.
+              </p>
+            </SectionHead>
+
+            <div className="grc-table-wrap">
+              <table className="grc-table grc-table--report">
+                <thead>
+                  <tr>
+                    <th scope="col">Part of the report</th>
+                    <th scope="col">What to look for</th>
+                    <th scope="col">What to do if it’s weak</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {reportRows.map((row) => (
+                    <tr key={row.part}>
+                      <th scope="row">{row.part}</th>
+                      <td>{row.look}</td>
+                      <td>{row.next}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <p className="grc-copy grc-after">
+              Can’t find your business when you type its name? The profile may
+              be waiting for{" "}
+              <Link href="/services/gmb-verification-help">verification</Link>{" "}
+              or{" "}
+              <Link href="/services/gbp-reinstatement-service">suspended</Link>.
+              Sort that out before anything else.
+            </p>
+          </div>
+        </section>
+
         {/* =================================================== DISTANCE */}
         <section className="grc-sec grc-sec--flat" aria-labelledby="grc-dist-h">
           <div className="grc-in">
             <div className="grc-dist">
               <SectionHead
-                kicker="Why your own search misleads you"
                 id="grc-dist-h"
                 title="Your Google Maps Ranking Changes Every Few Streets"
               >
                 <p className="grc-copy">
-                  Google orders the Map Pack partly by how close each business
-                  is to the person searching. The same search for “plumber near
-                  me” gives a different top three on every street, so checking
-                  from your own phone almost always says you’re #1.
+                  Google weighs how close each business is to the person
+                  searching. The same search for “plumber near me” can give a
+                  different top three a few streets away, so checking from your
+                  own desk makes you look better than you are.
                 </p>
                 <p className="grc-copy">
                   Watch the demo: as the blue searcher moves away from the
@@ -970,16 +1026,15 @@ export default function GoogleMapsRankCheckerPage() {
         <section className="grc-sec grc-sec--soft" aria-labelledby="grc-geo-h">
           <div className="grc-in">
             <SectionHead
-              kicker="Inside the scan"
               id="grc-geo-h"
               title="What a Google Maps Rank Checker Shows You"
               center
             >
               <p className="grc-copy">
-                Instead of one search, a geo-grid rank check lays a 7 × 7 grid
-                over your service area and runs your keyword from every point,
-                the way a customer standing there would. Each dot is your
-                position from that spot.
+                The free report is an overview. A geo-grid rank check goes
+                deeper on one keyword: it lays a 7 × 7 grid over your service
+                area and searches from every point, the way a customer standing
+                there would. Each dot is your position from that spot.
               </p>
             </SectionHead>
 
@@ -1009,7 +1064,7 @@ export default function GoogleMapsRankCheckerPage() {
               <div className="grc-report">
                 <p className="grc-report__kw">
                   <FiSearch aria-hidden="true" /> plumber near me
-                  <span>7 × 7 · 10 km</span>
+                  <span>7 × 7 · 6 miles</span>
                 </p>
                 <div className="grc-report__big">
                   <span>Average position</span>
@@ -1096,7 +1151,6 @@ export default function GoogleMapsRankCheckerPage() {
         <section className="grc-sec" aria-labelledby="grc-kw-h">
           <div className="grc-in">
             <SectionHead
-              kicker="Choosing keywords"
               id="grc-kw-h"
               title="Which Keywords to Check Your Ranking For"
               center
@@ -1113,43 +1167,30 @@ export default function GoogleMapsRankCheckerPage() {
           </div>
         </section>
 
-        {/* ============================================== RANKING FACTORS
-            From the supplied design file. */}
-        <section className="grc-sec grc-factors" aria-labelledby="grc-fac-h">
+        {/* ================================================== BY HAND */}
+        <section className="grc-sec grc-sec--soft" aria-labelledby="grc-hand-h">
           <div className="grc-in">
             <SectionHead
-              kicker="Why local rankings move"
-              id="grc-fac-h"
-              title="Google's local results are not based on one signal."
+              id="grc-hand-h"
+              title="How to Check Your Google Maps Ranking by Hand"
               center
             >
               <p className="grc-copy">
-                Google says local results are mainly based on relevance,
-                distance, and prominence. That is why the same business can look
-                strong for one search and weaker for another.
+                No tool needed. It’s slower than a scan and less exact, because
+                Google can still use your real location, but it’s enough to see
+                where you fade out.
               </p>
             </SectionHead>
 
-            <div className="grc-factors__grid">
-              {factors.map((factor, i) => (
-                <article key={factor.name} className="grc-factor">
-                  <div className="grc-factor__label">
-                    <span aria-hidden="true" /> Local factor 0{i + 1}
-                  </div>
-                  <span className="grc-factor__icon" aria-hidden="true">
-                    <factor.icon />
-                  </span>
-                  <h3>{factor.name}</h3>
-                  <p>{factor.body}</p>
-                </article>
+            <ol className="grc-hand">
+              {handSteps.map((step, i) => (
+                <li key={step.title}>
+                  <b aria-hidden="true">{i + 1}</b>
+                  <h3>{step.title}</h3>
+                  <p>{step.body}</p>
+                </li>
               ))}
-            </div>
-
-            <p className="grc-factors__note">
-              Ranking factors summary based on Google&apos;s published local
-              ranking guidance. No third-party tool can guarantee or sell a
-              specific Google Maps position.
-            </p>
+            </ol>
           </div>
         </section>
 
@@ -1157,15 +1198,14 @@ export default function GoogleMapsRankCheckerPage() {
         <section className="grc-sec" aria-labelledby="grc-vs-h">
           <div className="grc-in">
             <SectionHead
-              kicker="Checker or tracker?"
               id="grc-vs-h"
               title="Google Maps Rank Checker vs. Rank Tracker"
               center
             >
               <p className="grc-copy">
-                Both run the same kind of grid scan. A checker gives you one
-                answer today; a tracker repeats it on a schedule so you can see
-                whether the work is moving you.
+                Both run the same kind of grid scan. A local rank checker gives
+                you one answer today; a local rank tracker repeats it on a
+                schedule so you can see whether the work is moving you.
               </p>
             </SectionHead>
 
@@ -1406,17 +1446,17 @@ export default function GoogleMapsRankCheckerPage() {
         <section className="grc-sec grc-sec--soft" aria-labelledby="grc-pat-h">
           <div className="grc-in">
             <SectionHead
-              kicker="Reading your result"
               id="grc-pat-h"
               title="Three Grid Patterns, and What Fixes Each One"
               center
             >
               <p className="grc-copy">
-                For the reasons behind Map Pack positions see our guide to{" "}
+                Whether you used a grid or checked by hand, where you drop out
+                points to the fix. For the full method, see our guide to{" "}
                 <Link href="/local-seo-google-business-optimization">
                   Google Business Profile optimization
                 </Link>
-                . Below is the short version, matched to what your scan shows.
+                .
               </p>
             </SectionHead>
 
@@ -1473,6 +1513,16 @@ export default function GoogleMapsRankCheckerPage() {
                 </li>
               ))}
             </ul>
+
+            <p className="grc-copy grc-after">
+              A good Maps position doesn’t mean AI tools mention you. That takes{" "}
+              <Link href="/services/ai-seo-services">AI search work</Link> on
+              your pages and listings. If you need calls while rankings build,{" "}
+              <Link href="/services/local-service-ads-agency">
+                Local Services Ads
+              </Link>{" "}
+              can run alongside for eligible trades.
+            </p>
           </div>
         </section>
 
@@ -1481,13 +1531,12 @@ export default function GoogleMapsRankCheckerPage() {
           <div className="grc-in">
             <div className="grc-team">
               <div className="grc-team__copy">
-                <p className="grc-kicker">Who’s behind the checker</p>
                 <h2 id="grc-who-h" className="grc-h2">
-                  Built by a Local SEO Team That Reads These Grids Every Week
+                  The Local SEO Team Behind This Page
                 </h2>
                 <p className="grc-copy">
-                  Zonic Media is a US marketing agency.
-                  Geo-grid scans are part of how we diagnose{" "}
+                  Zonic Media is a marketing agency. Geo-grid scans are part of
+                  how we diagnose{" "}
                   <Link href="/services/local-seo-for-small-business">
                     local SEO for small business
                   </Link>{" "}
@@ -1505,8 +1554,8 @@ export default function GoogleMapsRankCheckerPage() {
                       <FiStar />
                     </span>
                     <div>
-                      <strong>5.0 on Clutch</strong>
-                      <span>From 21 verified client reviews</span>
+                      <strong>5.0 on Google</strong>
+                      <span>Our rating from client reviews</span>
                     </div>
                   </li>
                   <li>
@@ -1514,8 +1563,8 @@ export default function GoogleMapsRankCheckerPage() {
                       <FiMapPin />
                     </span>
                     <div>
-                      <strong>Serving the US</strong>
-                      <span>Clients nationwide, worked remotely</span>
+                      <strong>Fully remote team</strong>
+                      <span>We work with you by phone, email and video</span>
                     </div>
                   </li>
                   <li>
@@ -1553,10 +1602,10 @@ export default function GoogleMapsRankCheckerPage() {
                         <FiStar key={s} style={{ "--s": s } as CSSProperties} />
                       ))}
                     </span>
-                    21 reviews on Clutch
+                    on Google
                   </p>
                   <p className="grc-profile__cat">
-                    Marketing agency · Serving the US
+                    Marketing agency for local businesses
                   </p>
                   <div className="grc-profile__actions">
                     <a href={SITE_CONTACT.phoneHref}>
@@ -1581,9 +1630,6 @@ export default function GoogleMapsRankCheckerPage() {
                       <FiPhone aria-hidden="true" /> {SITE_CONTACT.phoneDisplay}
                     </li>
                   </ul>
-                  <div className="grc-profile__clutch">
-                    <ClutchWidget />
-                  </div>
                 </div>
               </article>
             </div>
@@ -1594,7 +1640,6 @@ export default function GoogleMapsRankCheckerPage() {
         <section className="grc-sec grc-sec--soft" aria-labelledby="grc-faq-h">
           <div className="grc-in grc-faq-layout">
             <div className="grc-faq-layout__head">
-              <p className="grc-kicker">FAQ</p>
               <h2 id="grc-faq-h" className="grc-h2">
                 Google Maps Rank Checker Questions
               </h2>
@@ -1624,23 +1669,21 @@ export default function GoogleMapsRankCheckerPage() {
         <section className="grc-final" aria-labelledby="grc-final-h">
           <div className="grc-in grc-final__grid">
             <div className="grc-final__copy">
-              <p className="grc-kicker">Next step</p>
               <h2 id="grc-final-h" className="grc-h2">
-                Found Where Your Green Stops? We Can Move It.
+                Not Sure What to Fix First? Send Us Your Report.
               </h2>
               <p className="grc-copy">
-                Send us your report and we’ll tell you, on a free call, which of
-                the patterns you’re in and which levers we’d pull first, in
-                order.
+                On a free call we’ll go through it with you, say what we’d
+                change first and explain why.
               </p>
               <ul className="grc-final__list">
                 <li>
                   <FiCheck aria-hidden="true" /> A walk-through of your report,
-                  point by point
+                  part by part
                 </li>
                 <li>
-                  <FiCheck aria-hidden="true" /> Which of the three patterns
-                  you’re in, and why
+                  <FiCheck aria-hidden="true" /> Whether it’s your profile, your
+                  reach or your website
                 </li>
                 <li>
                   <FiCheck aria-hidden="true" /> The first changes we’d make, in
@@ -1679,7 +1722,7 @@ export default function GoogleMapsRankCheckerPage() {
                 <span className="grc-final__stars" aria-hidden="true">
                   ★★★★★
                 </span>
-                5.0 on Clutch from 21 reviews · Serving the US
+                5.0 on Google
               </p>
             </div>
 

@@ -67,7 +67,9 @@ function Tick({ on, size = "md" }: { on: boolean; size?: "sm" | "md" }) {
       className={cx(
         "tw:grid tw:flex-none tw:place-items-center tw:rounded-full tw:transition tw:duration-300",
         size === "sm" ? "tw:size-4 tw:text-[10px]" : "tw:size-5 tw:text-[11px]",
-        on ? "tw:bg-(--green) tw:text-white" : "tw:bg-(--panel) tw:text-transparent",
+        on
+          ? "tw:bg-(--green) tw:text-white"
+          : "tw:bg-(--panel) tw:text-transparent",
       )}
       aria-hidden="true"
     >
@@ -135,7 +137,11 @@ function ClaimFind({ t }: { t: number }) {
   const picked = t >= 2200;
   const rows = [
     { name: "Bluebird Plumbing", initials: "BP", place: "Plumber · Dover, DE" },
-    { name: "Bluebird Pool & Spa", initials: "BS", place: "Pool service · Wilmington, DE" },
+    {
+      name: "Bluebird Pool & Spa",
+      initials: "BS",
+      place: "Pool service · Wilmington, DE",
+    },
   ];
   return (
     <div className="cg-in">
@@ -208,7 +214,9 @@ function ClaimVerify({ t }: { t: number }) {
               key={o}
               className={cx(
                 "tw:flex tw:items-center tw:gap-3 tw:rounded-[12px] tw:px-3.5 tw:py-2.5 tw:text-[13.5px] tw:transition",
-                on ? "tw:bg-(--blue-soft) tw:ring-1 tw:ring-(--blue)" : "tw:ring-1 tw:ring-(--line)",
+                on
+                  ? "tw:bg-(--blue-soft) tw:ring-1 tw:ring-(--blue)"
+                  : "tw:ring-1 tw:ring-(--line)",
               )}
             >
               <span
@@ -217,7 +225,9 @@ function ClaimVerify({ t }: { t: number }) {
                   on ? "tw:ring-(--blue)" : "tw:ring-[#cbd5e1]",
                 )}
               >
-                {on ? <i className="tw:size-2 tw:rounded-full tw:bg-(--blue)" /> : null}
+                {on ? (
+                  <i className="tw:size-2 tw:rounded-full tw:bg-(--blue)" />
+                ) : null}
               </span>
               {o}
             </li>
@@ -265,7 +275,10 @@ function ClaimReview({ t }: { t: number }) {
         {items.map((label, i) => {
           const on = t >= 5800 + i * 500;
           return (
-            <li key={label} className="tw:relative tw:flex tw:items-center tw:gap-3">
+            <li
+              key={label}
+              className="tw:relative tw:flex tw:items-center tw:gap-3"
+            >
               <Tick on={on} />
               <span
                 className={cx(
@@ -332,7 +345,7 @@ const FACTS_MS = 10000;
 const SOURCES = [
   "Your website",
   "Google Business Profile",
-  "Apple Business Connect",
+  "Apple Maps",
   "Yelp",
   "Bing Places",
   "Review sites",
@@ -348,7 +361,7 @@ export function FactsUi() {
     400,
     32,
   );
-  const cats = ["Plumber", "Water heater repair", "Drain cleaning"];
+  const cats = ["Plumber"]; // one category per profile
 
   return (
     <DemoFrame
@@ -366,7 +379,7 @@ export function FactsUi() {
               </dd>
             </div>
             <div>
-              <dt className="tw:text-(--muted)">Categories</dt>
+              <dt className="tw:text-(--muted)">Category</dt>
               <dd className="tw:mt-1 tw:flex tw:min-h-[24px] tw:flex-wrap tw:gap-1.5">
                 {cats.map((c, i) =>
                   t >= 2500 + i * 300 ? (
@@ -384,14 +397,18 @@ export function FactsUi() {
               <div>
                 <dt className="tw:text-(--muted)">Hours</dt>
                 <dd className="tw:mt-0.5 tw:min-h-[20px]">
-                  {t >= 3400 ? <span className="cg-in tw:block">Open 24 hours</span> : null}
+                  {t >= 3400 ? (
+                    <span className="cg-in tw:block">Open 24 hours</span>
+                  ) : null}
                 </dd>
               </div>
               <div>
                 <dt className="tw:text-(--muted)">Website</dt>
                 <dd className="tw:mt-0.5 tw:min-h-[20px] tw:truncate">
                   {t >= 3700 ? (
-                    <span className="cg-in tw:block tw:truncate">bluebirdplumbing.com</span>
+                    <span className="cg-in tw:block tw:truncate">
+                      bluebirdplumbing.com
+                    </span>
                   ) : null}
                 </dd>
               </div>
@@ -488,11 +505,7 @@ function Dots() {
 export function AgentUi() {
   const [ref, inView] = useInView<HTMLDivElement>();
   const { t } = useTimeline(AGENT_MS, inView);
-  const rules = [
-    "AI disclosed",
-    "Your info only",
-    "Links to your site",
-  ];
+  const rules = ["AI disclosed", "Your info only", "Links to your site"];
   const products = ["Cedar & Sage travel tin", "Linen Breeze travel tin"];
 
   return (
@@ -507,7 +520,10 @@ export function AgentUi() {
         <span className="tw:min-w-0 tw:flex-1">
           <b className="tw:flex tw:items-center tw:gap-1 tw:text-[14px] tw:font-medium">
             Fern &amp; Wick Candles
-            <MdVerified className="tw:size-4 tw:text-(--check)" aria-label="Verified business" />
+            <MdVerified
+              className="tw:size-4 tw:text-(--check)"
+              aria-label="Verified business"
+            />
           </b>
           <span className="tw:block tw:text-[12px] tw:text-(--muted)">
             Business agent · AI
@@ -520,7 +536,9 @@ export function AgentUi() {
 
       <div className="tw:mt-3 tw:flex tw:h-[178px] tw:flex-col tw:justify-end tw:gap-2 tw:overflow-hidden">
         {t >= 300 ? (
-          <Bubble from="user">Do you ship to Texas? And can I return a gift?</Bubble>
+          <Bubble from="user">
+            Do you ship to Texas? And can I return a gift?
+          </Bubble>
         ) : null}
         {t >= 1000 && t < 2000 ? <Dots /> : null}
         {t >= 2000 ? (
@@ -642,7 +660,10 @@ export function InsightsUi() {
       />
       <div className="tw:grid tw:grid-cols-3 tw:gap-2.5">
         {tiles.map((label, i) => (
-          <div key={label} className="tw:rounded-[12px] tw:p-2.5 tw:ring-1 tw:ring-(--line)">
+          <div
+            key={label}
+            className="tw:rounded-[12px] tw:p-2.5 tw:ring-1 tw:ring-(--line)"
+          >
             <span className="tw:block tw:text-[11.5px] tw:leading-[1.3] tw:text-(--muted)">
               {label}
             </span>
@@ -670,10 +691,15 @@ export function InsightsUi() {
         ))}
       </div>
       <div className="tw:mt-4">
-        <span className="tw:text-[12.5px] tw:font-medium">Discovery topics</span>
+        <span className="tw:text-[12.5px] tw:font-medium">
+          Discovery topics
+        </span>
         <ul className="tw:mt-2 tw:grid tw:gap-2">
           {topics.map((tp, i) => (
-            <li key={tp.label} className="tw:grid tw:grid-cols-[minmax(0,140px)_1fr] tw:items-center tw:gap-3 tw:text-[12px]">
+            <li
+              key={tp.label}
+              className="tw:grid tw:grid-cols-[minmax(0,140px)_1fr] tw:items-center tw:gap-3 tw:text-[12px]"
+            >
               <span className="tw:truncate tw:text-(--text)">{tp.label}</span>
               <span className="tw:h-2 tw:overflow-hidden tw:rounded-full tw:bg-(--panel)">
                 <span

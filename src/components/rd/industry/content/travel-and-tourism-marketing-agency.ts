@@ -36,7 +36,12 @@ import type { IndustryContent } from "../types";
    gone); no OTA, review site or competitor named; plan prices only in the
    cost FAQ and audit point; non-home niche, so the local SEO link points
    to /services/local-seo-for-small-business (owner rule, 25 Oct). Every
-   live in-content link is kept. formType matches the live lead form. */
+   live in-content link is kept. formType matches the live lead form.
+
+   29 Dec 2026: tour operator vs hotel/resort lanes added; email marketing
+   removed (not offered); Google facts checked against its help pages
+   (Things to do, free booking links, Business Profile eligibility, AI Mode
+   hotel booking). Sources: research_notes/Service pages Dec 29 2026. */
 
 export const CONTENT: IndustryContent = {
   draftSlug: "travel-and-tourism-marketing-agency-2",
@@ -63,6 +68,9 @@ export const CONTENT: IndustryContent = {
       "travel agency marketing",
       "tourism marketing services",
       "travel marketing company",
+      "tourism seo services",
+      "seo for tour operators",
+      "resort marketing agency",
     ],
   },
   palette: PALETTES.tealRose,
@@ -114,7 +122,7 @@ export const CONTENT: IndustryContent = {
     items: [
       {
         icon: "search",
-        title: "Travel SEO for Tours and Stays",
+        title: "Tourism SEO Services for Tours and Stays",
         desc: "Destination, activity and itinerary pages built around how travelers search, with schema that helps Google and AI tools read your tours, rates and policies.",
         points: [
           "Destination and activity pages",
@@ -126,11 +134,15 @@ export const CONTENT: IndustryContent = {
             href: "/services/ai-seo-services",
             label: "AI search optimization",
           },
+          {
+            href: "/services/generative-engine-optimization",
+            label: "Generative engine optimization",
+          },
         ],
       },
       {
         icon: "target",
-        title: "Google Ads for Tour Operators and Hotels",
+        title: "Tourism Advertising and Google Ads for Tour Operators",
         desc: "Search, brand-protection and remarketing campaigns timed to your booking windows, so paid clicks land on your own booking page instead of a reseller's.",
         points: [
           "Your brand name protected",
@@ -156,11 +168,11 @@ export const CONTENT: IndustryContent = {
       },
       {
         icon: "pin",
-        title: "Google Maps for Departure Points and Hotels",
-        desc: "Offices, departure points, hotels and attractions set up to rank on the map, with photos, hours and the booking link travelers check on arrival day.",
+        title: "Google Maps for Tour Offices, Hotels and Attractions",
+        desc: "Reseller links can appear on your Google profile without you adding them. We mark your own booking link as the preferred one, so it shows first, and keep photos and seasonal hours right.",
         points: [
           "Category and photo setup",
-          "Booking link on the profile",
+          "Your booking link shown first",
           "Suspension recovery",
         ],
         links: [
@@ -191,13 +203,13 @@ export const CONTENT: IndustryContent = {
         ],
       },
       {
-        icon: "mail",
-        title: "Email, Social and Repeat-Guest Marketing",
-        desc: "Trip-planning emails, short travel videos and offers to past guests keep your brand in the mix while people compare dates and destinations.",
+        icon: "camera",
+        title: "Travel Content Marketing and Social Media",
+        desc: "Destination guides, short trip videos cut from your own footage and regular posts keep your tours or rooms in view while people compare dates and places.",
         points: [
-          "Pre-trip email flows",
+          "Destination and season guides",
           "Short-form trip videos",
-          "Past-guest offers",
+          "Regular social posts",
         ],
         links: [{ href: "/services", label: "All marketing services" }],
       },
@@ -210,12 +222,12 @@ export const CONTENT: IndustryContent = {
       {
         title: "Get Recommended When Travelers Plan Trips With AI",
         body: [
-          "More trips now start with a question to ChatGPT, Gemini or Google's AI Overview. With ",
+          "More trips now start with a question to ChatGPT, Gemini or Google's AI Mode, which began booking hotel rooms for some large brands in August 2026. With ",
           {
             href: "/services/ai-seo-services",
             label: "AI search optimization",
           },
-          ", we publish itineraries, inclusions, meeting points and cancellation terms in a form those tools can quote, then back them with reviews, so your tour or stay is named in the answer.",
+          ", we publish itineraries, inclusions, meeting points and cancellation terms in a form those tools can quote, then back them with reviews, so your tour or stay has a better chance of being named.",
         ],
         points: [
           "Itineraries AI can read",
@@ -304,17 +316,95 @@ export const CONTENT: IndustryContent = {
           ],
           cta: "Book direct",
           toast: "Booking confirmed",
-          toastNote: "Guest added to your email list",
+          toastNote: "Confirmation sent to the guest",
         },
       },
     ],
   },
   // Grey UI panels like the /home2 cards (owner, 26 Oct).
   growthPanel: "var(--panel)",
+  audiences: {
+    title: "Tour Operator Marketing vs. Hotel and Resort Marketing",
+    lead: [
+      "A tour sells by the seat, on a date. A room sells by the night and gets compared on every booking site. What works, and what Google shows, is different for each.",
+    ],
+    lanes: [
+      {
+        audience: "Tour and Activity Operators",
+        icon: "hiking",
+        pitch:
+          "Many people pick a tour after the trip is booked, sometimes from the hotel lobby. You win on nearby searches, recent reviews, a clear meeting point and a booking page that shows open seats.",
+        query: "Any seats left on Saturday's kayak tour?",
+        flow: [
+          "Searches nearby",
+          "Reads new reviews",
+          "Checks open seats",
+          "Books on your site",
+        ],
+        badge: "Seat booked direct",
+        jobs: [
+          {
+            name: "Local SEO for tour companies",
+            tactic:
+              "One page per tour, linked to your real office on Google Maps",
+          },
+          {
+            name: "Google Things to do",
+            tactic:
+              "Tours listed through a booking system Google already works with",
+          },
+          {
+            name: "Last-minute and private trips",
+            tactic: "Ads and pages for today, this weekend and small groups",
+          },
+        ],
+      },
+      {
+        audience: "Hotels, Resorts and Lodges",
+        icon: "hotel",
+        pitch:
+          "Guests compare rooms for days, and a booking site often shows up when they search your own name. You win by covering that search, showing your own rate on Google and giving a reason to book direct.",
+        query: "family beach resort with a pool and shuttle",
+        flow: [
+          "Compares stays",
+          "Searches your name",
+          "Sees your own rate",
+          "Books direct",
+        ],
+        badge: "Room booked, no OTA commission",
+        jobs: [
+          {
+            name: "Resort marketing by season",
+            tactic:
+              "Packages and pages for peak weeks, quiet months and groups",
+          },
+          {
+            name: "Free booking links on Google",
+            tactic:
+              "Your booking engine sends live rates, so your site sits beside the OTAs",
+          },
+          {
+            name: "Ads on your own name",
+            tactic: "Fewer guests lost to resellers bidding on your brand",
+          },
+        ],
+      },
+    ],
+    addOns: {
+      title: "For tourism boards and attractions",
+      items: [
+        "Visitor guides",
+        "Sample itineraries",
+        "Ticket pages",
+        "Seasonal ads",
+      ],
+    },
+    cta: "Plan My Season",
+  },
   ownLeads: {
     title: "Direct Bookings vs. Commission Bookings",
     body: [
-      "Online travel agencies can fill quiet dates, but every booking they send costs a commission and keeps the guest's details on their side. We grow the share of travelers who book with you directly, so more revenue and every guest relationship stay in your hands.",
+      "Online travel agencies (OTAs) can fill quiet dates and reach people who have never heard of you. Each booking also costs a commission, and you may see little of the guest's details. We don't ask you to leave them. We grow the share of travelers who book with you directly.",
     ],
     cta: "Grow My Direct Bookings",
     colShared: "Booked through an OTA",
@@ -323,11 +413,11 @@ export const CONTENT: IndustryContent = {
       [
         "Commission on the booking",
         "Taken from every reservation",
-        "None, you keep the full rate",
+        "No OTA commission",
       ],
       [
         "Guest email and history",
-        "Held by the platform",
+        "Limited by the platform",
         "Yours for future trips",
       ],
       [
@@ -340,7 +430,7 @@ export const CONTENT: IndustryContent = {
   },
   specialties: {
     title: "Marketing for Every Kind of Travel Business",
-    lead: "A boutique hotel, a whale-watching tour and a tourism board win travelers in different ways, so each gets its own plan.",
+    lead: "A boutique hotel, a whale-watching tour and a tourism board win travelers in different ways.",
     photo: {
       src: "/images/travel-tourism/traveler-direct-booking-checkout.webp",
       alt: "Traveler completing a direct hotel booking on a smartphone beside luggage",
@@ -365,8 +455,8 @@ export const CONTENT: IndustryContent = {
       },
       {
         icon: "map",
-        name: "Destination Marketing Organizations",
-        tactic: "Visitor guides and seasonal campaigns",
+        name: "Destinations & Tourism Boards",
+        tactic: "Destination marketing with guides and seasonal ads",
       },
       {
         icon: "luggage",
@@ -444,7 +534,7 @@ export const CONTENT: IndustryContent = {
     items: [
       {
         q: "What does a tourism marketing agency handle for a travel business?",
-        a: "It helps travel businesses get found and booked. That means travel SEO for destination and activity searches, Google Ads around booking windows, a strong Google Business Profile, review programs, booking-ready websites and visibility in AI answers, all measured in bookings and revenue rather than clicks.",
+        a: "A travel marketing agency helps tours, stays and destinations get found and booked. That means travel SEO for destination and activity searches, Google Ads around booking windows, a strong Google Business Profile, review programs, booking-ready websites and visibility in AI answers, all measured in bookings and revenue rather than clicks.",
       },
       {
         q: "How can a tour operator get more direct bookings instead of OTA bookings?",
@@ -455,19 +545,35 @@ export const CONTENT: IndustryContent = {
         a: "Yes, but the target has moved. AI tools build answers from pages they can read and trust, so clear itineraries, inclusions, policies and reviews now help you rank and get named in AI answers at the same time. Travel SEO done this way serves both.",
       },
       {
-        q: "What is Google Things to Do, and should my tours be listed?",
-        a: "It is the part of Google Search and Maps that shows tours, attractions and activities with booking options. If you sell tours or tickets, connecting your booking system puts a book button in front of people searching your area. We help set it up and keep the listings accurate.",
+        q: "What does SEO for tour operators include?",
+        a: "A page for each tour with the itinerary, price, meeting point and cancellation terms, plus pages for the towns and activities you cover. Then the local part: your Google Business Profile, reviews and matching listings. It works the same way for a walking tour company and an adventure tour operator.",
+      },
+      {
+        q: "What is Google Things to do, and should my tours be listed?",
+        a: "It is where Google shows tours, attractions and activities with booking options. Listing is free, and paid ads are available too. Google advises single operators to join through a booking system that is already a connected partner. We check whether yours is, then keep names, photos and prices accurate.",
+      },
+      {
+        q: "Can every tour departure point have its own Google Business Profile?",
+        a: "Usually not. Google doesn't allow a profile for a service or meeting at a place you don't own or have authority to represent, such as a public dock or a hotel lobby. Your staffed office can have one. Put meeting points on each tour page, with a map and photos.",
+      },
+      {
+        q: "How can a hotel or resort show its own rates on Google?",
+        a: "Through free booking links. Google lists rates from your own site beside the booking sites, with no charge for the listing or the click, and nobody can pay to move up. Your booking engine or channel manager has to send live rates to Google. Hotel ads are separate and paid.",
+      },
+      {
+        q: "Can travelers book a trip inside Google AI Mode?",
+        a: "Hotel rooms, yes. Google began rolling this out in the US in August 2026 with large hotel groups and booking sites. That announcement didn't include tours, so an operator's own page and booking system still do that job. Clear prices, dates and policies help AI tools describe you correctly.",
       },
       {
         q: "How do you plan tourism marketing around travel seasons?",
-        a: "By booking windows, not calendar months. Content and SEO run well ahead of peak season, ads scale as travelers start booking, and shoulder months get packages, drive-market campaigns and past-guest offers so quieter dates still fill.",
+        a: "By booking windows, not calendar months. Content and SEO run well ahead of peak season, ads scale as travelers start booking, and shoulder months get packages and ads aimed at people within driving distance.",
       },
       {
         q: "Do you work with hotels, vacation rentals and destination organizations?",
-        a: "Yes. We work with boutique hotels, resorts, vacation rental managers, tour and activity operators, travel advisors, attractions and destination marketing organizations. Each gets a plan suited to how its travelers search and book, from hotel SEO to visitor guides.",
+        a: "Yes. We work with boutique hotels, resorts, vacation rental managers, tour and activity operators, travel advisors, attractions and destination marketing organizations. One limit to know: Google doesn't give a Business Profile to an individual rental home, so rentals lean on their website and the manager's office profile.",
       },
       {
-        q: "Can Google Ads work for tour operators on a modest budget?",
+        q: "Does tourism advertising on Google work with a modest budget?",
         a: "Yes, when spend goes to the right searches: your brand name, tours near where travelers stay and remarketing to recent visitors. We schedule campaigns around booking windows, cut wasted clicks and track each booking back to its ad. Ad spend is billed at a 0% markup.",
       },
       {

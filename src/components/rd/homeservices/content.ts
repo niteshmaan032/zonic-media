@@ -33,6 +33,8 @@ import type { Rich } from "@/components/rd/industry/types";
    - Google's top 10 is mostly guides. The pages that win add a plain
      definition, 6–9 deliverables (technical, citations/NAP, links,
      tracking), a process, buyer guidance and current Google facts.
+   - 29 Dec 2026: three FAQs (town pages, measuring, stopping), the DIY
+     answer links the blog guide; longer answers live in ./guides.tsx.
    - Added: DEFINE, three service cards, HS_PROCESS, FRANCHISE, RED_FLAGS
      and four FAQs. The LSA answer now says Google Verified and the move
      into Google Ads. */
@@ -91,8 +93,29 @@ export const HS_FAQS: { question: string; answer: FaqAnswer }[] = [
   },
   {
     question: "Can I do local SEO myself, or should I hire an agency?",
+    answer: [
+      "You can handle the basics: complete your Google Business Profile, add job photos, ask every customer for a review and reply to each one. Our ",
+      {
+        href: "/blog/local-seo-for-home-services",
+        label: "contractor's guide",
+      },
+      " walks you through it. An agency earns its fee on the harder parts: service and town pages, technical fixes, citation cleanup, links and tracking which searches turn into booked jobs.",
+    ],
+  },
+  {
+    question: "Do I need a separate page for every town I serve?",
     answer:
-      "You can handle the basics: complete your Google Business Profile, add job photos, ask every customer for a review and reply to each one. An agency earns its fee on the harder parts: service and town pages, technical fixes, citation cleanup, links and tracking which searches turn into booked jobs.",
+      "No. Make one only for a town where you can show real work: jobs, photos, reviews or details a neighbor would recognize. Google can treat copies with the town name swapped as doorway pages. List the other towns on one clear service-area page.",
+  },
+  {
+    question: "How will I know if SEO is bringing in booked jobs?",
+    answer:
+      "We track calls and forms that start on Google, and you tell us which became jobs. Rank alone can mislead, because it changes with where the searcher stands. Watch calls, estimate requests and booked work from the towns you want.",
+  },
+  {
+    question: "What happens to my rankings if I stop paying for SEO?",
+    answer:
+      "They don't vanish overnight. Your pages, profile and reviews stay in place and can keep bringing calls. Rankings tend to slip over time as nearby companies add reviews and pages, so keep asking for reviews and keep your details current.",
   },
   {
     question: "How does Google Business Profile optimization help contractors?",
@@ -103,7 +126,10 @@ export const HS_FAQS: { question: string; answer: FaqAnswer }[] = [
     question: "Should we use local SEO, Local Services Ads or Google Ads?",
     answer: [
       "Often a mix. ",
-      { href: "/services/local-service-ads-agency", label: "Local Services Ads" },
+      {
+        href: "/services/local-service-ads-agency",
+        label: "Local Services Ads",
+      },
       " now carry the Google Verified badge and are moving into Google Ads. Like paid search, they bring calls fast but stop when spending stops. Local SEO takes longer, then keeps working with no cost per click. We manage ads with 0% ad-spend markup.",
     ],
   },
@@ -209,7 +235,7 @@ export const DEFINE = {
       body: "How well known you are: reviews, mentions, links and local reputation.",
     },
   ],
-  vs: "Local SEO vs regular SEO: regular SEO competes for clicks across the country. Local SEO competes town by town for calls, through your profile, service area and reviews.",
+  vs: "Local SEO vs regular SEO: Regular SEO competes for clicks across the country. Local SEO competes town by town for calls, through your profile, service area and reviews.",
 };
 
 /** Service cards (the "Talk to SEO experts" banner runs under them). Eight

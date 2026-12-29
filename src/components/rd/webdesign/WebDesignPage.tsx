@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import type { CSSProperties, ReactNode } from "react";
@@ -75,14 +74,22 @@ import {
   webDesignStepUis,
 } from "./webDesignUi";
 import { WEB_FAQS, WEB_STEPS } from "./content";
+import { GuideSection, RelatedReading } from "@/components/rd/dfw-kit/guide";
+import {
+  WEB_AI_READY,
+  WEB_COMPARE,
+  WEB_FIX_OR_NEW,
+  WEB_TRADES,
+} from "./guides";
 
 const ServiceLeadForm = dynamic(
   () => import("@/app/components/ServiceLeadForm"),
 );
 
 /* ---------------------------------------------------------------------------
-   WEB DESIGN SERVICE PAGE — redesign draft (23 Oct 2026),
-   /services/web-design-2 (noindex).
+   WEB DESIGN SERVICE PAGE, live at /services/web-design since 26 Oct 2026
+   (built 23 Oct as a draft). 29 Dec 2026: comparison, fix-or-new and
+   AI-readable sections added from guides.tsx, plus the trade page links.
 
    The Dallas–Fort Worth kit with its own hero: a centred heading over a
    browser window holding the build photo, with floating Core Web Vitals,
@@ -154,7 +161,7 @@ const SERVICES: Service[] = [
   },
   {
     icon: <SiWordpress />,
-    title: "WordPress Website Builds",
+    title: "WordPress Web Design",
     desc: "Responsive WordPress sites your team can edit in minutes, tuned for speed and connected to your Google Business Profile.",
     points: [
       "Simple page editing",
@@ -167,7 +174,7 @@ const SERVICES: Service[] = [
   {
     icon: <FiShoppingCart />,
     title: "Ecommerce and Shopify Stores",
-    desc: "Online stores with quick-loading product pages and a safe checkout. Brand-new businesses can bundle a store into LaunchPad.",
+    desc: "Ecommerce website design with quick-loading product pages and a safe checkout. Brand-new businesses can bundle a store into LaunchPad.",
     points: [
       "Search-ready product pages",
       "Secure checkout",
@@ -329,12 +336,24 @@ const HUB_RIGHT: HubApp[] = [
 const REVIEWS_WIDGET =
   "https://cdn.trustindex.io/loader.js?bedc2ba73f755349bf36a19f52c";
 
+/* Lead form, in the hero and in the contact block at the end. */
+const FORM_PROPS = {
+  formType: "web-design",
+  badge: "Free consultation",
+  title: "Plan Your New Website",
+  subtitle: "Takes a minute, with no commitment.",
+  submitText: "Request My Free Consultation",
+  messageLabel: "Tell us about your project",
+  messagePlaceholder:
+    "Your business, your goals and what the new site should do",
+};
+
 /* Hero background "+" marks (% of the hero box). */
 const MARKS: [number, number][] = [
   [5, 12],
-  [11, 30],
+  [1.2, 34],
   [94, 10],
-  [89, 28],
+  [98, 32],
   [28, 5],
   [72, 6],
 ];
@@ -369,54 +388,55 @@ export function WebDesignPage() {
             ))}
           </span>
 
-          {/* Centred hero (owner, 24 Oct): copy on top, then a laptop and
-              phone showing one website design (chosen after a photo hero and
-              a four-card bento were rejected). */}
-          <Wrap className="tw:text-center">
-            <Strip
-              as="h1"
-              id="wd-h1"
-              size="heroWide"
-              className="tw:mx-auto tw:max-w-[1180px] tw:text-balance"
-            >
-              {/* Two lines on desktop (owner, 25 Oct). */}
-              Website <InlineBrowser id="wd-browser-h1" /> Design Services That
-              Bring Small Businesses More Customers
-            </Strip>
-            <p
-              className={cx(
-                LEAD,
-                "tw:mx-auto tw:mt-7 tw:max-w-[780px] tw:text-balance",
-              )}
-            >
-              We&apos;re a website design company for small and mid-size
-              businesses. Each site is custom designed, quick on phones and
-              structured for Google and AI search, with click-to-call, booking
-              and lead tracking ready on launch day. You own all of it.
-            </p>
-            <div className="tw:mt-8 tw:flex tw:flex-wrap tw:items-center tw:justify-center tw:gap-3">
-              <Pill href={CONTACT} fullOnPhone>
-                {CTA}
-              </Pill>
-              <Pill
-                href={SITE_CONTACT.phoneHref}
-                tone="outline"
-                size="md"
-                fullOnPhone
-              >
-                <FiPhone aria-hidden="true" />
-                Call {SITE_CONTACT.phoneDisplay}
-              </Pill>
-            </div>
-            <TrustLogos
-              mapHref={SITE_CONTACT.mapHref}
-              size="row"
-              className="tw:mt-10"
-            />
-
-            {/* Laptop and phone showing one website design. */}
-            <div className="tw:mt-16 tw:text-left tw:max-bssm:mt-12">
-              <LaptopPhoneSite />
+          {/* Copy left, contact form right (owner, 29 Dec 2026). Tablets and
+              phones stack: copy, then the form. */}
+          <Wrap>
+            <div className="tw:grid tw:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] tw:items-center tw:gap-14 tw:max-bsxl:gap-9 tw:max-bslg:grid-cols-1 tw:max-bslg:gap-12">
+              <div>
+                <Strip
+                  as="h1"
+                  id="wd-h1"
+                  size="heroWide"
+                  className="tw:text-balance tw:bslg:text-[clamp(36px,3.8vw,58px)]"
+                >
+                  Website <InlineBrowser id="wd-browser-h1" /> Design Services
+                  That Bring Small Businesses More Customers
+                </Strip>
+                <p className={cx(LEAD, "tw:mt-6 tw:max-w-[60ch]")}>
+                  We&apos;re a website design company for small and mid-size
+                  businesses. Each site is custom designed, quick on phones and
+                  structured for Google and AI search, with click-to-call,
+                  booking and lead tracking ready on launch day. You own all of
+                  it.
+                </p>
+                <p className={cx(LEAD, "tw:mt-4 tw:max-w-[60ch]")}>
+                  Need a first site, a redesign or an online store? We plan the
+                  pages with you, you approve each one, and we test them on real
+                  screen sizes before launch, all for one fixed price.
+                </p>
+                <div className="tw:mt-8 tw:flex tw:flex-wrap tw:items-center tw:gap-3">
+                  <Pill href="#wd-hero-form" fullOnPhone>
+                    {CTA}
+                  </Pill>
+                  <Pill
+                    href={SITE_CONTACT.phoneHref}
+                    tone="outline"
+                    size="md"
+                    fullOnPhone
+                  >
+                    <FiPhone aria-hidden="true" />
+                    Call {SITE_CONTACT.phoneDisplay}
+                  </Pill>
+                </div>
+                <TrustLogos
+                  mapHref={SITE_CONTACT.mapHref}
+                  size="row"
+                  className="tw:mt-9 tw:justify-start tw:gap-x-8"
+                />
+              </div>
+              <div id="wd-hero-form" className="tw:scroll-mt-28">
+                <ServiceLeadForm {...FORM_PROPS} />
+              </div>
             </div>
           </Wrap>
         </section>
@@ -490,19 +510,17 @@ export function WebDesignPage() {
                   foot="You own the domain, design and content"
                 />
               </div>
-              {/* Owner's image (24 Oct). Same width as the first version, height
-                  back to the old photo's 460 / 420 px (owner); the image fills
-                  the box from the top, so the headline and dashboards stay
-                  whole and only the bottom of the desk scene is trimmed.
-                  Tablets and phones show the whole 4:3 image. */}
-              <div className="tw:relative tw:h-[460px] tw:overflow-hidden tw:rounded-(--r-xl) tw:bg-(--panel) tw:max-bsxl:h-[420px] tw:max-bslg:aspect-[1448/1086] tw:max-bslg:h-auto tw:max-bslg:w-full tw:max-bslg:max-w-[560px] tw:max-bslg:justify-self-center">
-                <Image
-                  src="/images/webdesign/website-design-services.webp"
-                  alt="Website design services: a homepage designed on a desktop and taken from wireframe to design to a responsive mobile layout"
-                  fill
-                  sizes="(max-width: 991px) 560px, 62vw"
-                  className="tw:object-cover tw:object-top"
-                />
+              {/* The animated laptop and phone, moved here from the hero in place
+                  of the photo (owner, 29 Dec 2026). The box keeps the photo's
+                  size; the animation scales with its width to fit. */}
+              <div
+                className="tw:relative tw:grid tw:h-[460px] tw:place-items-center tw:overflow-hidden tw:rounded-(--r-xl) tw:[background:radial-gradient(circle_at_82%_12%,rgba(49,87,245,0.14),transparent_46%),linear-gradient(160deg,#eef3ff_0%,#f6f8fd_100%)] tw:max-bsxl:h-[420px] tw:max-bslg:aspect-[1448/1086] tw:max-bslg:h-auto tw:max-bslg:w-full tw:max-bslg:max-w-[560px] tw:max-bslg:justify-self-center"
+                role="img"
+                aria-label="Website design services: a homepage taken from wireframe to finished design on a laptop, with the matching mobile layout on a phone"
+              >
+                <div className="tw:w-[92%] tw:max-w-[600px] tw:max-bsxl:max-w-[540px]">
+                  <LaptopPhoneSite />
+                </div>
               </div>
             </div>
           </Wrap>
@@ -575,6 +593,8 @@ export function WebDesignPage() {
           </Wrap>
         </Section>
 
+        <GuideSection block={WEB_COMPARE} />
+
         {/* ===================================================== HOW WE WIN */}
         <Section labelledBy="wd-win-h" tone="white">
           <Wrap>
@@ -644,7 +664,7 @@ export function WebDesignPage() {
                     "tw:mt-[22px] tw:mb-[26px] tw:max-w-[54ch]",
                   )}
                 >
-                  Senior people, a fixed price and a website in your name.
+                  One team, a fixed price and a website in your name.
                 </p>
                 <ol className="tw:grid tw:gap-2">
                   {WHY.map((card, i) => (
@@ -770,6 +790,8 @@ export function WebDesignPage() {
           </Wrap>
         </Section>
 
+        <GuideSection block={WEB_FIX_OR_NEW} />
+
         {/* ======================================================= DARK CARD */}
         <Section labelledBy="wd-band-h">
           <Wrap flushOnPhone>
@@ -789,8 +811,9 @@ export function WebDesignPage() {
                 </Strip>
                 <p className="tw:mt-6 tw:max-w-[56ch] tw:text-lg/[1.65] tw:text-[#b7c4dd]">
                   Many older sites look fine yet load slowly, hide the phone
-                  number and track nothing. A rebuild fixes all three, and every
-                  ranking page and URL is carried over.
+                  number and track nothing. A rebuild fixes all three. Pages
+                  that rank are kept, and every old address leads to its new
+                  one.
                 </p>
                 <p
                   className={cx(
@@ -798,24 +821,7 @@ export function WebDesignPage() {
                     "tw:mt-6 tw:max-w-[56ch] tw:text-lg/[1.65] tw:text-[#b7c4dd]",
                   )}
                 >
-                  Looking for a local plan? See{" "}
-                  <Link href="/services/delaware/web-design">
-                    Delaware web design
-                  </Link>{" "}
-                  and <Link href="/services/delaware/seo">Delaware SEO</Link>,
-                  or our{" "}
-                  <Link href="/services/dallas-fort-worth/web-design-agency">
-                    Dallas–Fort Worth web design agency
-                  </Link>
-                  ,{" "}
-                  <Link href="/services/nyc/web-design">
-                    small business web design in NYC
-                  </Link>{" "}
-                  and{" "}
-                  <Link href="/services/florida/web-design">
-                    Florida web design
-                  </Link>{" "}
-                  pages. Need a site for your trade? Browse the{" "}
+                  Need a site for your trade? Browse the{" "}
                   <Link href="/industries">industries we work with</Link>.
                 </p>
                 <Pill
@@ -854,6 +860,8 @@ export function WebDesignPage() {
             />
           </Wrap>
         </Section>
+
+        <GuideSection block={WEB_AI_READY} />
 
         {/* ========================================================= REVIEWS */}
         <Section labelledBy="wd-love-h">
@@ -899,7 +907,8 @@ export function WebDesignPage() {
                 Small Business Website Design FAQs
               </h2>
               <p className={cx(LEAD, "tw:mx-auto tw:mt-5 tw:max-w-[64ch]")}>
-                Timelines, ownership, platforms and search, in plain answers.
+                Timelines, ownership, editing, accessibility and what to ask
+                before you hire.
               </p>
             </div>
             <div className="tw:mx-auto tw:max-w-[1080px] tw:rounded-[32px] tw:bg-white tw:px-11 tw:py-2 tw:max-bsmd:px-6 tw:max-bsmd:py-1 tw:max-bssm:rounded-3xl tw:max-bssm:px-5">
@@ -923,6 +932,7 @@ export function WebDesignPage() {
                 </details>
               ))}
             </div>
+            <RelatedReading reading={WEB_TRADES} />
           </Wrap>
         </Section>
 
@@ -1015,16 +1025,7 @@ export function WebDesignPage() {
                   </p>
                 </div>
                 <div className="tw:w-full">
-                  <ServiceLeadForm
-                    formType="web-design"
-                    badge="Free consultation"
-                    title="Plan Your New Website"
-                    subtitle="Takes a minute, with no commitment."
-                    submitText="Request My Free Consultation"
-                    defaultServices={["Web Design"]}
-                    messageLabel="Tell us about your project"
-                    messagePlaceholder="Your business, your goals and what the new site should do"
-                  />
+                  <ServiceLeadForm {...FORM_PROPS} idPrefix="slf-end" />
                 </div>
               </div>
             </div>

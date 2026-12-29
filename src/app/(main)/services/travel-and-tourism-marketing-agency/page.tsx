@@ -1,9 +1,7 @@
 /*
- * TRAVEL AND TOURISM MARKETING AGENCY — redesign draft (26 Oct 2026) of
- * /services/travel-and-tourism-marketing-agency (live page lives in the
- * (landing) group with its own header/footer). Industry template with the
- * new background-video hero. Noindex until the owner approves the swap;
- * canonical and schema point at the live URL.
+ * TRAVEL AND TOURISM MARKETING AGENCY (live since 26 Oct 2026). Industry
+ * template with the background-video hero; the copy, FAQs and sources live
+ * in the content file.
  */
 
 import { IndustryTemplate } from "@/components/rd/industry/IndustryTemplate";

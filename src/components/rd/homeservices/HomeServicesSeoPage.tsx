@@ -51,6 +51,7 @@ import {
   cx,
 } from "@/components/rd/dfw-kit/primitives";
 import { BannerLoops, GRAIN } from "@/components/rd/dfw-kit/banner";
+import { GuideSection, RelatedReading } from "@/components/rd/dfw-kit/guide";
 import {
   AvatarPh,
   GoogleG,
@@ -68,7 +69,6 @@ import {
   InlineHousePin,
   JobsMini,
   RankMini,
-  RankScanUi,
   SearchSurfacesUi,
   TerritoryBoardUi,
   WhyChoosePanels,
@@ -86,14 +86,16 @@ import {
   RED_FLAGS,
   WHY_ITEMS,
 } from "./content";
+import { HS_AI, HS_CHANNELS, HS_JOBS, HS_READING } from "./guides";
 
 const ServiceLeadForm = dynamic(
   () => import("@/app/components/ServiceLeadForm"),
 );
 
 /* ---------------------------------------------------------------------------
-   LOCAL SEO FOR HOME SERVICES — redesign draft (24 Oct 2026),
-   /services/local-seo-for-home-services-2 (noindex).
+   LOCAL SEO FOR HOME SERVICES, live at
+   /services/local-seo-for-home-services since 26 Oct 2026 (built 24 Oct as
+   a draft).
 
    The site's top page for clicks and impressions. Layout, sections, the
    13 H2s (same order), the 11 FAQs, every internal link, both lead forms
@@ -119,6 +121,11 @@ const ServiceLeadForm = dynamic(
    - The READY block links the Maps rank checker.
    - The audit block lists phone and email only (owner, 26 Nov 2026: the
      office address stays in the footer and on the contact page).
+
+   29 Dec 2026 (owner: form on the right of the hero): copy left, audit
+   form right, rank scan full width below them. New sections from
+   guides.tsx: jobs by type, SEO against ads and lead sites, AI answers;
+   reading links under the FAQ; FAQ 15 → 18.
 --------------------------------------------------------------------------- */
 
 const FORM_ID = "local-seo-home-top";
@@ -182,7 +189,11 @@ const PRO_ICONS: { icon: ReactNode; tone: string }[] = [
 ];
 
 /* Google's three local factors, in DEFINE order. */
-const FACTOR_ICONS = [<FiSearch key="r" />, <FiNavigation key="d" />, <FiStar key="p" />];
+const FACTOR_ICONS = [
+  <FiSearch key="r" />,
+  <FiNavigation key="d" />,
+  <FiStar key="p" />,
+];
 
 /* Franchise points, in FRANCHISE order. */
 const FRANCHISE_ICONS = [
@@ -288,9 +299,9 @@ const REVIEWS_WIDGET =
 /* Hero background "+" marks (% of the hero box). */
 const MARKS: [number, number][] = [
   [5, 13],
-  [12, 30],
+  [1.2, 34],
   [94, 11],
-  [88, 27],
+  [98, 32],
   [27, 6],
   [73, 5],
 ];
@@ -363,56 +374,51 @@ export function HomeServicesSeoPage() {
             ))}
           </span>
 
-          <Wrap className="tw:text-center">
-            <Strip
-              as="h1"
-              id="hs-h1"
-              size="heroWide"
-              className="tw:mx-auto tw:max-w-[1080px] tw:text-balance"
-            >
-              Home Services SEO <InlineHousePin id="hs-house-h1" /> for More
-              Calls and Booked Jobs
-            </Strip>
-            <p
-              className={cx(
-                LEAD,
-                "tw:mx-auto tw:mt-7 tw:max-w-[880px] tw:text-balance",
-              )}
-            >
-              Zonic Media provides local SEO for home service businesses:
-              plumbers, HVAC techs, roofers, electricians and remodelers. We
-              tune your Google Business Profile, service-area pages, reviews and
-              citations so you show up in the Map Pack, the top organic results
-              and AI answers, and nearby searches turn into booked jobs.
-            </p>
-            <div className="tw:mt-8 tw:flex tw:flex-wrap tw:items-center tw:justify-center tw:gap-3">
-              <Pill href={SITE_CONTACT.phoneHref} fullOnPhone>
-                <FiPhone aria-hidden="true" />
-                {SITE_CONTACT.phoneDisplay}
-              </Pill>
-              <Pill href={AUDIT} tone="outline" size="md" fullOnPhone>
-                <FiUser aria-hidden="true" />
-                Book a Free Local SEO Audit
-              </Pill>
-            </div>
-            <TrustLogos
-              mapHref={SITE_CONTACT.mapHref}
-              size="row"
-              className="tw:mt-10"
-            />
-          </Wrap>
-
-          {/* Rank scan (left) and the audit form (right, as on the live
-              page's hero; first on tablets and phones so the form stays
-              near the top). */}
+          {/* Copy left, audit form right (owner, 29 Dec 2026). Tablets and
+              phones stack: copy, then the form. */}
           <Wrap>
-            <div className="tw:mx-auto tw:mt-14 tw:grid tw:max-w-[1180px] tw:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] tw:items-stretch tw:gap-6 tw:max-bslg:grid-cols-1 tw:max-bssm:mt-10">
-              <RankScanUi />
-              <div
-                id={FORM_ID}
-                className="tw:scroll-mt-28 tw:max-bslg:order-first"
-              >
-                <Label>Your Map Pack rank in every town you serve</Label>
+            <div className="tw:grid tw:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] tw:items-center tw:gap-14 tw:max-bsxl:gap-9 tw:max-bslg:grid-cols-1 tw:max-bslg:gap-12">
+              <div>
+                <Strip
+                  as="h1"
+                  id="hs-h1"
+                  size="heroWide"
+                  className="tw:text-balance tw:bslg:text-[clamp(38px,4vw,62px)]"
+                >
+                  Home Services SEO <InlineHousePin id="hs-house-h1" /> for More
+                  Calls and Booked Jobs
+                </Strip>
+                <p className={cx(LEAD, "tw:mt-6 tw:max-w-[60ch]")}>
+                  Zonic Media provides local SEO for home service businesses:
+                  plumbers, HVAC techs, roofers, electricians and remodelers. We
+                  tune your Google Business Profile, service-area pages, reviews
+                  and citations so you show up in the Map Pack, the top organic
+                  results and AI answers, and nearby searches turn into booked
+                  jobs.
+                </p>
+                <p className={cx(LEAD, "tw:mt-4 tw:max-w-[60ch]")}>
+                  You don&apos;t need to know SEO to start. Tell us the jobs and
+                  towns you want more of, and we build the plan around them.
+                  Each month you see what we did, what moved and what comes
+                  next, with no long-term contract.
+                </p>
+                <div className="tw:mt-8 tw:flex tw:flex-wrap tw:items-center tw:gap-3">
+                  <Pill href={SITE_CONTACT.phoneHref} fullOnPhone>
+                    <FiPhone aria-hidden="true" />
+                    {SITE_CONTACT.phoneDisplay}
+                  </Pill>
+                  <Pill href={AUDIT} tone="outline" size="md" fullOnPhone>
+                    <FiUser aria-hidden="true" />
+                    Book a Free Local SEO Audit
+                  </Pill>
+                </div>
+                <TrustLogos
+                  mapHref={SITE_CONTACT.mapHref}
+                  size="row"
+                  className="tw:mt-9 tw:justify-start tw:gap-x-8"
+                />
+              </div>
+              <div id={FORM_ID} className="tw:scroll-mt-28">
                 <ServiceLeadForm {...FORM_PROPS} />
               </div>
             </div>
@@ -700,6 +706,8 @@ export function HomeServicesSeoPage() {
           </Wrap>
         </Section>
 
+        <GuideSection block={HS_JOBS} />
+
         {/* ========================================================= PROCESS */}
         {/* 1 Dec 2026: the order of work. Each month's ticks turn green in
             turn (de-dot-1…4 on the shared 8s loop). */}
@@ -820,6 +828,8 @@ export function HomeServicesSeoPage() {
           </Wrap>
         </Section>
 
+        <GuideSection block={HS_AI} />
+
         {/* ======================================================= FRANCHISE */}
         {/* 1 Dec 2026: franchise and multi-location phrases (about 1,000
             searches a month) had no page on the site. Bento grid (owner,
@@ -860,7 +870,9 @@ export function HomeServicesSeoPage() {
                     >
                       {FRANCHISE_ICONS[i]}
                     </span>
-                    <h3 className="tw:mt-3.5 tw:text-[19px]/[1.3]">{pt.title}</h3>
+                    <h3 className="tw:mt-3.5 tw:text-[19px]/[1.3]">
+                      {pt.title}
+                    </h3>
                     <p className="tw:mt-1.5 tw:text-[16px]/[1.6] tw:text-(--text)">
                       {pt.body}
                     </p>
@@ -873,6 +885,8 @@ export function HomeServicesSeoPage() {
             </div>
           </Wrap>
         </Section>
+
+        <GuideSection block={HS_CHANNELS} />
 
         {/* =========================================================== READY */}
         <Section labelledBy="hs-ready-h">
@@ -1095,6 +1109,7 @@ export function HomeServicesSeoPage() {
                 </details>
               ))}
             </div>
+            <RelatedReading reading={HS_READING} />
           </Wrap>
         </Section>
 
@@ -1160,7 +1175,7 @@ export function HomeServicesSeoPage() {
                 </ul>
               </div>
               <div className="tw:w-full">
-                <ServiceLeadForm {...FORM_PROPS} />
+                <ServiceLeadForm {...FORM_PROPS} idPrefix="slf-end" />
               </div>
             </div>
           </Wrap>

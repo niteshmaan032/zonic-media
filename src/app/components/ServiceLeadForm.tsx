@@ -46,6 +46,11 @@ type ServiceLeadFormProps = {
    * `serviceOptions`; forms without a picker submit no service.
    */
   defaultServices?: string[];
+  /**
+   * Prefix for the field ids. Set it on the second form when a page shows
+   * two, so every label still points at its own field.
+   */
+  idPrefix?: string;
 };
 
 export default function ServiceLeadForm({
@@ -60,6 +65,7 @@ export default function ServiceLeadForm({
   showBusinessName = true,
   serviceOptions,
   serviceBesideEmail = false,
+  idPrefix = "slf",
 }: ServiceLeadFormProps) {
   const serviceInRow = Boolean(
     serviceBesideEmail && serviceOptions && !showBusinessName,
@@ -149,11 +155,11 @@ export default function ServiceLeadForm({
   // serviceBesideEmail is set (and there is no Business Name field).
   const serviceField = serviceOptions ? (
     <>
-      <label className="slf-label" htmlFor="slf-service">
+      <label className="slf-label" htmlFor={`${idPrefix}-service`}>
         What can we help with?
       </label>
       <select
-        id="slf-service"
+        id={`${idPrefix}-service`}
         defaultValue=""
         aria-invalid={errors.service ? "true" : "false"}
         {...register("service", {
@@ -169,9 +175,7 @@ export default function ServiceLeadForm({
           </option>
         ))}
       </select>
-      {errors.service && (
-        <p className="slf-error">{errors.service.message}</p>
-      )}
+      {errors.service && <p className="slf-error">{errors.service.message}</p>}
     </>
   ) : null;
 
@@ -179,7 +183,12 @@ export default function ServiceLeadForm({
     <div className={`slf${card ? " slf--card" : ""}`}>
       {badge && (
         <span className="slf-badge">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+          >
             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
             <path d="m9 11 3 3L22 4" />
           </svg>
@@ -192,30 +201,38 @@ export default function ServiceLeadForm({
       <form onSubmit={handleSubmit(onSubmit)} noValidate>
         <div className="slf-row">
           <div className="slf-col">
-            <label className="slf-label" htmlFor="slf-name">
+            <label className="slf-label" htmlFor={`${idPrefix}-name`}>
               Full name
             </label>
             <input
-              id="slf-name"
+              id={`${idPrefix}-name`}
               type="text"
               placeholder="Your name"
               autoComplete="name"
               aria-invalid={errors.fullName ? "true" : "false"}
               {...register("fullName", {
                 required: "Full name is required.",
-                minLength: { value: 2, message: "Full name must be at least 2 characters." },
-                maxLength: { value: 100, message: "Full name must be at most 100 characters." },
+                minLength: {
+                  value: 2,
+                  message: "Full name must be at least 2 characters.",
+                },
+                maxLength: {
+                  value: 100,
+                  message: "Full name must be at most 100 characters.",
+                },
               })}
             />
-            {errors.fullName && <p className="slf-error">{errors.fullName.message}</p>}
+            {errors.fullName && (
+              <p className="slf-error">{errors.fullName.message}</p>
+            )}
           </div>
 
           <div className="slf-col">
-            <label className="slf-label" htmlFor="slf-phone">
+            <label className="slf-label" htmlFor={`${idPrefix}-phone`}>
               Phone number
             </label>
             <input
-              id="slf-phone"
+              id={`${idPrefix}-phone`}
               type="tel"
               placeholder="(555) 555-5555"
               autoComplete="tel"
@@ -233,17 +250,19 @@ export default function ServiceLeadForm({
                 },
               })}
             />
-            {errors.contact && <p className="slf-error">{errors.contact.message}</p>}
+            {errors.contact && (
+              <p className="slf-error">{errors.contact.message}</p>
+            )}
           </div>
         </div>
 
         <div className="slf-row">
           <div className="slf-col">
-            <label className="slf-label" htmlFor="slf-email">
+            <label className="slf-label" htmlFor={`${idPrefix}-email`}>
               Email
             </label>
             <input
-              id="slf-email"
+              id={`${idPrefix}-email`}
               type="email"
               placeholder="you@business.com"
               autoComplete="email"
@@ -256,26 +275,34 @@ export default function ServiceLeadForm({
                 },
               })}
             />
-            {errors.email && <p className="slf-error">{errors.email.message}</p>}
+            {errors.email && (
+              <p className="slf-error">{errors.email.message}</p>
+            )}
           </div>
 
           {serviceInRow && <div className="slf-col">{serviceField}</div>}
 
           {showBusinessName && (
             <div className="slf-col">
-              <label className="slf-label" htmlFor="slf-biz">
+              <label className="slf-label" htmlFor={`${idPrefix}-biz`}>
                 Business name
               </label>
               <input
-                id="slf-biz"
+                id={`${idPrefix}-biz`}
                 type="text"
                 placeholder="Your business"
                 autoComplete="organization"
                 aria-invalid={errors.businessName ? "true" : "false"}
                 {...register("businessName", {
                   required: "Business name is required.",
-                  minLength: { value: 2, message: "Business name must be at least 2 characters." },
-                  maxLength: { value: 100, message: "Business name must be at most 100 characters." },
+                  minLength: {
+                    value: 2,
+                    message: "Business name must be at least 2 characters.",
+                  },
+                  maxLength: {
+                    value: 100,
+                    message: "Business name must be at most 100 characters.",
+                  },
                 })}
               />
               {errors.businessName && (
@@ -287,21 +314,29 @@ export default function ServiceLeadForm({
 
         {!serviceInRow && serviceField}
 
-        <label className="slf-label" htmlFor="slf-message">
+        <label className="slf-label" htmlFor={`${idPrefix}-message`}>
           {messageLabel}
         </label>
         <textarea
-          id="slf-message"
+          id={`${idPrefix}-message`}
           rows={3}
           placeholder={messagePlaceholder}
           aria-invalid={errors.message ? "true" : "false"}
           {...register("message", {
             required: "Message is required.",
-            minLength: { value: 5, message: "Message must be at least 5 characters." },
-            maxLength: { value: 1800, message: "Message must be at most 1800 characters." },
+            minLength: {
+              value: 5,
+              message: "Message must be at least 5 characters.",
+            },
+            maxLength: {
+              value: 1800,
+              message: "Message must be at most 1800 characters.",
+            },
           })}
         ></textarea>
-        {errors.message && <p className="slf-error">{errors.message.message}</p>}
+        {errors.message && (
+          <p className="slf-error">{errors.message.message}</p>
+        )}
 
         <div className="slf-recaptcha">
           <RecaptchaCheckbox
@@ -320,7 +355,9 @@ export default function ServiceLeadForm({
           onChange={setSmsConsent}
         />
 
-        {submitError && <p className="slf-error slf-error-center">{submitError}</p>}
+        {submitError && (
+          <p className="slf-error slf-error-center">{submitError}</p>
+        )}
 
         <button type="submit" className="slf-submit" disabled={isSubmitting}>
           {isSubmitting ? (
@@ -335,7 +372,12 @@ export default function ServiceLeadForm({
           ) : (
             <>
               {submitText}
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+              >
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
             </>

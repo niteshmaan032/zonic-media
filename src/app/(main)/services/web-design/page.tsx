@@ -1,9 +1,8 @@
 /*
- * WEB DESIGN SERVICE PAGE — redesign draft (23 Oct 2026). Markup and copy
+ * WEB DESIGN SERVICE PAGE, live and indexable since 26 Oct 2026. Markup and copy
  * live in src/components/rd/webdesign/ (WebDesignPage.tsx, webDesignUi.tsx,
- * content.ts) so Tailwind always scans them; this route only holds metadata
- * and JSON-LD. Noindex, canonical to the live /services/web-design, which
- * stays untouched until the owner approves the swap.
+ * guides.tsx, content.ts) so Tailwind always scans them; this route only
+ * holds metadata and JSON-LD.
  */
 
 import type { Metadata } from "next";
@@ -20,7 +19,7 @@ export const metadata: Metadata = {
     absolute: "Website Design Company | Small Business Web Design Services",
   },
   description:
-    "Website design services for small businesses: custom, mobile-first sites built for Google, with click-to-call and lead tracking. Redesigns, WordPress, Shopify.",
+    "Website design services for small business: custom, mobile-first sites built for Google, with click-to-call and lead tracking. Redesigns, WordPress, Shopify.",
   keywords: [
     "website design services",
     "website design company",
@@ -37,7 +36,6 @@ export const metadata: Metadata = {
     "ecommerce website design",
   ],
   alternates: { canonical: "/services/web-design" },
-  // Redesign draft: out of the index until it replaces /services/web-design.
   openGraph: {
     images: [
       {
@@ -78,10 +76,49 @@ const serviceJsonLd = {
     "Zonic Media designs and builds custom websites for small and mid-size businesses: new sites, redesigns, WordPress and Shopify builds, ad landing pages and user experience design, each with SEO structure, schema and call and form tracking.",
   url: `${SITE_URL}/services/web-design`,
   provider: { "@id": `${SITE_URL}/#organization` },
-  areaServed: { "@type": "Country", name: "United States" },
   audience: {
     "@type": "BusinessAudience",
     name: "Small and mid-size businesses that want a website that brings in customers",
+  },
+  // The six service cards on the page.
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Website design services",
+    itemListElement: [
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Custom small business websites",
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Website redesign and migration",
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: "WordPress website builds" },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Ecommerce and Shopify stores",
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: "Ad landing page design" },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: "User experience design" },
+      },
+    ],
   },
   offers: {
     "@type": "Offer",

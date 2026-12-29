@@ -57,7 +57,9 @@ export function Steps({ items }: { items: Step[] }) {
               <span
                 className={cx(
                   "tw:grid tw:size-7 tw:place-items-center tw:rounded-full tw:text-[13px] tw:font-medium tw:transition",
-                  on ? "tw:bg-white tw:text-black" : "tw:bg-white/20 tw:text-white/80",
+                  on
+                    ? "tw:bg-white tw:text-black"
+                    : "tw:bg-white/20 tw:text-white/80",
                 )}
                 aria-hidden="true"
               >
@@ -107,7 +109,13 @@ export function Steps({ items }: { items: Step[] }) {
         })}
       </ol>
       <div key={active} className="cg-in">
-        {active === 0 ? <CheckUi /> : active === 1 ? <ProfileUi /> : <ReportUi />}
+        {active === 0 ? (
+          <CheckUi />
+        ) : active === 1 ? (
+          <ProfileUi />
+        ) : (
+          <ReportUi />
+        )}
       </div>
     </div>
   );
@@ -122,7 +130,10 @@ function CheckUi() {
     { q: "who installs tankless water heaters", named: false },
   ];
   return (
-    <DemoFrame className={PANEL_H} label="Example: a ChatGPT visibility check across customer questions">
+    <DemoFrame
+      className={PANEL_H}
+      label="Example: a ChatGPT visibility check across customer questions"
+    >
       <b className="tw:text-[15px] tw:font-medium">ChatGPT visibility check</b>
       <p className="tw:mt-1 tw:text-[12.5px] tw:text-(--muted)">
         Questions your customers ask, and whether ChatGPT names you
@@ -144,7 +155,11 @@ function CheckUi() {
               )}
               style={{ animationDelay: `${0.7 + i * 0.45}s` }}
             >
-              {r.named ? <FiCheck aria-hidden="true" /> : <FiX aria-hidden="true" />}
+              {r.named ? (
+                <FiCheck aria-hidden="true" />
+              ) : (
+                <FiX aria-hidden="true" />
+              )}
               {r.named ? "Named" : "Not named"}
             </span>
           </li>
@@ -157,7 +172,10 @@ function CheckUi() {
         <span className="tw:text-(--muted)">Sources ChatGPT trusted</span>
         <span className="tw:mt-1.5 tw:flex tw:flex-wrap tw:gap-1.5">
           {["Your website", "A review site", "A local directory"].map((s) => (
-            <span key={s} className="tw:rounded-full tw:bg-white tw:px-2.5 tw:py-1 tw:text-(--ink-2)">
+            <span
+              key={s}
+              className="tw:rounded-full tw:bg-white tw:px-2.5 tw:py-1 tw:text-(--ink-2)"
+            >
               {s}
             </span>
           ))}
@@ -172,16 +190,30 @@ function ProfileUi() {
   const items = [
     "Claim approved",
     "ID check done by the owner",
-    "Logo and cover photo",
-    "Description and categories",
+    "Photos and contact details",
+    "Description and category",
     "Website and policies",
   ];
   return (
-    <DemoFrame className={PANEL_H} label="Example: a ChatGPT business profile completed and published">
+    <DemoFrame
+      className={PANEL_H}
+      label="Example: a ChatGPT business profile completed and published"
+    >
       <div className="tw:flex tw:items-center tw:gap-5 tw:max-bssm:flex-col tw:max-bssm:items-start">
         <div className="tw:relative tw:size-28 tw:flex-none">
-          <svg viewBox="0 0 100 100" className="tw:size-full tw:-rotate-90" aria-hidden="true">
-            <circle cx="50" cy="50" r="42" fill="none" stroke="#f1f4f9" strokeWidth="9" />
+          <svg
+            viewBox="0 0 100 100"
+            className="tw:size-full tw:-rotate-90"
+            aria-hidden="true"
+          >
+            <circle
+              cx="50"
+              cy="50"
+              r="42"
+              fill="none"
+              stroke="#f1f4f9"
+              strokeWidth="9"
+            />
             <circle
               cx="50"
               cy="50"
@@ -203,7 +235,9 @@ function ProfileUi() {
           </span>
         </div>
         <div className="tw:min-w-0 tw:flex-1">
-          <b className="tw:text-[15px] tw:font-medium">Profile ready to publish</b>
+          <b className="tw:text-[15px] tw:font-medium">
+            Profile ready to publish
+          </b>
           <ul className="tw:mt-3 tw:grid tw:gap-2">
             {items.map((label, i) => (
               <li
@@ -212,7 +246,10 @@ function ProfileUi() {
                 style={{ animationDelay: `${0.3 + i * 0.4}s` }}
               >
                 <span className="tw:grid tw:size-5 tw:flex-none tw:place-items-center tw:rounded-full tw:bg-(--green) tw:text-[11px] tw:text-white">
-                  <FiCheck className="tw:[stroke-width:3.5]" aria-hidden="true" />
+                  <FiCheck
+                    className="tw:[stroke-width:3.5]"
+                    aria-hidden="true"
+                  />
                 </span>
                 {label}
               </li>
@@ -239,7 +276,10 @@ function ReportUi() {
     "Insights reviewed together",
   ];
   return (
-    <DemoFrame className={PANEL_H} label="Example: a monthly ChatGPT visibility report with mentions trending up">
+    <DemoFrame
+      className={PANEL_H}
+      label="Example: a monthly ChatGPT visibility report with mentions trending up"
+    >
       <div className="tw:flex tw:items-center tw:justify-between">
         <b className="tw:text-[15px] tw:font-medium">Monthly ChatGPT report</b>
         <span className="tw:rounded-full tw:bg-(--panel) tw:px-2.5 tw:py-0.5 tw:text-[11.5px] tw:text-(--muted)">
@@ -247,8 +287,14 @@ function ReportUi() {
         </span>
       </div>
       <div className="tw:mt-4 tw:rounded-[12px] tw:p-3 tw:ring-1 tw:ring-(--line)">
-        <span className="tw:text-[12px] tw:text-(--muted)">Mentions in ChatGPT</span>
-        <svg viewBox="0 0 300 90" className="tw:mt-2 tw:h-24 tw:w-full" aria-hidden="true">
+        <span className="tw:text-[12px] tw:text-(--muted)">
+          Mentions in ChatGPT
+        </span>
+        <svg
+          viewBox="0 0 300 90"
+          className="tw:mt-2 tw:h-24 tw:w-full"
+          aria-hidden="true"
+        >
           <defs>
             <linearGradient id="cg-area" x1="0" x2="0" y1="0" y2="1">
               <stop offset="0" stopColor="#1d8bf1" stopOpacity="0.22" />
@@ -279,7 +325,10 @@ function ReportUi() {
             className="cg-in tw:flex tw:items-center tw:gap-2 tw:rounded-[10px] tw:bg-(--panel) tw:px-3 tw:py-2 tw:text-[12.5px]"
             style={{ animationDelay: `${0.4 + i * 0.3}s` }}
           >
-            <FiCheck className="tw:text-(--green) tw:[stroke-width:3]" aria-hidden="true" />
+            <FiCheck
+              className="tw:text-(--green) tw:[stroke-width:3]"
+              aria-hidden="true"
+            />
             {label}
           </li>
         ))}

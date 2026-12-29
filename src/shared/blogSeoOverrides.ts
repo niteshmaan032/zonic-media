@@ -15,6 +15,15 @@ export type BlogSeoOverride = {
 };
 
 export const BLOG_SEO_OVERRIDES: Record<string, BlogSeoOverride> = {
+  // 29 Dec 2026: the CMS title was "local seo services for small business" and
+  // the description a keyword list, so from 24 Dec Google showed this post for
+  // the service page's searches. Now it reads as the how-to guide it is;
+  // /services/local-seo-for-home-services keeps the hiring searches.
+  "local-seo-for-home-services": {
+    title: "How to Do Local SEO as a Contractor: Step-by-Step Guide",
+    description:
+      "A do-it-yourself guide for contractors: set up a service-area Business Profile, plan service and town pages, ask for reviews and win emergency searches.",
+  },
   // 27 Nov 2026: CMS title was identical to the H1 (Semrush "duplicate H1 and
   // title tags"); H1 kept, title built on the post's queries (get more
   // customers through google maps, google maps advertising). Description = CMS
@@ -64,11 +73,12 @@ export const BLOG_SEO_OVERRIDES: Record<string, BlogSeoOverride> = {
     description:
       "Google Maps and local search statistics for 2026: how many searches lead to a visit or call, Map Pack click share, review influence.",
   },
-  "how-pest-control-companies-can-recover-a-suspended-google-business-profile": {
-    title: "Pest Control Google Business Profile Suspended? The Fix",
-    description:
-      "Google Business Profile suspended for your pest control company? The common triggers for pest control listings, the evidence Google wants.",
-  },
+  "how-pest-control-companies-can-recover-a-suspended-google-business-profile":
+    {
+      title: "Pest Control Google Business Profile Suspended? The Fix",
+      description:
+        "Google Business Profile suspended for your pest control company? The common triggers for pest control listings, the evidence Google wants.",
+    },
   "why-hvac-companies-get-their-google-profiles-suspended-and-how-to-fix": {
     title: "HVAC Google Business Profile Suspended? Causes & Fixes",
     description:

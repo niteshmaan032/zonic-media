@@ -1,9 +1,8 @@
 /*
- * GOOGLE ADS SERVICE PAGE — redesign draft (24 Oct 2026). Markup and copy
+ * GOOGLE ADS SERVICE PAGE, live and indexable since 26 Oct 2026. Markup and copy
  * live in src/components/rd/googleads/ (GoogleAdsPage.tsx, googleAdsUi.tsx,
- * content.ts) so Tailwind always scans them; this route only holds metadata
- * and JSON-LD. Noindex, canonical to the live /services/google-ads, which
- * stays untouched until the owner approves the swap.
+ * guides.tsx, content.ts) so Tailwind always scans them; this route only
+ * holds metadata and JSON-LD.
  */
 
 import type { Metadata } from "next";
@@ -37,7 +36,6 @@ export const metadata: Metadata = {
     "google ads agency for small business",
   ],
   alternates: { canonical: "/services/google-ads" },
-  // Redesign draft: out of the index until it replaces /services/google-ads.
   openGraph: {
     images: [
       {
@@ -78,10 +76,47 @@ const serviceJsonLd = {
     "Zonic Media sets up and manages Google Ads for small and mid-size businesses: search campaigns, Local Services Ads and remarketing, with keyword and negative-keyword management, weekly ad tests, landing pages, call and form tracking and monthly lead reports. 0% ad-spend markup.",
   url: `${SITE_URL}/services/google-ads`,
   provider: { "@id": `${SITE_URL}/#organization` },
-  areaServed: { "@type": "Country", name: "United States" },
   audience: {
     "@type": "BusinessAudience",
     name: "Small and mid-size businesses that want more calls and leads from Google Ads",
+  },
+  // The six service cards on the page.
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Google Ads services",
+    itemListElement: [
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Google Search ads management",
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Local Services Ads management",
+          url: `${SITE_URL}/services/local-service-ads-agency`,
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: "Remarketing campaigns" },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: "Landing pages for ads" },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: "Call and lead tracking" },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: "Google Ads account audit" },
+      },
+    ],
   },
   offers: {
     "@type": "Offer",

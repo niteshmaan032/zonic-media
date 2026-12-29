@@ -24,9 +24,11 @@ import {
   COMPARE,
   CONTACT,
   CONTACT_ID,
+  ELIGIBLE,
   FAQ,
   FEATURES,
   HERO,
+  NEEDS,
   NICHES,
   PAGE_URL,
   SOURCES,
@@ -50,9 +52,10 @@ import { Steps } from "./Steps";
    band, black FAQ and a navy closing banner. Animated UI components take
    the place of the reference videos. Site header (layout) and footer.
 
-   Order: hero + chat demo → claim → facts → agent → insights → sources
-   ChatGPT reads → niches → 3 steps → verification problems → Business Hub
-   vs Google Business Profile → FAQ → banner → contact (phone, email,
+   Order: hero + chat demo → claim → facts → agent → insights → who can
+   claim → 3 steps → what you need (both tables 29 Dec 2026) →
+   verification problems → Business Hub vs Google Business Profile →
+   sources ChatGPT reads → niches → FAQ → banner → contact (phone, email,
    address beside the form) → related services → footer. Copy and research
    notes in ./content.ts (sources, problems and comparison added 18 Nov).
 --------------------------------------------------------------------------- */
@@ -90,7 +93,8 @@ function CtaPill({
         tone === "black" && "tw:bg-black tw:text-white tw:hover:bg-[#262626]",
         tone === "blue" &&
           "tw:bg-(--check) tw:text-white tw:shadow-[0_12px_28px_-14px_rgba(29,139,241,0.9)] tw:hover:bg-[#0f74d6]",
-        tone === "white" && "tw:bg-white tw:text-(--navy) tw:hover:bg-[#e8f3fe]",
+        tone === "white" &&
+          "tw:bg-white tw:text-(--navy) tw:hover:bg-[#e8f3fe]",
       )}
     >
       {children}
@@ -115,7 +119,9 @@ function PhonePill({ tone }: { tone: "light" | "dark" }) {
       <span
         className={cx(
           "tw:grid tw:size-9 tw:place-items-center tw:rounded-full",
-          tone === "light" ? "tw:bg-black tw:text-white" : "tw:bg-white tw:text-(--navy)",
+          tone === "light"
+            ? "tw:bg-black tw:text-white"
+            : "tw:bg-white tw:text-(--navy)",
         )}
         aria-hidden="true"
       >
@@ -199,7 +205,15 @@ function NicheTiles() {
 }
 
 /** Section heading + lead, centred, white on the dark bands. */
-function BandHeading({ id, title, lead }: { id: string; title: string; lead: string }) {
+function BandHeading({
+  id,
+  title,
+  lead,
+}: {
+  id: string;
+  title: string;
+  lead: string;
+}) {
   return (
     <div className="tw:mx-auto tw:mb-[clamp(32px,4vw,52px)] tw:max-w-[760px] tw:text-center">
       <h2
@@ -208,7 +222,12 @@ function BandHeading({ id, title, lead }: { id: string; title: string; lead: str
       >
         {title}
       </h2>
-      <p className="tw:mt-4 tw:text-[17px]/[1.65] tw:text-white/80">{lead}</p>
+      <p className="tw:text-balance tw:mt-4 tw:text-[17px]/[1.65] tw:text-white/80">
+        <Rich
+          text={lead}
+          linkClass="tw:text-white tw:underline tw:decoration-1 tw:underline-offset-[3px] tw:hover:opacity-75"
+        />
+      </p>
     </div>
   );
 }
@@ -222,10 +241,17 @@ function SourcesGrid() {
       className="tw:bg-black tw:py-[clamp(56px,6vw,96px)]"
     >
       <Wrap>
-        <BandHeading id="cg-sources-h" title={SOURCES.title} lead={SOURCES.lead} />
+        <BandHeading
+          id="cg-sources-h"
+          title={SOURCES.title}
+          lead={SOURCES.lead}
+        />
         <ul className="tw:grid tw:grid-cols-3 tw:gap-4 tw:max-bslg:grid-cols-2 tw:max-bssm:grid-cols-1">
           {SOURCES.items.map((s) => (
-            <li key={s.title} className="tw:rounded-[20px] tw:bg-(--demo) tw:p-6">
+            <li
+              key={s.title}
+              className="tw:rounded-[20px] tw:bg-(--demo) tw:p-6"
+            >
               <h3 className="tw:flex tw:items-center tw:gap-2.5 tw:text-[18px]/[1.35] tw:font-medium tw:text-(--ink)">
                 <FiCheck
                   className="tw:size-5 tw:flex-none tw:rounded-full tw:bg-(--check) tw:p-1 tw:text-white tw:[stroke-width:3.5]"
@@ -233,7 +259,7 @@ function SourcesGrid() {
                 />
                 {s.title}
               </h3>
-              <p className="tw:mt-3 tw:text-[15.5px]/[1.6] tw:text-(--ink-2)">
+              <p className="tw:mt-3 tw:text-[16px]/[1.6] tw:text-(--ink-2)">
                 <Rich text={s.body} />
               </p>
             </li>
@@ -253,7 +279,11 @@ function TroubleGrid() {
       className="tw:bg-black tw:py-[clamp(64px,7vw,104px)]"
     >
       <Wrap>
-        <BandHeading id="cg-problems-h" title={TROUBLE.title} lead={TROUBLE.lead} />
+        <BandHeading
+          id="cg-problems-h"
+          title={TROUBLE.title}
+          lead={TROUBLE.lead}
+        />
         <ul className="tw:grid tw:grid-cols-2 tw:gap-4 tw:max-bsmd:grid-cols-1">
           {TROUBLE.items.map((t) => (
             <li
@@ -270,11 +300,102 @@ function TroubleGrid() {
                 <h3 className="tw:text-[18px]/[1.4] tw:font-medium tw:text-white">
                   {t.problem}
                 </h3>
-                <p className="tw:mt-2 tw:text-[15.5px]/[1.65] tw:text-white/70">{t.fix}</p>
+                <p className="tw:mt-2 tw:text-[16px]/[1.65] tw:text-white/75">
+                  {t.fix}
+                </p>
               </div>
             </li>
           ))}
         </ul>
+      </Wrap>
+    </section>
+  );
+}
+
+/** Three-column table for the eligibility and "what you need" sections.
+    Rows become stacked cards on phones, so nothing scrolls sideways. */
+function PlanTable({
+  id,
+  title,
+  lead,
+  columns,
+  rows,
+  note,
+}: {
+  id: string;
+  title: string;
+  lead: string;
+  columns: string[];
+  rows: [string, string, string][];
+  note?: string;
+}) {
+  return (
+    <section
+      id={id}
+      aria-labelledby={`${id}-h`}
+      className="tw:bg-black tw:py-[clamp(56px,6vw,96px)]"
+    >
+      <Wrap>
+        <BandHeading id={`${id}-h`} title={title} lead={lead} />
+        <div className="tw:mx-auto tw:max-w-[1120px] tw:overflow-hidden tw:rounded-[22px] tw:bg-white/[0.05] tw:ring-1 tw:ring-white/10 tw:max-bsmd:rounded-none tw:max-bsmd:bg-transparent tw:max-bsmd:ring-0">
+          <table className="tw:w-full tw:table-fixed tw:border-collapse tw:text-left tw:text-[16px]/[1.55] tw:max-bsmd:block">
+            <thead className="tw:max-bsmd:sr-only">
+              <tr className="tw:border-b tw:border-(--hair)">
+                {columns.map((c, i) => (
+                  <th
+                    key={c}
+                    scope="col"
+                    className={cx(
+                      "tw:px-6 tw:py-5 tw:font-medium tw:text-white",
+                      i === 0 && "tw:w-[24%]",
+                    )}
+                  >
+                    {c}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="tw:max-bsmd:grid tw:max-bsmd:gap-3">
+              {rows.map((row) => (
+                <tr
+                  key={row[0]}
+                  className="tw:border-b tw:border-(--hair) tw:last:border-b-0 tw:max-bsmd:block tw:max-bsmd:rounded-[20px] tw:max-bsmd:border-0 tw:max-bsmd:bg-white/[0.07] tw:max-bsmd:p-5"
+                >
+                  <th
+                    scope="row"
+                    className="tw:px-6 tw:py-5 tw:align-top tw:text-[17px]/[1.4] tw:font-medium tw:text-white tw:max-bsmd:block tw:max-bsmd:p-0 tw:max-bsmd:text-[18px]"
+                  >
+                    {row[0]}
+                  </th>
+                  {[1, 2].map((c) => (
+                    <td
+                      key={c}
+                      className="tw:px-6 tw:py-5 tw:align-top tw:text-white/80 tw:max-bsmd:mt-3 tw:max-bsmd:block tw:max-bsmd:p-0"
+                    >
+                      <span
+                        className="tw:hidden tw:text-[14px] tw:font-medium tw:text-(--sky) tw:max-bsmd:block"
+                        aria-hidden="true"
+                      >
+                        {columns[c]}
+                      </span>
+                      {row[c]}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {note ? (
+          <p className="tw:mx-auto tw:mt-6 tw:max-w-[820px] tw:text-center tw:text-[16px]/[1.65] tw:text-white/80">
+            {note}
+          </p>
+        ) : null}
+        <div className="tw:mt-8 tw:text-center">
+          <CtaPill href={CONTACT_HREF} tone="blue">
+            {HERO.cta}
+          </CtaPill>
+        </div>
       </Wrap>
     </section>
   );
@@ -290,7 +411,11 @@ function CompareTable() {
       className="tw:bg-(--band) tw:py-[clamp(64px,7vw,104px)]"
     >
       <Wrap>
-        <BandHeading id="cg-compare-h" title={COMPARE.title} lead={COMPARE.lead} />
+        <BandHeading
+          id="cg-compare-h"
+          title={COMPARE.title}
+          lead={COMPARE.lead}
+        />
         <div className="tw:mx-auto tw:max-w-[1040px] tw:overflow-x-auto tw:rounded-[22px] tw:bg-black tw:ring-1 tw:ring-white/10">
           <table className="tw:w-full tw:min-w-[640px] tw:border-collapse tw:text-left tw:text-[15.5px]/[1.55]">
             <thead>
@@ -298,25 +423,44 @@ function CompareTable() {
                 <th scope="col" className="tw:w-[22%] tw:px-6 tw:py-5">
                   <span className="tw:sr-only">Feature</span>
                 </th>
-                <th scope="col" className="tw:px-6 tw:py-5 tw:font-medium tw:text-white">
+                <th
+                  scope="col"
+                  className="tw:px-6 tw:py-5 tw:font-medium tw:text-white"
+                >
                   <span className="tw:inline-flex tw:items-center tw:gap-2">
-                    <MdVerified className="tw:size-5 tw:text-(--check)" aria-hidden="true" />
+                    <MdVerified
+                      className="tw:size-5 tw:text-(--check)"
+                      aria-hidden="true"
+                    />
                     {COMPARE.columns[0]}
                   </span>
                 </th>
-                <th scope="col" className="tw:px-6 tw:py-5 tw:font-medium tw:text-white">
+                <th
+                  scope="col"
+                  className="tw:px-6 tw:py-5 tw:font-medium tw:text-white"
+                >
                   {COMPARE.columns[1]}
                 </th>
               </tr>
             </thead>
             <tbody>
               {COMPARE.rows.map(([label, hub, gbp]) => (
-                <tr key={label} className="tw:border-b tw:border-(--hair) tw:last:border-b-0">
-                  <th scope="row" className="tw:px-6 tw:py-4 tw:align-top tw:font-medium tw:text-white">
+                <tr
+                  key={label}
+                  className="tw:border-b tw:border-(--hair) tw:last:border-b-0"
+                >
+                  <th
+                    scope="row"
+                    className="tw:px-6 tw:py-4 tw:align-top tw:font-medium tw:text-white"
+                  >
                     {label}
                   </th>
-                  <td className="tw:px-6 tw:py-4 tw:align-top tw:text-white/85">{hub}</td>
-                  <td className="tw:px-6 tw:py-4 tw:align-top tw:text-white/65">{gbp}</td>
+                  <td className="tw:px-6 tw:py-4 tw:align-top tw:text-white/85">
+                    {hub}
+                  </td>
+                  <td className="tw:px-6 tw:py-4 tw:align-top tw:text-white/65">
+                    {gbp}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -448,11 +592,8 @@ export function ChatgptBusinessPage() {
           <FeatureRow key={f.id} f={f} flip={i % 2 === 1} />
         ))}
 
-        {/* ======================================================== SOURCES */}
-        <SourcesGrid />
-
-        {/* ========================================================= NICHES */}
-        <NicheTiles />
+        {/* ==================================================== ELIGIBILITY */}
+        <PlanTable id="cg-eligible" {...ELIGIBLE} />
 
         {/* =========================================================== STEPS */}
         <section
@@ -468,7 +609,7 @@ export function ChatgptBusinessPage() {
               >
                 {STEPS.title}
               </h2>
-              <p className="tw:mt-4 tw:text-[17px]/[1.65] tw:text-white/80">
+              <p className="tw:text-balance tw:mt-4 tw:text-[17px]/[1.65] tw:text-white/80">
                 {STEPS.lead}
               </p>
             </div>
@@ -476,11 +617,20 @@ export function ChatgptBusinessPage() {
           </Wrap>
         </section>
 
+        {/* =================================================== WHAT YOU NEED */}
+        <PlanTable id="cg-needs" {...NEEDS} />
+
         {/* ======================================================= PROBLEMS */}
         <TroubleGrid />
 
         {/* ======================================================== COMPARE */}
         <CompareTable />
+
+        {/* ======================================================== SOURCES */}
+        <SourcesGrid />
+
+        {/* ========================================================= NICHES */}
+        <NicheTiles />
 
         {/* ============================================================= FAQ */}
         <section
@@ -508,7 +658,10 @@ export function ChatgptBusinessPage() {
                       <h3 className="tw:text-[18px] tw:leading-[1.4] tw:font-normal tw:text-white">
                         {item.q}
                       </h3>
-                      <span className="tw:flex-none tw:text-[20px] tw:text-white" aria-hidden="true">
+                      <span
+                        className="tw:flex-none tw:text-[20px] tw:text-white"
+                        aria-hidden="true"
+                      >
                         <FiPlus className="tw:group-open:hidden" />
                         <FiMinus className="tw:hidden tw:group-open:block" />
                       </span>
@@ -527,7 +680,10 @@ export function ChatgptBusinessPage() {
         </section>
 
         {/* ========================================================== BANNER */}
-        <section aria-labelledby="cg-banner-h" className="tw:bg-black tw:pb-[clamp(40px,5vw,72px)]">
+        <section
+          aria-labelledby="cg-banner-h"
+          className="tw:bg-black tw:pb-[clamp(40px,5vw,72px)]"
+        >
           <Wrap flushOnPhone>
             {/* The glow is a plain gradient: the earlier 90px blur filter
                 was too slow to paint on iPhones (white flashes, 11 Nov). */}

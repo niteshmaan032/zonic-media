@@ -61,21 +61,21 @@ const SCENES: { prompt: string; intro: string; picks: [Pick, Pick] }[] = [
     ],
   },
   {
-    prompt: "Who can check my roof for storm damage this week?",
-    intro: "These roofers offer storm damage inspections this week:",
+    prompt: "Who can replace an old roof in my town?",
+    intro: "These roofers near you replace roofs and give free estimates:",
     picks: [
       {
         name: "Summit Peak Roofing",
         initials: "SP",
         tone: "#b45309",
-        meta: "Free inspections · Claims help",
+        meta: "Roof replacement · Free estimates",
         verified: true,
       },
       {
         name: "Northgate Roofing",
         initials: "NR",
         tone: "#334155",
-        meta: "Repairs and replacements",
+        meta: "Roof repair · Gutters",
         verified: false,
       },
     ],
@@ -96,7 +96,11 @@ function Stars() {
   return (
     <span className="tw:flex tw:gap-0.5" aria-hidden="true">
       {[0, 1, 2, 3, 4].map((n) => (
-        <svg key={n} viewBox="0 0 20 20" className="tw:size-3 tw:fill-[#f5b301]">
+        <svg
+          key={n}
+          viewBox="0 0 20 20"
+          className="tw:size-3 tw:fill-[#f5b301]"
+        >
           <path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z" />
         </svg>
       ))}
@@ -291,7 +295,9 @@ export function HeroChat() {
             <span
               className={cx(
                 "tw:grid tw:size-9 tw:place-items-center tw:rounded-full tw:transition",
-                draft ? "tw:bg-(--ink) tw:text-white" : "tw:bg-(--panel) tw:text-(--muted)",
+                draft
+                  ? "tw:bg-(--ink) tw:text-white"
+                  : "tw:bg-(--panel) tw:text-(--muted)",
               )}
               aria-hidden="true"
             >

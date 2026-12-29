@@ -225,6 +225,8 @@ const data: DelawareData = {
     eyebrow: "",
     h1Start: "Wilmington, DE Digital Marketing Agency",
     h1Highlight: "for New Castle County Businesses",
+    // Two lines on tablet and desktop (owner, 29 Dec 2026).
+    h1TwoLines: true,
     sub: "Zonic Media helps Wilmington businesses win local search and show up in AI answers with SEO, Google Business Profile work, Google Ads and websites. We plan your marketing suburb by suburb, from downtown to Newark, Hockessin and Middletown.",
     media: {
       src: "/images/geo/wilmington-digital-marketing/wilmington-riverfront-business-owner.webp",

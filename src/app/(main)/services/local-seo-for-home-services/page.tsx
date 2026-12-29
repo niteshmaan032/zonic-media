@@ -77,7 +77,7 @@ const serviceJsonLd = {
       "Home services SEO and local SEO for home service businesses, contractors and franchises: Google Business Profile optimization, service and town pages, technical SEO, citations, reviews, local links, AI search visibility and call and form tracking.",
     pageUrl: PAGE_URL,
     serviceType: "Local SEO",
-    areaServed: "United States",
+    areaServed: null,
   }),
   alternateName: [
     "Local SEO for Home Services",

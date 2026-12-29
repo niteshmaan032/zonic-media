@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import type { CSSProperties, ReactNode } from "react";
@@ -72,14 +71,17 @@ import {
   googleAdsStepUis,
 } from "./googleAdsUi";
 import { ADS_FAQS, ADS_STEPS } from "./content";
+import { GuideSection, RelatedReading } from "@/components/rd/dfw-kit/guide";
+import { ADS_AI, ADS_FIT, ADS_READING, ADS_TYPES } from "./guides";
 
 const ServiceLeadForm = dynamic(
   () => import("@/app/components/ServiceLeadForm"),
 );
 
 /* ---------------------------------------------------------------------------
-   GOOGLE ADS SERVICE PAGE — redesign draft (24 Oct 2026),
-   /services/google-ads-2 (noindex).
+   GOOGLE ADS SERVICE PAGE, live at /services/google-ads since 26 Oct 2026
+   (built 24 Oct as a draft). 29 Dec 2026: campaign types, ads in AI
+   answers and when-to-start sections added from guides.tsx.
 
    Built on the web design draft's pattern (centred hero with an animated
    dashboard underneath, about, services, features, journey, process, dark
@@ -232,7 +234,7 @@ const FEATURES: Feature[] = [
         <Link href="/services/gbp-reinstatement-service">
           Google Business Profile is suspended
         </Link>
-        , ads keep you visible while we work to restore it.
+        , search ads can keep you visible while we work to restore it.
       </>
     ),
     points: [
@@ -250,8 +252,9 @@ const FEATURES: Feature[] = [
     title: "Better Ad Quality, Less Wasted Spend",
     body: (
       <>
-        Weekly search-term reviews, bid changes and ad tests raise your Quality
-        Score. Service-area business? We can also sort out{" "}
+        Weekly search-term reviews and ad tests keep ads close to what people
+        typed, which is what Quality Score measures. Service-area business? We
+        can also sort out{" "}
         <Link href="/services/gmb-verification-help">
           Google Business Profile verification
         </Link>{" "}
@@ -351,12 +354,25 @@ const HUB_RIGHT: HubApp[] = [
 const REVIEWS_WIDGET =
   "https://cdn.trustindex.io/loader.js?bedc2ba73f755349bf36a19f52c";
 
+/* Lead form, in the hero and in the contact block at the end. */
+const FORM_PROPS = {
+  formType: "google-ads",
+  badge: "Free audit",
+  title: "Tell Us About Your Ads",
+  subtitle: "About a minute, no commitment.",
+  submitText: "Request My Audit",
+  defaultServices: ["Google Ads"],
+  messageLabel: "What should your ads do?",
+  messagePlaceholder:
+    "Your business, the areas you serve and what you want more of",
+};
+
 /* Hero background "+" marks (% of the hero box). */
 const MARKS: [number, number][] = [
   [6, 14],
-  [12, 32],
+  [1.2, 34],
   [93, 12],
-  [88, 30],
+  [98, 32],
   [30, 6],
   [70, 5],
 ];
@@ -391,52 +407,54 @@ export function GoogleAdsPage() {
             ))}
           </span>
 
-          {/* Centred hero (the web design draft's pattern): copy on top, then
-              a wide desktop Google Ads dashboard (owner, 24 Oct). */}
-          <Wrap className="tw:text-center">
-            <Strip
-              as="h1"
-              id="ga-h1"
-              size="heroWide"
-              className="tw:mx-auto tw:max-w-[1000px] tw:text-balance"
-            >
-              Google Ads <InlineAdClick id="ga-ad-h1" /> Management Services
-              That Reach Customers Ready to Call
-            </Strip>
-            <p
-              className={cx(
-                LEAD,
-                "tw:mx-auto tw:mt-7 tw:max-w-[800px] tw:text-balance",
-              )}
-            >
-              We&apos;re a Google Ads agency for small and mid-size companies.
-              We set up and run search campaigns, Local Services Ads and
-              remarketing, trace every call and form to the keyword behind it,
-              and add 0% markup to your ad spend.
-            </p>
-            <div className="tw:mt-8 tw:flex tw:flex-wrap tw:items-center tw:justify-center tw:gap-3">
-              <Pill href={CONTACT} fullOnPhone>
-                {CTA}
-              </Pill>
-              <Pill
-                href={SITE_CONTACT.phoneHref}
-                tone="outline"
-                size="md"
-                fullOnPhone
-              >
-                <FiPhone aria-hidden="true" />
-                Call {SITE_CONTACT.phoneDisplay}
-              </Pill>
-            </div>
-            <TrustLogos
-              mapHref={SITE_CONTACT.mapHref}
-              size="row"
-              className="tw:mt-10"
-            />
-
-            {/* Wide desktop: a Google Ads dashboard with a strong month. */}
-            <div className="tw:mt-16 tw:max-bssm:mt-12">
-              <AdsDashboardHero />
+          {/* Copy left, audit form right, as on the web design page (owner,
+              29 Dec 2026). Tablets and phones stack: copy, then the form. */}
+          <Wrap>
+            <div className="tw:grid tw:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] tw:items-center tw:gap-14 tw:max-bsxl:gap-9 tw:max-bslg:grid-cols-1 tw:max-bslg:gap-12">
+              <div>
+                <Strip
+                  as="h1"
+                  id="ga-h1"
+                  size="heroWide"
+                  className="tw:text-balance tw:bslg:text-[clamp(36px,3.8vw,58px)]"
+                >
+                  Google Ads <InlineAdClick id="ga-ad-h1" /> Management Services
+                  That Reach Customers Ready to Call
+                </Strip>
+                <p className={cx(LEAD, "tw:mt-6 tw:max-w-[60ch]")}>
+                  We&apos;re a Google Ads agency for small and mid-size
+                  companies. We set up and run search campaigns, Local Services
+                  Ads and remarketing, trace every call and form to the keyword
+                  behind it, and add 0% markup to your ad spend.
+                </p>
+                <p className={cx(LEAD, "tw:mt-4 tw:max-w-[60ch]")}>
+                  Already running ads? Start with a free audit of what you have
+                  now. The account stays in your name, and a monthly report
+                  shows which ads brought in calls and leads.
+                </p>
+                <div className="tw:mt-8 tw:flex tw:flex-wrap tw:items-center tw:gap-3">
+                  <Pill href="#ga-hero-form" fullOnPhone>
+                    {CTA}
+                  </Pill>
+                  <Pill
+                    href={SITE_CONTACT.phoneHref}
+                    tone="outline"
+                    size="md"
+                    fullOnPhone
+                  >
+                    <FiPhone aria-hidden="true" />
+                    Call {SITE_CONTACT.phoneDisplay}
+                  </Pill>
+                </div>
+                <TrustLogos
+                  mapHref={SITE_CONTACT.mapHref}
+                  size="row"
+                  className="tw:mt-9 tw:justify-start tw:gap-x-8"
+                />
+              </div>
+              <div id="ga-hero-form" className="tw:scroll-mt-28">
+                <ServiceLeadForm {...FORM_PROPS} />
+              </div>
             </div>
           </Wrap>
         </section>
@@ -462,8 +480,8 @@ export function GoogleAdsPage() {
                 <Label>PPC management for local businesses</Label>
                 <p className={cx(LEAD, LINKS, "tw:mb-6")}>
                   Many small business accounts pay for the wrong traffic: broad
-                  keywords, no negative lists and calls nobody tracks. We manage
-                  ads for{" "}
+                  keywords, no negative lists and calls nobody tracks. As a PPC
+                  agency for local companies, we manage ads for{" "}
                   <Link href="/services/industry/local-seo-services-for-hvac">
                     HVAC contractors
                   </Link>
@@ -519,19 +537,19 @@ export function GoogleAdsPage() {
                   foot="0% ad-spend markup"
                 />
               </div>
-              {/* Owner's image (24 Oct). Same width as the first version, height
-                  back to the old photo's 460 / 420 px (owner); the image fills
-                  the box from the top, so the headline and dashboards stay
-                  whole and only the bottom of the desk scene is trimmed.
-                  Tablets and phones show the whole 4:3 image. */}
-              <div className="tw:relative tw:h-[460px] tw:overflow-hidden tw:rounded-(--r-xl) tw:bg-(--panel) tw:max-bsxl:h-[420px] tw:max-bslg:aspect-[1448/1086] tw:max-bslg:h-auto tw:max-bslg:w-full tw:max-bslg:max-w-[560px] tw:max-bslg:justify-self-center">
-                <Image
-                  src="/images/googleads/google-ads-management-services.webp"
-                  alt="Google Ads management services: a campaign dashboard with clicks, conversions and cost per click, plus keyword and audience targeting"
-                  fill
-                  sizes="(max-width: 991px) 560px, 62vw"
-                  className="tw:object-cover tw:object-top"
-                />
+              {/* The animated Google Ads dashboard, moved here from the hero in
+                  place of the photo (owner, 29 Dec 2026). From 768 px it is
+                  drawn at its desktop width and zoomed down to the photo's box;
+                  phones show the top of its small-screen layout, cut off at the box's
+                  bottom edge so it stays about as tall as the photo was. */}
+              <div
+                className="tw:relative tw:grid tw:h-[460px] tw:place-items-center tw:overflow-hidden tw:rounded-(--r-xl) tw:[background:radial-gradient(circle_at_82%_12%,rgba(251,188,4,0.2),transparent_46%),linear-gradient(160deg,#fff8e6_0%,#f6f8fd_100%)] tw:max-bsxl:h-[420px] tw:max-bslg:h-auto tw:max-bslg:w-full tw:max-bslg:max-w-[560px] tw:max-bslg:justify-self-center tw:max-bslg:p-4 tw:max-bsmd:h-[440px] tw:max-bsmd:items-start tw:max-bssm:h-[358px] tw:max-bssm:p-2.5 tw:max-bssm:pb-0 tw:min-[1400px]:pl-12"
+                role="img"
+                aria-label="Google Ads management services: an example campaign dashboard with conversions, form leads, calls from ads and conversion rate"
+              >
+                <div className="tw:w-full tw:bsmd:w-[900px] tw:bsmd:[zoom:0.58] tw:bslg:w-[1080px] tw:bslg:[zoom:0.5] tw:bsxl:[zoom:0.545] tw:min-[1320px]:[zoom:0.595]">
+                  <AdsDashboardHero />
+                </div>
               </div>
             </div>
           </Wrap>
@@ -601,6 +619,8 @@ export function GoogleAdsPage() {
           </Wrap>
         </Section>
 
+        <GuideSection block={ADS_TYPES} />
+
         {/* ======================================================= FEATURES */}
         <Section labelledBy="ga-win-h" tone="white">
           <Wrap>
@@ -661,7 +681,7 @@ export function GoogleAdsPage() {
             <div className="tw:grid tw:grid-cols-[minmax(0,1fr)_minmax(0,0.92fr)] tw:overflow-hidden tw:rounded-(--r-xl) tw:bg-white tw:max-bslg:grid-cols-1">
               <div className="tw:px-11 tw:pt-12 tw:pb-11 tw:max-bssm:px-[22px] tw:max-bssm:pt-[30px] tw:max-bssm:pb-[26px]">
                 <Strip id="ga-why-h" size="card">
-                  Why Owners Choose Our PPC Management Team
+                  Why Owners Choose Our PPC Management Company
                 </Strip>
                 <p
                   className={cx(
@@ -711,6 +731,8 @@ export function GoogleAdsPage() {
             </div>
           </Wrap>
         </Section>
+
+        <GuideSection block={ADS_FIT} />
 
         {/* ========================================================= PROCESS */}
         <Section labelledBy="ga-steps-h">
@@ -828,20 +850,7 @@ export function GoogleAdsPage() {
                     "tw:mt-6 tw:max-w-[56ch] tw:text-lg/[1.65] tw:text-[#b7c4dd]",
                   )}
                 >
-                  Near Philadelphia? See our{" "}
-                  <Link href="/services/philadelphia/ppc">
-                    Philadelphia PPC management
-                  </Link>{" "}
-                  and{" "}
-                  <Link href="/services/philadelphia/sem">
-                    Philadelphia SEM
-                  </Link>{" "}
-                  pages. We also have local plans for{" "}
-                  <Link href="/services/delaware/ppc">Delaware PPC</Link> and{" "}
-                  <Link href="/services/florida/ppc">
-                    Google Ads in Florida
-                  </Link>
-                  , or browse the{" "}
+                  Want to see who we run ads for? Browse the{" "}
                   <Link href="/industries">industries we work with</Link>.
                 </p>
                 <Pill
@@ -880,6 +889,8 @@ export function GoogleAdsPage() {
             />
           </Wrap>
         </Section>
+
+        <GuideSection block={ADS_AI} />
 
         {/* ========================================================= REVIEWS */}
         <Section labelledBy="ga-love-h">
@@ -930,7 +941,8 @@ export function GoogleAdsPage() {
                 PPC Management Questions Owners Ask
               </h2>
               <p className={cx(LEAD, "tw:mx-auto tw:mt-5 tw:max-w-[64ch]")}>
-                Timing, budgets, tracking, ownership and Local Services Ads.
+                Timing, budgets, tracking, account ownership and what changed in
+                Google Ads.
               </p>
             </div>
             <div className="tw:mx-auto tw:max-w-[1080px] tw:rounded-[32px] tw:bg-white tw:px-11 tw:py-2 tw:max-bsmd:px-6 tw:max-bsmd:py-1 tw:max-bssm:rounded-3xl tw:max-bssm:px-5">
@@ -954,6 +966,7 @@ export function GoogleAdsPage() {
                 </details>
               ))}
             </div>
+            <RelatedReading reading={ADS_READING} />
           </Wrap>
         </Section>
 
@@ -1040,16 +1053,7 @@ export function GoogleAdsPage() {
                   </p>
                 </div>
                 <div className="tw:w-full">
-                  <ServiceLeadForm
-                    formType="google-ads"
-                    badge="Free audit"
-                    title="Tell Us About Your Ads"
-                    subtitle="About a minute, no commitment."
-                    submitText="Request My Audit"
-                    defaultServices={["Google Ads"]}
-                    messageLabel="What should your ads do?"
-                    messagePlaceholder="Your business, the areas you serve and what you want more of"
-                  />
+                  <ServiceLeadForm {...FORM_PROPS} idPrefix="slf-end" />
                 </div>
               </div>
             </div>

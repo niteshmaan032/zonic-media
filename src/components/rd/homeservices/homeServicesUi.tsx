@@ -20,9 +20,7 @@ import { GoogleG } from "@/components/rd/dfw-kit/visuals";
 import { Fill, Flip, inAt, run } from "@/components/rd/delaware/uiBits";
 
 /* UI for the local SEO for home services redesign (24 Oct 2026); none of
-   it appears on another page. Hero rank scan (a 5×5 grid of rank checks
-   over a service area turning green, plus the Map Pack it produces), mini
-   visuals for the four "why it's essential" cards, the homeowner journey
+   it appears on another page. Mini visuals for the four "why it's essential" cards, the homeowner journey
    (search → Map Pack → call → booked job), the call log on the dark
    banner and the "metrics that matter" board. Decorative (aria-hidden);
    example figures labelled as examples, never client results, and no
@@ -83,232 +81,6 @@ export function InlineHousePin({ id = "hs-house" }: { id?: string }) {
         <circle cx="74" cy="15" r="5" fill="#fff" />
       </svg>
     </span>
-  );
-}
-
-/* ---------------------------------------------------------- hero scan */
-
-/* Example 5×5 rank scan: before → after. Inner 3×3 flips first (n=1), the
-   outer ring second (n=2), the summary last (n=3). After: 21 of 25 points
-   in the top 3, average 2.4 (before: 13.4, none in the top 3). */
-const BEFORE = [
-  [20, 14, 12, 16, 20],
-  [13, 9, 8, 11, 17],
-  [12, 7, 6, 8, 14],
-  [15, 9, 8, 12, 19],
-  [20, 16, 13, 17, 20],
-];
-const AFTER = [
-  [3, 2, 2, 3, 5],
-  [2, 1, 1, 2, 3],
-  [2, 1, 1, 1, 2],
-  [3, 1, 1, 2, 4],
-  [4, 3, 2, 3, 6],
-];
-const AT = [12, 31, 50, 69, 88];
-
-const rankTone = (r: number) =>
-  r <= 3 ? "#188038" : r <= 6 ? "#f29900" : "#d93025";
-
-function RankDot({ r }: { r: number }) {
-  return (
-    <span
-      className="tw:grid tw:size-[34px] tw:place-items-center tw:rounded-full tw:text-[12px] tw:font-bold tw:text-white tw:ring-[3px] tw:ring-white tw:[box-shadow:0_6px_14px_-6px_rgba(12,21,38,0.5)] tw:max-bssm:size-[26px] tw:max-bssm:text-[10px] tw:max-bssm:ring-2"
-      style={{ background: rankTone(r) }}
-    >
-      {r >= 20 ? "20+" : r}
-    </span>
-  );
-}
-
-const PACK: [string, string, boolean][] = [
-  ["Your Business", "5.0", true],
-  ["Competitor A", "4.6", false],
-  ["Competitor B", "4.4", false],
-];
-
-/** Hero (24 Oct): a rank scan over a service area. 25 checks for one
-    search turn from red (rank 6–20+) to green (top 3) as the profile and
-    service-area pages are fixed; the summary flips from "avg 13.4 · 0 of
-    25" to "avg 2.4 · 21 of 25". Under it, the Map Pack that search now
-    shows, with Your Business first and a call coming in. 8s loop on the
-    shared de-* keyframes; resting state is the "after" scan. */
-export function RankScanUi() {
-  return (
-    <div
-      className={cx(
-        UI_CARD,
-        "tw:relative tw:flex tw:h-full tw:w-full tw:flex-col tw:p-5 tw:text-left tw:text-(--ink) tw:max-bssm:p-3.5",
-      )}
-      aria-hidden="true"
-    >
-      <div className="tw:flex tw:flex-wrap tw:items-center tw:gap-x-3 tw:gap-y-2">
-        <span className="tw:grid tw:size-9 tw:place-items-center tw:rounded-[11px] tw:bg-[#fff1e6] tw:text-[16px] tw:text-[#c2410c]">
-          <FiMapPin />
-        </span>
-        <span className="tw:min-w-0">
-          <b className="tw:block tw:text-[15px] tw:font-semibold">
-            Service-area rank scan
-          </b>
-          <span className="tw:text-[12px] tw:text-(--muted)">
-            25 points · example scan
-          </span>
-        </span>
-        <span className="tw:ml-auto tw:flex tw:items-center tw:gap-2 tw:rounded-full tw:border tw:border-(--line) tw:px-3 tw:py-1.5 tw:text-[12.5px] tw:font-medium">
-          <FiSearch className="tw:size-3.5 tw:text-(--muted)" /> plumber near me
-        </span>
-      </div>
-
-      {/* Map with the 5×5 grid of rank checks */}
-      <div className="tw:relative tw:mt-4 tw:min-h-[230px] tw:flex-1 tw:overflow-hidden tw:rounded-[18px] tw:bg-[#e9eef4] tw:max-bslg:aspect-[16/9.5] tw:max-bslg:flex-none">
-        <svg
-          viewBox="0 0 600 356"
-          preserveAspectRatio="xMidYMid slice"
-          className="tw:absolute tw:inset-0 tw:size-full"
-        >
-          <path
-            d="M0 250 C 120 230 170 300 290 280 S 480 210 600 240 L600 356 L0 356 Z"
-            fill="#d4e6f7"
-          />
-          <path
-            d="M40 40 h110 v70 h-110 Z M430 60 h120 v80 h-120 Z"
-            fill="#d8ecd9"
-          />
-          <path
-            d="M0 120 H600 M0 200 H600 M150 0 V356 M300 0 V356 M450 0 V356 M0 330 L260 0"
-            stroke="#fff"
-            strokeWidth="9"
-            fill="none"
-          />
-          <path
-            d="M0 60 H600 M75 0 V356 M225 0 V356 M375 0 V356 M525 0 V356"
-            stroke="#fff"
-            strokeWidth="4"
-            fill="none"
-            opacity="0.8"
-          />
-          <rect
-            x="34"
-            y="20"
-            width="532"
-            height="316"
-            rx="40"
-            fill="rgba(234,88,12,0.06)"
-            stroke="#ea580c"
-            strokeWidth="2"
-            strokeDasharray="8 7"
-          />
-        </svg>
-        {AFTER.map((row, y) =>
-          row.map((r, x) => {
-            const inner = x > 0 && x < 4 && y > 0 && y < 4;
-            return (
-              <span
-                key={`${x}-${y}`}
-                className="tw:absolute tw:-translate-1/2"
-                style={{ left: `${AT[x]}%`, top: `${AT[y]}%` }}
-              >
-                <Flip
-                  n={inner ? 1 : 2}
-                  from={<RankDot r={BEFORE[y][x]} />}
-                  to={<RankDot r={r} />}
-                />
-              </span>
-            );
-          }),
-        )}
-        {/* Business location */}
-        <span className="tw:absolute tw:top-1/2 tw:left-1/2 tw:grid tw:size-7 tw:translate-x-[22px] tw:-translate-y-[34px] tw:place-items-center tw:rounded-full tw:bg-(--ink) tw:text-[13px] tw:text-white tw:ring-[3px] tw:ring-white tw:max-bssm:hidden">
-          <FiMapPin />
-        </span>
-      </div>
-
-      {/* Summary */}
-      <div className="tw:mt-3 tw:grid tw:grid-cols-3 tw:gap-2 tw:text-[12px] tw:max-bssm:grid-cols-2">
-        <span className="tw:rounded-[12px] tw:bg-(--panel) tw:px-3 tw:py-2.5">
-          <span className="tw:block tw:text-(--muted)">Average rank</span>
-          <b className="tw:mt-0.5 tw:flex tw:text-[18px] tw:font-semibold">
-            <Flip
-              n={3}
-              from={<span className="tw:text-[#d93025]">13.4</span>}
-              to={<span className="tw:text-[#188038]">2.4</span>}
-            />
-          </b>
-        </span>
-        <span className="tw:rounded-[12px] tw:bg-(--panel) tw:px-3 tw:py-2.5">
-          <span className="tw:block tw:text-(--muted)">In the top 3</span>
-          <b className="tw:mt-0.5 tw:flex tw:text-[18px] tw:font-semibold">
-            <Flip
-              n={3}
-              from={<span>0 of 25</span>}
-              to={<span className="tw:text-[#188038]">21 of 25</span>}
-            />
-          </b>
-        </span>
-        {/* Call alert, arriving once the scan has turned green */}
-        <span
-          className="tw:flex tw:items-center tw:gap-2.5 tw:rounded-[12px] tw:bg-[#e6f4ea] tw:px-3 tw:py-2.5 tw:text-[#1f7a3a] tw:max-bssm:col-span-2"
-          style={run("de-late")}
-        >
-          <span className="tw:grid tw:size-8 tw:flex-none tw:place-items-center tw:rounded-[10px] tw:bg-(--green) tw:text-[14px] tw:text-white">
-            <FiPhoneIncoming />
-          </span>
-          <span className="tw:min-w-0 tw:text-[11.5px]/[1.3]">
-            <b className="tw:block tw:font-semibold">New call from Maps</b>
-            <span className="tw:text-[#3f7d52]">Water heater repair</span>
-          </span>
-        </span>
-      </div>
-
-      {/* The Map Pack that search now shows */}
-      <ul className="tw:mt-3 tw:grid tw:gap-1.5">
-        {PACK.map(([name, rating, you], i) => (
-          <li
-            key={name}
-            className={cx(
-              "tw:flex tw:items-center tw:gap-3 tw:rounded-[14px] tw:px-3 tw:py-2 tw:text-[12.5px]",
-              you
-                ? "tw:bg-[#fff7ed] tw:ring-[1.5px] tw:ring-[#fdba74]"
-                : "tw:border tw:border-(--line)",
-            )}
-            style={inAt(i + 1)}
-          >
-            <span
-              className={cx(
-                "tw:grid tw:size-6 tw:flex-none tw:place-items-center tw:rounded-full tw:text-[11px] tw:font-bold",
-                you
-                  ? "tw:bg-(--ink) tw:text-white"
-                  : "tw:bg-(--panel) tw:text-(--muted)",
-              )}
-            >
-              {i + 1}
-            </span>
-            <span className="tw:min-w-0 tw:flex-1">
-              <b
-                className={cx(
-                  "tw:block tw:truncate tw:font-semibold",
-                  !you && "tw:text-(--muted)",
-                )}
-              >
-                {name}
-              </b>
-              <span className="tw:flex tw:items-center tw:gap-1 tw:text-[11px] tw:text-(--muted)">
-                <FiStar className="tw:size-3 tw:fill-[#fbbc04] tw:text-[#fbbc04]" />{" "}
-                {rating} · Open now
-              </span>
-            </span>
-            {you ? (
-              <span
-                className="tw:flex tw:items-center tw:gap-1.5 tw:rounded-full tw:bg-(--blue) tw:px-3 tw:py-1.5 tw:text-[11.5px] tw:font-semibold tw:text-white"
-                style={run("de-halo", 3)}
-              >
-                <FiPhoneCall className="tw:size-3.5" /> Call
-              </span>
-            ) : null}
-          </li>
-        ))}
-      </ul>
-    </div>
   );
 }
 
@@ -1124,7 +896,10 @@ export function TerritoryBoardUi() {
                 /locations/{slug}
               </span>
             </span>
-            <Chip tone="green" className="tw:flex tw:w-fit tw:items-center tw:gap-1">
+            <Chip
+              tone="green"
+              className="tw:flex tw:w-fit tw:items-center tw:gap-1"
+            >
               <FiCheck className="tw:size-3" /> Verified
             </Chip>
             <span className="tw:flex tw:items-center tw:justify-end tw:gap-1 tw:text-[13px] tw:font-semibold">
@@ -1146,7 +921,9 @@ export function TerritoryBoardUi() {
           <FiTrendingUp className="tw:size-4 tw:text-(--green)" />
           Franchisor roll-up
         </span>
-        <span className="tw:text-(--muted)">Rank, calls and jobs by location</span>
+        <span className="tw:text-(--muted)">
+          Rank, calls and jobs by location
+        </span>
       </div>
     </div>
   );
