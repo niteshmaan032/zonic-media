@@ -95,8 +95,7 @@ const serviceJsonLd = {
   ],
 };
 
-const PAGE_TITLE =
-  "GMB Verification Service | Google Business Profile Video, Instant & Postcard";
+const PAGE_TITLE = "GMB Verification Service | Instant, Video & Postcard Fixes";
 const PAGE_DESCRIPTION =
   "GMB verification service for Google Business Profiles: failed video, postcard and instant verification fixed. Free audit, no charge if you're not verified.";
 
