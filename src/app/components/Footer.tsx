@@ -17,10 +17,7 @@ import {
    rounded top corners, trust badges under the contact details, a Free
    Website link in the Others column (the header has no Free Website menu),
    and the social links sharing the copyright row (with the legal links
-   next to the copyright since 16 Dec 2026). `christmas` (homepage
-   only, owner 1 Dec 2026) adds a Christmas tree with gifts and a Santa
-   sitting to its right, both on the divider, bottom right (the snow mound
-   and string lights were dropped the same day). */
+   next to the copyright since 16 Dec 2026). */
 
 /* Locations column (16 Dec 2026): each city hub as a plain link on every
    page. The header's mega-menu panels mount after load, so crawlers that
@@ -38,7 +35,7 @@ const FOOTER_LOCATIONS: [string, string][] = [
   ["Dallas–Fort Worth", "/services/dallas-fort-worth/digital-marketing-agency"],
 ];
 
-function Footer({ christmas = false }: { christmas?: boolean }) {
+function Footer() {
   const badges = (
     <div className="d-flex align-items-center gap-3 flex-wrap">
       {/* Self-hosted copy of the Clutch badge — the live
@@ -117,9 +114,7 @@ function Footer({ christmas = false }: { christmas?: boolean }) {
       <footer
         className="footer-wrapper footer-wrapper--compact footer-wrapper--rounded"
       >
-        <div
-          className={`footer-upper-content${christmas ? " footer-upper-content--xmas" : ""}`}
-        >
+        <div className="footer-upper-content">
           <Row className="justify-content-between g-5 g-lg-0">
             <Col xs={12} lg={5}>
               {/* No office location here; the registered address stays in
@@ -259,29 +254,6 @@ function Footer({ christmas = false }: { christmas?: boolean }) {
               </div>
             </Col>
           </Row>
-
-          {christmas && (
-            <div className="footer-xmas" aria-hidden="true">
-              <Image
-                className="footer-xmas-tree"
-                src="/images/christmas/tree-gifts.webp"
-                alt=""
-                width={239}
-                height={360}
-                sizes="160px"
-                loading="lazy"
-              />
-              <Image
-                className="footer-xmas-santa"
-                src="/images/christmas/santa-sitting-3.webp"
-                alt=""
-                width={266}
-                height={300}
-                sizes="140px"
-                loading="lazy"
-              />
-            </div>
-          )}
         </div>
 
         <div className="footer-copyright footer-copyright--row mt-4">

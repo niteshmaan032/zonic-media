@@ -59,14 +59,12 @@ import { Chip } from "@/components/rd/dfw-kit/ui";
 import { PlatformHub, type HubApp } from "@/components/rd/dfw-kit/hub";
 import { BannerLoops, GRAIN } from "@/components/rd/dfw-kit/banner";
 import { HomePricing } from "@/components/rd/home/HomePricing";
-import { HeroSnow } from "@/components/rd/home/HeroSnow";
-import { SnowCap } from "@/components/rd/home/SnowCap";
-import { isChristmas } from "@/components/rd/home/season";
+import { NewYearCelebration } from "@/components/rd/home/NewYearCelebration";
+import { isNewYear } from "@/components/rd/home/season";
 import { HqCard } from "@/components/rd/home/HomeUi";
 import { LaunchpadShowcase } from "@/components/rd/home/LaunchpadShowcase";
 import { serviceUi } from "@/components/rd/home/ServiceUi";
 import "./serviceUi.css";
-import "./season.css";
 import { SITE_CONTACT, SITE_SOCIAL_LINKS } from "@/shared/siteConfig";
 import { ClutchMark } from "@/components/rd/about/aboutUi";
 
@@ -515,7 +513,7 @@ const jsonLd = {
 /* ------------------------------------------------------------------ page */
 
 export function HomePage({ blogs }: { blogs: HomeBlog[] }) {
-  const christmas = isChristmas();
+  const newYear = isNewYear();
 
   return (
     <>
@@ -530,40 +528,31 @@ export function HomePage({ blogs }: { blogs: HomeBlog[] }) {
           className="tw:relative tw:isolate tw:overflow-clip tw:bg-[radial-gradient(circle_at_16%_12%,rgba(49,87,245,0.07),transparent_26%),radial-gradient(circle_at_88%_6%,rgba(110,80,247,0.065),transparent_22%),linear-gradient(180deg,#fdfdff_0%,#f9fbff_60%,#fff_100%)] tw:pt-36 tw:pb-(--sec-y) tw:text-center tw:max-bsmd:pt-[120px]"
           aria-labelledby="home-h1"
         >
-          {/* Christmas (owner, 1 Dec 2026): until New Year (season.ts) the
-              hero gets a sky-blue backdrop with white snowfall in place of
-              the glows and plus marks. (Faded trees were tried and dropped
-              the same day: too busy.) */}
-          {christmas ? (
-            <>
-              <div className="home-sky" aria-hidden="true" />
-              <HeroSnow />
-            </>
-          ) : (
-            <>
-              <span className="tw:pointer-events-none tw:absolute tw:top-[175px] tw:-left-[275px] tw:-z-1 tw:size-[600px] tw:rounded-full tw:bg-[radial-gradient(circle,rgba(80,112,255,0.09)_0%,rgba(80,112,255,0.09)_30%,transparent_68%)]" />
-              <span className="tw:pointer-events-none tw:absolute tw:top-[365px] tw:-right-[295px] tw:-z-1 tw:size-[600px] tw:rounded-full tw:bg-[radial-gradient(circle,rgba(135,92,255,0.09)_0%,rgba(135,92,255,0.09)_30%,transparent_68%)]" />
-              <span
-                className="tw:pointer-events-none tw:absolute tw:inset-0 tw:-z-1 tw:max-bssm:hidden"
-                aria-hidden="true"
-              >
-                {heroMarks.map(([x, y], i) => (
-                  <i
-                    key={`${x}-${y}`}
-                    className={cx(
-                      "tw:absolute tw:before:absolute tw:before:top-1/2 tw:before:left-1/2 tw:before:h-[1.5px] tw:before:w-full tw:before:-translate-1/2 tw:before:rounded-[1px] tw:before:bg-[#3157f5] tw:before:content-[''] tw:after:absolute tw:after:top-1/2 tw:after:left-1/2 tw:after:h-[1.5px] tw:after:w-full tw:after:-translate-1/2 tw:after:rotate-90 tw:after:rounded-[1px] tw:after:bg-[#3157f5] tw:after:content-['']",
-                      i % 2
-                        ? "tw:size-3.5 tw:opacity-40"
-                        : "tw:size-2.5 tw:opacity-30",
-                    )}
-                    style={{ left: `${x}%`, top: `${y}%` }}
-                  />
-                ))}
-              </span>
-            </>
-          )}
+          <span className="tw:pointer-events-none tw:absolute tw:top-[175px] tw:-left-[275px] tw:-z-1 tw:size-[600px] tw:rounded-full tw:bg-[radial-gradient(circle,rgba(80,112,255,0.09)_0%,rgba(80,112,255,0.09)_30%,transparent_68%)]" />
+          <span className="tw:pointer-events-none tw:absolute tw:top-[365px] tw:-right-[295px] tw:-z-1 tw:size-[600px] tw:rounded-full tw:bg-[radial-gradient(circle,rgba(135,92,255,0.09)_0%,rgba(135,92,255,0.09)_30%,transparent_68%)]" />
+          <span
+            className="tw:pointer-events-none tw:absolute tw:inset-0 tw:-z-1 tw:max-bssm:hidden"
+            aria-hidden="true"
+          >
+            {heroMarks.map(([x, y], i) => (
+              <i
+                key={`${x}-${y}`}
+                className={cx(
+                  "tw:absolute tw:before:absolute tw:before:top-1/2 tw:before:left-1/2 tw:before:h-[1.5px] tw:before:w-full tw:before:-translate-1/2 tw:before:rounded-[1px] tw:before:bg-[#3157f5] tw:before:content-[''] tw:after:absolute tw:after:top-1/2 tw:after:left-1/2 tw:after:h-[1.5px] tw:after:w-full tw:after:-translate-1/2 tw:after:rotate-90 tw:after:rounded-[1px] tw:after:bg-[#3157f5] tw:after:content-['']",
+                  i % 2
+                    ? "tw:size-3.5 tw:opacity-40"
+                    : "tw:size-2.5 tw:opacity-30",
+                )}
+                style={{ left: `${x}%`, top: `${y}%` }}
+              />
+            ))}
+          </span>
 
           <Wrap>
+            {/* New Year (owner, 31 Dec 2026): a floating button above the H1
+                opens full-screen fireworks. Shown while season.ts says so;
+                the Christmas snow, sky and figures were removed the same day. */}
+            {newYear && <NewYearCelebration />}
             {/* Two lines on tablet and up (owner, 19 Oct), broken after the
                 head term; phones wrap naturally. H1 and lead wording from the
                 owner and SEO expert (30 Nov 2026): singular "Home Service" in
@@ -604,24 +593,13 @@ export function HomePage({ blogs }: { blogs: HomeBlog[] }) {
             </div>
           </Wrap>
 
-          {/* Room for the card figures at Christmas: on desktop the row
-              drops 80px so the third card's figure clears the hero buttons;
-              the sideways scroller (below 1200px) clips anything above the
-              cards, so it gets top padding instead. */}
-          <div
-            className={cx(
-              "tw:mt-1 tw:grid tw:grid-cols-4 tw:items-end tw:gap-6 tw:px-(--inset) tw:text-left tw:max-bs2xl:gap-[18px] tw:max-bsxl:flex tw:max-bsxl:snap-x tw:max-bsxl:snap-mandatory tw:max-bsxl:overflow-x-auto tw:max-bsxl:pb-1.5 tw:max-bsxl:[scrollbar-width:none] tw:max-bssm:mt-4 tw:[&::-webkit-scrollbar]:hidden",
-              christmas && "tw:bsxl:mt-20 tw:max-bsxl:pt-[92px]",
-            )}
-          >
+          <div className="tw:mt-1 tw:grid tw:grid-cols-4 tw:items-end tw:gap-6 tw:px-(--inset) tw:text-left tw:max-bs2xl:gap-[18px] tw:max-bsxl:flex tw:max-bsxl:snap-x tw:max-bsxl:snap-mandatory tw:max-bsxl:overflow-x-auto tw:max-bsxl:pb-1.5 tw:max-bsxl:[scrollbar-width:none] tw:max-bssm:mt-4 tw:[&::-webkit-scrollbar]:hidden">
             <div
               className={cx(
                 BENTO_CARD,
                 "tw:h-[345px] tw:justify-between tw:bg-(--blue) tw:text-white tw:max-bssm:h-[315px]",
               )}
             >
-              {/* Christmas: snow and a figure on each card (owner, 1 Dec 2026) */}
-              {christmas && <SnowCap variant={0} />}
               <span className="tw:flex tw:items-center">
                 <AvatarPh tone="a" ring="var(--blue)" />
                 <AvatarPh tone="b" ring="var(--blue)" />
@@ -647,7 +625,6 @@ export function HomePage({ blogs }: { blogs: HomeBlog[] }) {
                 "tw:h-[285px] tw:items-center tw:justify-center tw:bg-[#dcfc7c] tw:text-center tw:max-bssm:h-[265px]",
               )}
             >
-              {christmas && <SnowCap variant={1} />}
               <span
                 className="tw:grid tw:size-[58px] tw:place-items-center tw:rounded-full tw:bg-white/55 tw:text-[23px] tw:text-(--ink)"
                 aria-hidden="true"
@@ -666,7 +643,6 @@ export function HomePage({ blogs }: { blogs: HomeBlog[] }) {
                 "tw:h-[380px] tw:justify-between tw:bg-(--gold) tw:max-bssm:h-[345px]",
               )}
             >
-              {christmas && <SnowCap variant={2} />}
               <span
                 className="tw:grid tw:size-[58px] tw:place-items-center tw:rounded-full tw:bg-white tw:text-[23px]"
                 aria-hidden="true"
@@ -695,7 +671,6 @@ export function HomePage({ blogs }: { blogs: HomeBlog[] }) {
                 "tw:h-[420px] tw:justify-start tw:bg-(--ink) tw:text-white tw:max-bssm:h-[390px]",
               )}
             >
-              {christmas && <SnowCap variant={3} />}
               <b className="tw:block tw:text-[clamp(50px,4.6vw,70px)] tw:leading-none tw:font-medium tw:tracking-[-0.03em]">
                 20+
               </b>
@@ -1293,7 +1268,7 @@ export function HomePage({ blogs }: { blogs: HomeBlog[] }) {
           </Wrap>
         </Section>
       </main>
-      <Footer christmas={christmas} />
+      <Footer />
     </>
   );
 }
